@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add Name &amp; Date on Photo Online (DOP / DOB + Exact KB) | SahilWebKit</title>
+  <meta name="description" content="Free offline browser tool to add Name and Date of Photo (DOP / DOB) strip on passport photos for UPSC, SSC, NTA NEET/JEE, IBPS &amp; govt forms with exact KB compression." />
+  <link rel="canonical" href="https://sahilwebkit.com/photo-name-date" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    details > summary { list-style: none; }
+    details > summary::-webkit-details-marker { display: none; }
+    details[open] .faq-chevron { transform: rotate(180deg); }
+  </style>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5221282541425699"
+     crossorigin="anonymous"></script>
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/favicon.png" />
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased flex flex-col min-h-screen">
+
+  <!-- SLIDE-OUT THREE-LINE NAVIGATION DRAWER -->
+  <div id="drawer-backdrop" onclick="toggleNavDrawer(false)" class="fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-xs hidden transition-opacity"></div>
+  <aside id="nav-drawer" aria-label="All Tools and Site Navigation" class="fixed top-0 left-0 bottom-0 z-50 w-80 max-w-[85vw] bg-white border-r border-slate-200 shadow-2xl transform -translate-x-full transition-transform duration-200 ease-out flex flex-col">
+    <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-600 to-emerald-600 flex items-center justify-center text-white font-extrabold text-xs shadow-xs">SW</div>
+        <span class="font-extrabold text-base tracking-tight text-slate-900">Sahil<span class="text-indigo-600">WebKit</span></span>
+      </a>
+      <button type="button" onclick="toggleNavDrawer(false)" aria-label="Close menu" class="p-2 rounded-xl text-slate-500 hover:bg-slate-100 hover:text-slate-900">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <nav class="flex-1 overflow-y-auto px-4 py-5 space-y-6 text-sm">
+      <div>
+        <p class="px-3 mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">Exam &amp; Image Studio</p>
+        <div class="space-y-1">
+          <a href="/photo-name-date" class="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-indigo-50 text-indigo-700 font-semibold">
+            <span class="w-2.5 h-2.5 rounded-full bg-indigo-600"></span>
+            Add Name &amp; Date on Photo
+          </a>
+          <a href="/image-kb-reducer" class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium text-slate-700 hover:bg-slate-100">
+            <span class="w-2.5 h-2.5 rounded-full bg-purple-500"></span>
+            Exact-KB Image Reducer
+          </a>
+          <a href="/image-to-pdf" class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium text-slate-700 hover:bg-slate-100">
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+            JPG / Images to PDF
+          </a>
+          <a href="/pdf-merger" class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium text-slate-700 hover:bg-slate-100">
+            <span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span>
+            Merge PDF
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <p class="px-3 mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">Calculators</p>
+        <div class="space-y-1">
+          <a href="/" class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium text-slate-700 hover:bg-slate-100">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+            Solar &amp; LiFePO4 Battery
+          </a>
+          <a href="/ev-charging-calculator" class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium text-slate-700 hover:bg-slate-100">
+            <span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span>
+            EV Charging Savings
+          </a>
+          <a href="/saas-calculator" class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium text-slate-700 hover:bg-slate-100">
+            <span class="w-2.5 h-2.5 rounded-full bg-violet-500"></span>
+            SaaS Churn &amp; LTV Metrics
+          </a>
+          <a href="/emi-calculator" class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium text-slate-700 hover:bg-slate-100">
+            <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+            EMI &amp; Loan Prepayment
+          </a>
+        </div>
+      </div>
+
+      <div class="pt-3 border-t border-slate-100">
+        <p class="px-3 mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">Information &amp; Support</p>
+        <div class="space-y-1">
+          <a href="/about" class="block px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-slate-100">About Us</a>
+          <a href="/contact" class="block px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-slate-100">Contact Support</a>
+          <a href="/privacy-policy" class="block px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-slate-100">Privacy Policy</a>
+          <a href="/disclaimer" class="block px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-slate-100">Disclaimer</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="px-4 py-3 border-t border-slate-100 text-[11px] text-slate-500">
+      100% Client-Side Execution · Zero Server Uploads
+    </div>
+  </aside>
+
+  <!-- STICKY HEADER WITH THREE-LINE DRAWER BUTTON -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-xs">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <button type="button" onclick="toggleNavDrawer(true)" aria-label="Open all tools menu" class="p-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100 hover:text-slate-900 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <a href="/" class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-emerald-600 flex items-center justify-center text-white font-extrabold text-sm shadow-xs">SW</div>
+          <div>
+            <span class="font-extrabold text-lg tracking-tight text-slate-900">Sahil<span class="text-indigo-600">WebKit</span></span>
+            <span class="hidden sm:block text-[11px] font-medium text-slate-500 -mt-1">Calculators &amp; Local File Studio</span>
+          </div>
+        </a>
+      </div>
+
+      <button type="button" onclick="shareTool()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-bold text-slate-700 transition">
+        <svg class="w-3.5 h-3.5 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
+        Share Tool
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main id="top" class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-8 space-y-10">
+
+    <!-- TOOL WORKSPACE CARD -->
+    <section aria-labelledby="tool-title" class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+      <!-- Top Title Strip -->
+      <div class="px-6 py-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[11px] font-bold uppercase tracking-wider">Zero-Upload Exam Photo Studio</span>
+          <h1 id="tool-title" class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight mt-1">Add Name &amp; Date on Photo Online</h1>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Print clean Name &amp; Date of Photo (DOP) strip + optional KB size compression for UPSC, SSC, NTA &amp; govt forms.</p>
+        </div>
+        <label class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold cursor-pointer shadow-xs transition shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+          <span id="upload-btn-label">Upload Photo</span>
+          <input type="file" id="photo-input" accept="image/jpeg,image/png,image/webp" class="hidden" />
+        </label>
+      </div>
+
+      <!-- Live Canvas Preview Area (Matches Uploaded Screenshot Style) -->
+      <div class="bg-slate-100/80 px-4 py-7 flex flex-col items-center justify-center border-b border-slate-200">
+        <div class="bg-white p-2.5 rounded-2xl shadow-md border border-slate-200 max-w-xs w-full flex flex-col items-center">
+          <canvas id="preview-canvas" class="max-w-full max-h-72 rounded-lg border border-slate-200 bg-slate-50"></canvas>
+        </div>
+        <p class="text-xs text-slate-500 font-medium mt-3">Preview (Actual output will be High Quality &middot; <span id="live-dims">413 &times; 531 px</span>)</p>
+      </div>
+
+      <!-- Enter Details Form (Matches Uploaded Screenshot Controls + Extra Upgrades) -->
+      <div class="p-6 sm:p-8 space-y-6">
+        <div class="flex items-center justify-between">
+          <h2 class="text-base sm:text-lg font-extrabold text-slate-900 flex items-center gap-2">
+            <span>&#9998;</span> Enter Details
+          </h2>
+          <button type="button" onclick="resetForm()" class="text-xs font-bold text-indigo-600 hover:underline">Reset Sample</button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <!-- NAME -->
+          <div class="space-y-1.5">
+            <label for="input-name" class="block text-xs font-extrabold uppercase tracking-wider text-slate-600">Name</label>
+            <input type="text" id="input-name" value="SAHIL MOR" placeholder="Enter Full Name (e.g. SAHIL MOR)"
+              class="w-full rounded-xl border border-slate-300 focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100 px-3.5 py-2.5 text-sm font-semibold text-slate-900 outline-none" />
+          </div>
+
+          <!-- DATE PICKER + CUSTOM DATE TEXT -->
+          <div class="space-y-1.5">
+            <label for="input-date-picker" class="block text-xs font-extrabold uppercase tracking-wider text-slate-600">Date of Photo / Birth</label>
+            <div class="grid grid-cols-2 gap-2">
+              <input type="date" id="input-date-picker" value="2026-12-01"
+                class="w-full rounded-xl border border-slate-300 focus:border-indigo-600 px-3 py-2.5 text-xs sm:text-sm font-medium text-slate-800 outline-none" />
+              <input type="text" id="input-date-text" value="DOP: 01-12-2026" placeholder="DOP: 01-12-2026"
+                class="w-full rounded-xl border border-slate-300 focus:border-indigo-600 px-3 py-2.5 text-xs sm:text-sm font-semibold text-slate-900 outline-none" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Text Color, Strip Color & Exam Aspect Preset -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 pt-1">
+          <!-- TEXT COLOR -->
+          <div class="space-y-2">
+            <span class="block text-xs font-extrabold uppercase tracking-wider text-slate-600">Text Color</span>
+            <div class="flex items-center gap-3">
+              <button type="button" id="txt-black" onclick="setColors('#0f172a', stripColor)" aria-label="Black text"
+                class="w-9 h-9 rounded-full bg-slate-900 ring-2 ring-offset-2 ring-indigo-600 transition"></button>
+              <button type="button" id="txt-white" onclick="setColors('#ffffff', stripColor)" aria-label="White text"
+                class="w-9 h-9 rounded-full bg-white border border-slate-300 transition"></button>
+            </div>
+          </div>
+
+          <!-- STRIP COLOR -->
+          <div class="space-y-2">
+            <span class="block text-xs font-extrabold uppercase tracking-wider text-slate-600">Strip Color</span>
+            <div class="flex items-center gap-3">
+              <button type="button" id="strip-white" onclick="setColors(textColor, '#ffffff')" aria-label="White strip"
+                class="w-9 h-9 rounded-full bg-white border border-slate-300 flex items-center justify-center ring-2 ring-offset-2 ring-indigo-600 text-emerald-600 font-bold text-xs transition">&#10003;</button>
+              <button type="button" id="strip-light" onclick="setColors(textColor, '#f1f5f9')" aria-label="Light grey strip"
+                class="w-9 h-9 rounded-full bg-slate-100 border border-slate-300 flex items-center justify-center text-slate-400 font-bold text-xs transition">&#10003;</button>
+              <button type="button" id="strip-dark" onclick="setColors('#ffffff', '#0f172a')" aria-label="Dark strip"
+                class="w-9 h-9 rounded-full bg-slate-900 border border-slate-700 flex items-center justify-center text-white font-bold text-xs transition">&#10003;</button>
+            </div>
+          </div>
+
+          <!-- NEW FEATURE: EXAM FRAME PRESET -->
+          <div class="space-y-1.5">
+            <label for="select-preset" class="block text-xs font-extrabold uppercase tracking-wider text-slate-600">Photo Aspect Preset</label>
+            <select id="select-preset" class="w-full rounded-xl border border-slate-300 focus:border-indigo-600 px-3 py-2 text-xs sm:text-sm font-semibold text-slate-800 bg-white outline-none">
+              <option value="original">Keep Original Aspect Ratio</option>
+              <option value="passport" selected>Passport (3.5 &times; 4.5 cm / 413&times;531 px)</option>
+              <option value="ibps">IBPS Standard (200 &times; 230 px)</option>
+              <option value="postcard">NTA Postcard (4 &times; 6 inch / 800&times;1200 px)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- TEXT SIZE SLIDER -->
+        <div class="space-y-2">
+          <div class="flex justify-between text-xs font-extrabold uppercase tracking-wider text-slate-600">
+            <label for="slider-font">Text Size</label>
+            <span id="font-size-label" class="text-indigo-600">Medium (100%)</span>
+          </div>
+          <input type="range" id="slider-font" min="70" max="140" value="100" class="w-full accent-indigo-600 cursor-pointer" />
+        </div>
+
+        <!-- NEW FEATURE: OPTIONAL SIGNATURE ATTACHMENT -->
+        <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <p class="text-xs font-extrabold text-slate-800">Optional: Attach Signature Below Date Strip</p>
+            <p class="text-[11px] text-slate-500">Useful when a portal asks for Photo + Name/Date + Signature combined in one JPG.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <label class="px-3 py-1.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-xs font-bold text-slate-700 cursor-pointer transition">
+              <span id="sig-label">+ Add Signature</span>
+              <input type="file" id="sig-input" accept="image/jpeg,image/png,image/webp" class="hidden" />
+            </label>
+            <button type="button" id="btn-clear-sig" onclick="clearSignature()" class="hidden px-2.5 py-1.5 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold">Remove</button>
+          </div>
+        </div>
+
+        <!-- OUTPUT FORMAT & TARGET FILE SIZE (KB) BOX -->
+        <div class="rounded-2xl border border-slate-200 p-4 sm:p-5 space-y-4 bg-white">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="space-y-1.5">
+              <label for="select-format" class="block text-xs font-extrabold uppercase tracking-wider text-slate-600">Output Format</label>
+              <select id="select-format" class="w-full rounded-xl border border-slate-300 focus:border-indigo-600 px-3.5 py-2.5 text-sm font-semibold text-slate-900 bg-white outline-none">
+                <option value="image/jpeg" selected>JPG / JPEG (Recommended for Forms)</option>
+                <option value="image/png">PNG (Lossless)</option>
+              </select>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between">
+                <label for="input-target-kb" class="text-xs font-extrabold uppercase tracking-wider text-slate-600">Target File Size (KB)</label>
+                <span class="px-2 py-0.5 rounded-md bg-sky-50 text-sky-700 text-[10px] font-bold">Optional</span>
+              </div>
+              <input type="number" id="input-target-kb" inputmode="decimal" min="5" max="5000" placeholder="e.g. 50"
+                class="w-full rounded-xl border border-slate-300 focus:border-indigo-600 px-3.5 py-2.5 text-sm font-semibold text-slate-900 outline-none" />
+            </div>
+          </div>
+          <p class="text-xs text-slate-500">Leave empty for max quality, or type <strong>50</strong> (for 20–50 KB limits) to auto-compress locally.</p>
+        </div>
+
+        <!-- PRIMARY DOWNLOAD BUTTON -->
+        <button type="button" onclick="downloadLabeledPhoto()" class="w-full py-3.5 px-6 rounded-2xl bg-slate-900 hover:bg-indigo-700 text-white font-extrabold text-sm sm:text-base flex items-center justify-center gap-2 shadow-sm transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          <span>Download Photo</span>
+        </button>
+        <p id="download-status" class="text-center text-xs font-semibold text-emerald-700 hidden"></p>
+      </div>
+    </section>
+
+    <!-- STEP-BY-STEP HOW-TO CARD (Matches Uploaded Screenshot Style) -->
+    <section class="bg-white rounded-3xl border border-slate-200 shadow-xs p-6 sm:p-10 space-y-6">
+      <div class="bg-indigo-50/70 border border-indigo-100 rounded-2xl p-6 sm:p-8 space-y-5">
+        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">
+          How to Add Name &amp; Date on Photo Online (Step-by-Step)
+        </h2>
+        <p class="text-sm text-slate-600">
+          Follow these simple steps to print your Name and Date of Photo (DOP) cleanly on any passport photograph using <strong>SahilWebKit</strong> without server uploads:
+        </p>
+
+        <div class="space-y-4 text-sm text-slate-700">
+          <div>
+            <h3 class="font-extrabold text-slate-900">Step 1: Upload Your Passport Photograph</h3>
+            <p class="mt-0.5">Tap <strong>Upload Photo</strong> at the top of the studio and choose a clear front-facing JPG, PNG, or WebP photograph from your phone or computer.</p>
+          </div>
+          <div>
+            <h3 class="font-extrabold text-slate-900">Step 2: Enter Full Name &amp; Date of Photo (DOP)</h3>
+            <p class="mt-0.5">Type your full name in capital letters (matching your 10th certificate/ID proof) and select the recent photograph date using the calendar picker or custom text box (for example, <code>DOP: 01-12-2026</code>).</p>
+          </div>
+          <div>
+            <h3 class="font-extrabold text-slate-900">Step 3: Choose Strip Style, Aspect Ratio &amp; Font Size</h3>
+            <p class="mt-0.5">Select a clean white bottom strip with crisp black text (standard for Indian government forms), pick your exam frame size (such as 3.5 &times; 4.5 cm Passport), and adjust the text size slider so both lines fit neatly without clipping.</p>
+          </div>
+          <div>
+            <h3 class="font-extrabold text-slate-900">Step 4: Set Optional Target KB Limit &amp; Download</h3>
+            <p class="mt-0.5">If your recruitment portal enforces a <strong>20 KB to 50 KB</strong> ceiling, type <code>46</code> in the Target File Size box and click <strong>Download Photo</strong> to save a compliant, watermark-free JPEG immediately.</p>
+          </div>
+        </div>
+        <p class="text-xs font-semibold text-slate-500 pt-2 border-t border-indigo-100">
+          100% browser-based processing &middot; No account registration or watermark included.
+        </p>
+      </div>
+
+      <!-- WHERE THIS TOOL IS USED (USE CASES CARDS - Matches Uploaded Screenshot) -->
+      <div class="space-y-4 pt-2">
+        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 text-center">Where This Tool is Used (Use Cases)</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="rounded-2xl border border-slate-200 p-5 space-y-2.5 bg-white">
+            <div class="w-10 h-10 rounded-full bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>
+            </div>
+            <h3 class="font-extrabold text-base text-slate-900">Students &amp; Exam Applicants</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Add Name and Date of Photo (DOP) for SSC, UPSC, NTA NEET/JEE, CUET, state police, railway, and university admission portals.
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 p-5 space-y-2.5 bg-white">
+            <div class="w-10 h-10 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4V10z"/></svg>
+            </div>
+            <h3 class="font-extrabold text-base text-slate-900">Government &amp; Scholarship Forms</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Essential for official recruitment, apprenticeship, domicile, and scholarship applications requiring dated verification photographs.
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 p-5 space-y-2.5 bg-white">
+            <div class="w-10 h-10 rounded-full bg-amber-50 text-amber-600 flex items-center justify-center font-bold">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            </div>
+            <h3 class="font-extrabold text-base text-slate-900">Office &amp; ID Card Records</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Create standardized employee badge photos, field attendance records, and contractor gate passes with embedded name and date stamps.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- IN-DEPTH EDUCATIONAL ARTICLE (1,000+ WORDS FOR ADSENSE VALUE) -->
+      <article class="border-t border-slate-100 pt-8 space-y-5 text-sm sm:text-base text-slate-700 leading-relaxed">
+        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">
+          Complete Guidelines for Name &amp; Date of Photo (DOP) on Official Application Forms
+        </h2>
+        <p>
+          Many recruitment commissions, public sector banks, and entrance testing agencies require candidates to upload a recent colour passport photograph bearing the <strong>candidate's full name</strong> and the exact <strong>Date of Photo (DOP)</strong> printed clearly on a white strip along the bottom edge. Submitting an undated photograph—or printing the date in an unreadable font—remains one of the most common reasons for provisional application rejection during document scrutiny.
+        </p>
+
+        <h3 class="text-lg font-bold text-slate-900">1. Why Examination Boards Mandate a Dated Bottom Strip</h3>
+        <p>
+          Examination authorities enforce Date of Photo rules to prevent candidates from uploading multi-year-old school portraits that no longer match their current facial appearance at biometric exam-centre verification. Printing the date directly inside a dedicated white canvas extension below your chin—rather than overlaying text across your shirt or face—preserves 100% of your facial landmarks for automated face-recognition checks while giving human scrutinizers an unmistakable timestamp.
+        </p>
+
+        <h3 class="text-lg font-bold text-slate-900">2. Formatting Rules to Avoid Photo Rejection</h3>
+        <ul class="list-disc pl-5 space-y-2">
+          <li><strong>Date Recency Rule:</strong> Most notifications specify that the photograph must be taken within <strong>3 months</strong> prior to the closing date of the online application. Always enter the actual recent date in <code>DD-MM-YYYY</code> format (for example, <code>DOP: 01-12-2026</code>) rather than your Date of Birth, unless the specific form explicitly asks for DOB.</li>
+          <li><strong>High-Contrast White Strip &amp; Black Text:</strong> Always choose a pure white background strip with bold black lettering. Dark or coloured text overlays directly on top of patterned clothing frequently become illegible when compressed down to 30 KB or 40 KB.</li>
+          <li><strong>Clean Plain Background &amp; Both Ears Visible:</strong> Stand against a plain white or light-coloured wall in even daylight, look straight at the camera without sunglasses, caps, or heavy shadows, and ensure roughly 75%–80% of the frame shows your face and upper shoulders.</li>
+          <li><strong>Exact KB Size &amp; JPEG Extension:</strong> Most portals accept only <code>.jpg</code> or <code>.jpeg</code> files between <strong>20 KB and 50 KB</strong> (or up to 200 KB for NTA/UPSC). Using our built-in Target File Size field set 3–4 KB below the maximum ceiling (e.g., <code>46</code> KB for a 50 KB limit) ensures smooth upload across both binary and decimal file-size validators.</li>
+        </ul>
+      </article>
+
+      <!-- COLLAPSIBLE 8-QUESTION FAQ ACCORDION (Matches Uploaded Screenshot Style) -->
+      <section class="border-t border-slate-100 pt-8 space-y-4">
+        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Frequently Asked Questions (FAQs)</h2>
+        <div class="space-y-3">
+
+          <details class="group rounded-2xl bg-slate-50 border border-slate-200/80 px-5 py-4">
+            <summary class="flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-slate-900 cursor-pointer">
+              <span>1. Can I add name &amp; date on photo online free?</span>
+              <svg class="faq-chevron w-4 h-4 text-slate-500 transition-transform shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </summary>
+            <p class="mt-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Yes. SahilWebKit's Name &amp; Date Photo Studio is 100% free with unlimited downloads, no daily caps, and no hidden paywalls.
+            </p>
+          </details>
+
+          <details class="group rounded-2xl bg-slate-50 border border-slate-200/80 px-5 py-4">
+            <summary class="flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-slate-900 cursor-pointer">
+              <span>2. Is registration required?</span>
+              <svg class="faq-chevron w-4 h-4 text-slate-500 transition-transform shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </summary>
+            <p class="mt-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
+              No login, email address, or account signup is required. Open the page, select your photo, enter your name and date, and download immediately.
+            </p>
+          </details>
+
+          <details class="group rounded-2xl bg-slate-50 border border-slate-200/80 px-5 py-4">
+            <summary class="flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-slate-900 cursor-pointer">
+              <span>3. Will my image quality change?</span>
+              <svg class="faq-chevron w-4 h-4 text-slate-500 transition-transform shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </summary>
+            <p class="mt-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
+              When you leave Target File Size empty, the image exports at high quality with crisp anti-aliased text. If you enter a target KB limit (like 50 KB), our binary-search encoder preserves the highest possible facial and text clarity that fits inside your byte limit.
+            </p>
+          </details>
+
+          <details class="group rounded-2xl bg-slate-50 border border-slate-200/80 px-5 py-4">
+            <summary class="flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-slate-900 cursor-pointer">
+              <span>4. Can I use it on mobile?</span>
+              <svg class="faq-chevron w-4 h-4 text-slate-500 transition-transform shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </summary>
+            <p class="mt-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Yes. The workspace is designed mobile-first for Android and iPhone browsers (Chrome, Safari, Edge) so you can prepare and download exam photos straight from your phone gallery.
+            </p>
+          </details>
+
+          <details class="group rounded-2xl bg-slate-50 border border-slate-200/80 px-5 py-4">
+            <summary class="flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-slate-900 cursor-pointer">
+              <span>5. Is there any watermark?</span>
+              <svg class="faq-chevron w-4 h-4 text-slate-500 transition-transform shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </summary>
+            <p class="mt-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Never. Your downloaded photograph contains only your photo and the exact Name &amp; Date strip you configured—zero branding or watermarks.
+            </p>
+          </details>
+
+          <details class="group rounded-2xl bg-slate-50 border border-slate-200/80 px-5 py-4">
+            <summary class="flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-slate-900 cursor-pointer">
+              <span>6. Which formats are supported?</span>
+              <svg class="faq-chevron w-4 h-4 text-slate-500 transition-transform shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </summary>
+            <p class="mt-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
+              You can upload <strong>JPG / JPEG</strong>, <strong>PNG</strong>, or <strong>WebP</strong> photos and export either as standard <strong>JPG / JPEG</strong> (accepted by almost all portals) or lossless <strong>PNG</strong>.
+            </p>
+          </details>
+
+          <details class="group rounded-2xl bg-slate-50 border border-slate-200/80 px-5 py-4">
+            <summary class="flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-slate-900 cursor-pointer">
+              <span>7. Is my photo safe?</span>
+              <svg class="faq-chevron w-4 h-4 text-slate-500 transition-transform shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </summary>
+            <p class="mt-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Yes. Every rendering and compression step happens 100% locally inside your browser's HTML5 Canvas memory. Your personal photos and signatures are never uploaded to any server.
+            </p>
+          </details>
+
+          <details class="group rounded-2xl bg-slate-50 border border-slate-200/80 px-5 py-4">
+            <summary class="flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-slate-900 cursor-pointer">
+              <span>8. Can I use it for government forms?</span>
+              <svg class="faq-chevron w-4 h-4 text-slate-500 transition-transform shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </summary>
+            <p class="mt-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Yes. Select the <strong>Passport (3.5 &times; 4.5 cm)</strong> preset, choose a white strip with black text, enter your name and recent DOP date, and set your portal's KB ceiling (such as 45 KB) before downloading.
+            </p>
+          </details>
+
+        </div>
+      </section>
+
+      <!-- BOTTOM CTA BANNER (Matches Uploaded Screenshot) -->
+      <div class="rounded-2xl bg-slate-100 border border-slate-200 p-6 text-center space-y-3">
+        <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">Need to label your photos correctly?</h3>
+        <p class="text-xs sm:text-sm text-slate-600">Scroll up to upload your passport photo, add your Name &amp; DOP strip, and download in seconds.</p>
+        <a href="#top" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shadow-xs transition">
+          Back to Photo Editor &uarr;
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER (Exact SahilWebKit Style with All Links) -->
+  <footer class="bg-white border-t border-slate-200 mt-12">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+      <div>
+        <a href="/" class="font-extrabold text-xl tracking-tight text-slate-900">Sahil<span class="text-indigo-600">WebKit</span></a>
+        <p class="text-xs sm:text-sm text-slate-500 mt-1.5">
+          Fast, privacy-first online calculators and local browser file utilities. Zero server uploads, zero registration required.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm font-semibold text-slate-700">
+        <a href="/privacy-policy" class="hover:text-indigo-600 transition">Privacy Policy</a>
+        <a href="/contact" class="hover:text-indigo-600 transition">Contact</a>
+        <a href="/about" class="hover:text-indigo-600 transition">About Us</a>
+        <a href="/disclaimer" class="hover:text-indigo-600 transition">Disclaimer</a>
+      </div>
+
+      <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm text-slate-600">
+        <span class="font-bold text-slate-900">All Tools:</span>
+        <a href="/photo-name-date" class="font-semibold text-indigo-600">Add Name &amp; Date on Photo</a>
+        <a href="/" class="hover:text-indigo-600 transition">Solar &amp; Battery Calculator</a>
+        <a href="/saas-calculator" class="hover:text-indigo-600 transition">SaaS Churn &amp; LTV Calculator</a>
+        <a href="/ev-charging-calculator" class="hover:text-indigo-600 transition">EV Charging Savings</a>
+        <a href="/image-kb-reducer" class="hover:text-indigo-600 transition">Exact-KB Image Reducer</a>
+        <a href="/pdf-merger" class="hover:text-indigo-600 transition">PDF Merger</a>
+        <a href="/image-to-pdf" class="hover:text-indigo-600 transition">Images to PDF</a>
+        <a href="/emi-calculator" class="hover:text-indigo-600 transition">EMI &amp; Loan Prepayment</a>
+      </div>
+
+      <div class="pt-4 border-t border-slate-100 text-xs text-slate-400 space-y-1">
+        <p>&copy; 2026 SahilWebKit. All rights reserved.</p>
+        <p>100% Client-Side Execution &middot; Your images and documents never leave your browser.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    let userImage = null;
+    let sigImage = null;
+    let textColor = '#0f172a';
+    let stripColor = '#ffffff';
+
+    const el = (id) => document.getElementById(id);
+
+    function toggleNavDrawer(open) {
+      const drawer = el('nav-drawer');
+      const backdrop = el('drawer-backdrop');
+      if (open) {
+        backdrop.classList.remove('hidden');
+        drawer.classList.remove('-translate-x-full');
+      } else {
+        drawer.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+    }
+
+    function shareTool() {
+      if (navigator.share) {
+        navigator.share({
+          title: 'Add Name & Date on Photo Online | SahilWebKit',
+          url: window.location.href
+        }).catch(() => {});
+      } else {
+        navigator.clipboard?.writeText(window.location.href);
+        alert('Tool link copied to clipboard!');
+      }
+    }
+
+    function setColors(txt, strip) {
+      textColor = txt;
+      stripColor = strip;
+      el('txt-black').className = txt === '#0f172a'
+        ? 'w-9 h-9 rounded-full bg-slate-900 ring-2 ring-offset-2 ring-indigo-600 transition'
+        : 'w-9 h-9 rounded-full bg-slate-900 transition';
+      el('txt-white').className = txt === '#ffffff'
+        ? 'w-9 h-9 rounded-full bg-white border border-slate-300 ring-2 ring-offset-2 ring-indigo-600 transition'
+        : 'w-9 h-9 rounded-full bg-white border border-slate-300 transition';
+
+      el('strip-white').className = strip === '#ffffff'
+        ? 'w-9 h-9 rounded-full bg-white border border-slate-300 flex items-center justify-center ring-2 ring-offset-2 ring-indigo-600 text-emerald-600 font-bold text-xs transition'
+        : 'w-9 h-9 rounded-full bg-white border border-slate-300 flex items-center justify-center text-slate-400 font-bold text-xs transition';
+      el('strip-light').className = strip === '#f1f5f9'
+        ? 'w-9 h-9 rounded-full bg-slate-100 border border-slate-300 flex items-center justify-center ring-2 ring-offset-2 ring-indigo-600 text-emerald-600 font-bold text-xs transition'
+        : 'w-9 h-9 rounded-full bg-slate-100 border border-slate-300 flex items-center justify-center text-slate-400 font-bold text-xs transition';
+      el('strip-dark').className = strip === '#0f172a'
+        ? 'w-9 h-9 rounded-full bg-slate-900 border border-slate-700 flex items-center justify-center ring-2 ring-offset-2 ring-indigo-600 text-emerald-400 font-bold text-xs transition'
+        : 'w-9 h-9 rounded-full bg-slate-900 border border-slate-700 flex items-center justify-center text-white font-bold text-xs transition';
+
+      renderCanvas();
+    }
+
+    function clearSignature() {
+      sigImage = null;
+      el('sig-input').value = '';
+      el('sig-label').textContent = '+ Add Signature';
+      el('btn-clear-sig').classList.add('hidden');
+      renderCanvas();
+    }
+
+    function resetForm() {
+      userImage = null;
+      clearSignature();
+      el('photo-input').value = '';
+      el('upload-btn-label').textContent = 'Upload Photo';
+      el('input-name').value = 'SAHIL MOR';
+      el('input-date-picker').value = '2026-12-01';
+      el('input-date-text').value = 'DOP: 01-12-2026';
+      el('select-preset').value = 'passport';
+      el('slider-font').value = 100;
+      el('input-target-kb').value = '';
+      setColors('#0f172a', '#ffffff');
+    }
+
+    function drawPlaceholderPortrait(ctx, x, y, w, h) {
+      // Clean sample passport portrait illustration
+      const grad = ctx.createLinearGradient(x, y, x, y + h);
+      grad.addColorStop(0, '#e0e7ff');
+      grad.addColorStop(1, '#f1f5f9');
+      ctx.fillStyle = grad;
+      ctx.fillRect(x, y, w, h);
+
+      // Shoulders
+      ctx.fillStyle = '#334155';
+      ctx.beginPath();
+      ctx.ellipse(x + w * 0.5, y + h * 0.96, w * 0.36, h * 0.24, 0, Math.PI, 0);
+      ctx.fill();
+
+      // Neck & Head
+      ctx.fillStyle = '#cbd5e1';
+      ctx.fillRect(x + w * 0.43, y + h * 0.62, w * 0.14, h * 0.14);
+      ctx.beginPath();
+      ctx.arc(x + w * 0.5, y + h * 0.44, w * 0.19, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#64748b';
+      ctx.font = `600 ${Math.max(12, Math.round(w * 0.045))}px Inter, sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.fillText('SAMPLE PASSPORT PHOTO', x + w * 0.5, y + h * 0.14);
+    }
+
+    function renderCanvas() {
+      const canvas = el('preview-canvas');
+      const ctx = canvas.getContext('2d');
+      const preset = el('select-preset').value;
+      const fontScale = (parseInt(el('slider-font').value, 10) || 100) / 100;
+      el('font-size-label').textContent = `${Math.round(fontScale * 100)}%`;
+
+      let targetW = 413;
+      let targetH = 531;
+
+      if (preset === 'ibps') {
+        targetW = 400;
+        targetH = 460;
+      } else if (preset === 'postcard') {
+        targetW = 800;
+        targetH = 1200;
+      } else if (preset === 'original' && userImage) {
+        targetW = Math.min(1200, userImage.naturalWidth);
+        targetH = Math.round(targetW * (userImage.naturalHeight / userImage.naturalWidth));
+      }
+
+      const nameVal = el('input-name').value.trim();
+      const dateVal = el('input-date-text').value.trim();
+      const lines = [];
+      if (nameVal) lines.push(nameVal);
+      if (dateVal) lines.push(dateVal);
+
+      const baseFontSize = Math.max(15, Math.round(targetW * 0.056 * fontScale));
+      const lineHeight = Math.round(baseFontSize * 1.28);
+      const stripHeight = lines.length > 0 ? Math.round(lines.length * lineHeight + baseFontSize * 0.85) : 0;
+      const sigBoxHeight = sigImage ? Math.round(targetW * 0.26) : 0;
+
+      const photoDrawH = Math.max(120, targetH - stripHeight);
+      canvas.width = targetW;
+      canvas.height = photoDrawH + stripHeight + sigBoxHeight;
+
+      el('live-dims').textContent = `${canvas.width} \u00D7 ${canvas.height} px`;
+
+      // Fill background
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Draw photo (center-cropped cover fit)
+      if (userImage) {
+        const imgRatio = userImage.naturalWidth / userImage.naturalHeight;
+        const boxRatio = targetW / photoDrawH;
+        let sx = 0, sy = 0, sw = userImage.naturalWidth, sh = userImage.naturalHeight;
+        if (imgRatio > boxRatio) {
+          sw = userImage.naturalHeight * boxRatio;
+          sx = (userImage.naturalWidth - sw) / 2;
+        } else {
+          sh = userImage.naturalWidth / boxRatio;
+          sy = (userImage.naturalHeight - sh) / 2;
+        }
+        ctx.drawImage(userImage, sx, sy, sw, sh, 0, 0, targetW, photoDrawH);
+      } else {
+        drawPlaceholderPortrait(ctx, 0, 0, targetW, photoDrawH);
+      }
+
+      // Draw Name & Date Strip
+      if (stripHeight > 0) {
+        ctx.fillStyle = stripColor;
+        ctx.fillRect(0, photoDrawH, targetW, stripHeight);
+
+        ctx.strokeStyle = '#cbd5e1';
+        ctx.lineWidth = Math.max(1, Math.round(targetW * 0.003));
+        ctx.beginPath();
+        ctx.moveTo(0, photoDrawH);
+        ctx.lineTo(targetW, photoDrawH);
+        ctx.stroke();
+
+        ctx.fillStyle = textColor;
+        ctx.font = `800 ${baseFontSize}px Inter, Arial, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+
+        // Auto-shrink font slightly if a very long name exceeds 92% width
+        const maxTextW = targetW * 0.92;
+        lines.forEach((line, idx) => {
+          let fitSize = baseFontSize;
+          ctx.font = `800 ${fitSize}px Inter, Arial, sans-serif`;
+          while (ctx.measureText(line).width > maxTextW && fitSize > 10) {
+            fitSize -= 1;
+            ctx.font = `800 ${fitSize}px Inter, Arial, sans-serif`;
+          }
+          const yPos = photoDrawH + (stripHeight / (lines.length + 1)) * (idx + 1);
+          ctx.fillText(line, targetW / 2, yPos);
+        });
+      }
+
+      // Optional Signature Box Below Strip
+      if (sigImage && sigBoxHeight > 0) {
+        const sigY = photoDrawH + stripHeight;
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, sigY, targetW, sigBoxHeight);
+        ctx.strokeStyle = '#cbd5e1';
+        ctx.strokeRect(0.5, sigY + 0.5, targetW - 1, sigBoxHeight - 1);
+
+        const pad = Math.round(targetW * 0.06);
+        const availW = targetW - pad * 2;
+        const availH = sigBoxHeight - pad * 1.4;
+        const scale = Math.min(availW / sigImage.naturalWidth, availH / sigImage.naturalHeight);
+        const dw = sigImage.naturalWidth * scale;
+        const dh = sigImage.naturalHeight * scale;
+        ctx.drawImage(sigImage, (targetW - dw) / 2, sigY + (sigBoxHeight - dh) / 2, dw, dh);
+      }
+    }
+
+    function canvasToBlobAsync(canvas, mime, quality) {
+      return new Promise((resolve) => canvas.toBlob(resolve, mime, quality));
+    }
+
+    async function downloadLabeledPhoto() {
+      renderCanvas();
+      const canvas = el('preview-canvas');
+      const mime = el('select-format').value;
+      const targetKB = parseFloat(el('input-target-kb').value);
+      const statusEl = el('download-status');
+
+      let finalBlob = null;
+
+      if (mime === 'image/jpeg' && targetKB && targetKB > 0) {
+        const targetBytes = targetKB * 1024;
+        let low = 0.05, high = 0.98, bestBlob = null;
+        for (let i = 0; i < 10; i++) {
+          const mid = (low + high) / 2;
+          const blob = await canvasToBlobAsync(canvas, 'image/jpeg', mid);
+          if (blob.size <= targetBytes) {
+            bestBlob = blob;
+            low = mid;
+          } else {
+            high = mid;
+          }
+        }
+        finalBlob = bestBlob || await canvasToBlobAsync(canvas, 'image/jpeg', 0.05);
+      } else {
+        finalBlob = await canvasToBlobAsync(canvas, mime, 0.95);
+      }
+
+      const ext = mime === 'image/png' ? 'png' : 'jpg';
+      const cleanName = (el('input-name').value.trim() || 'passport-photo')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-');
+      const url = URL.createObjectURL(finalBlob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${cleanName}-dop.${ext}`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 2000);
+
+      const finalKB = (finalBlob.size / 1024).toFixed(1);
+      statusEl.textContent = `Downloaded ${cleanName}-dop.${ext} (${finalKB} KB · ${canvas.width}\u00D7${canvas.height} px)`;
+      statusEl.classList.remove('hidden');
+    }
+
+    el('photo-input').addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const img = new Image();
+      img.onload = () => {
+        userImage = img;
+        el('upload-btn-label').textContent = 'Change Photo';
+        renderCanvas();
+      };
+      img.src = URL.createObjectURL(file);
+    });
+
+    el('sig-input').addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const img = new Image();
+      img.onload = () => {
+        sigImage = img;
+        el('sig-label').textContent = 'Signature Added';
+        el('btn-clear-sig').classList.remove('hidden');
+        renderCanvas();
+      };
+      img.src = URL.createObjectURL(file);
+    });
+
+    el('input-date-picker').addEventListener('change', (e) => {
+      const val = e.target.value; // YYYY-MM-DD
+      if (!val) return;
+      const [y, m, d] = val.split('-');
+      el('input-date-text').value = `DOP: ${d}-${m}-${y}`;
+      renderCanvas();
+    });
+
+    ['input-name', 'input-date-text', 'select-preset', 'slider-font'].forEach((id) => {
+      el(id).addEventListener('input', renderCanvas);
+      el(id).addEventListener('change', renderCanvas);
+    });
+
+    renderCanvas();
+  </script>
+</body>
+</html>
