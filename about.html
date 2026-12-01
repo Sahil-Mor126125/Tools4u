@@ -3,9 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>About SahilWebKit | Free Engineering Calculators &amp; Local File Tools</title>
-  <meta name="description" content="Learn about SahilWebKit (sahilwebkit.com), built by Sahil Mor to provide fast, privacy-first browser file tools and engineering/business calculators." />
+  <title>About SahilWebKit &amp; Sahil Mor Shab | Privacy-First Browser Utilities &amp; Calculators</title>
+  <meta name="description" content="Learn about SahilWebKit (sahilwebkit.com) and creator Sahil Mor Shab. Explore our mission to build 100% client-side PDF &amp; photo utilities, solar &amp; EV calculators, and engineering guides." />
+  <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://sahilwebkit.com/about" />
+
+  <!-- Open Graph Metadata -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SahilWebKit" />
+  <meta property="og:title" content="About SahilWebKit &amp; Sahil Mor Shab | SahilWebKit" />
+  <meta property="og:description" content="Meet Sahil Mor Shab, creator of SahilWebKit—free privacy-first browser utilities, exam photo tools, and quantitative calculators." />
+  <meta property="og:url" content="https://sahilwebkit.com/about" />
+
+  <!-- Fonts & Tailwind CSS -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -14,30 +24,131 @@
     tailwind.config = {
       theme: {
         extend: {
-          fontFamily: { sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'] }
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          }
         }
       }
-    }
+    };
   </script>
-  <style>
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-  </style>
-    
+
+  <!-- JSON-LD Structured Data: AboutPage & Person -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    "name": "About SahilWebKit",
+    "url": "https://sahilwebkit.com/about",
+    "mainEntity": {
+      "@type": "Person",
+      "name": "Sahil Mor Shab",
+      "alternateName": "Sahil Mor",
+      "url": "https://sahilwebkit.com/about",
+      "sameAs": [
+        "https://youtube.com/@sahilmorshab1261?si=fiK7e14NEQ7l4qzb"
+      ]
+    }
+  }
+  </script>
+
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5221282541425699"
-       crossorigin="anonymous"></script>
-<link rel="icon" type="image/png" sizes="192x192" href="/favicon.png" />
-<link rel="apple-touch-icon" href="/favicon.png" />
-
+     crossorigin="anonymous"></script>
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/favicon.png" />
 </head>
-<body class="bg-slate-50 text-slate-900 font-sans antialiased flex flex-col min-h-screen">
+<body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-indigo-100 selection:text-indigo-900 flex flex-col min-h-screen">
 
-  <!-- HEADER -->
+  <!-- ===================================================================== -->
+  <!-- SLIDE-OUT THREE-LINE NAVIGATION DRAWER                                -->
+  <!-- ===================================================================== -->
+  <div id="drawer-backdrop" onclick="toggleNavDrawer(false)" class="fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-xs hidden transition-opacity"></div>
+  <aside id="nav-drawer" aria-label="All Tools and Site Navigation" class="fixed top-0 left-0 bottom-0 z-50 w-80 max-w-[85vw] bg-white border-r border-slate-200 shadow-2xl transform -translate-x-full transition-transform duration-200 ease-out flex flex-col">
+    <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-600 to-emerald-600 flex items-center justify-center text-white font-extrabold text-xs shadow-xs">SW</div>
+        <span class="font-extrabold text-base tracking-tight text-slate-900">Sahil<span class="text-indigo-600">WebKit</span></span>
+      </a>
+      <button type="button" onclick="toggleNavDrawer(false)" aria-label="Close navigation menu" class="p-2 rounded-xl text-slate-500 hover:bg-slate-100 hover:text-slate-900">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <nav class="flex-1 overflow-y-auto px-4 py-5 space-y-6 text-sm">
+      <div>
+        <p class="px-3 mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">File &amp; Photo Studio (4)</p>
+        <div class="space-y-1">
+          <a href="/photo-name-date" class="flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition">
+            <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+            Add Name &amp; Date on Photo
+          </a>
+          <a href="/image-kb-reducer" class="flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition">
+            <span class="w-2 h-2 rounded-full bg-purple-500"></span>
+            Exact-KB Image Reducer
+          </a>
+          <a href="/pdf-merger" class="flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition">
+            <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+            PDF Merger
+          </a>
+          <a href="/image-to-pdf" class="flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition">
+            <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+            Images to PDF
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <p class="px-3 mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">Calculators (4)</p>
+        <div class="space-y-1">
+          <a href="/solar-calculator" class="flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            Solar &amp; LiFePO4 Battery
+          </a>
+          <a href="/ev-charging-calculator" class="flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition">
+            <span class="w-2 h-2 rounded-full bg-sky-500"></span>
+            EV Charging Savings
+          </a>
+          <a href="/saas-calculator" class="flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition">
+            <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
+            SaaS Churn &amp; LTV Metrics
+          </a>
+          <a href="/emi-calculator" class="flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition">
+            <span class="w-2 h-2 rounded-full bg-teal-500"></span>
+            EMI &amp; Loan Prepayment
+          </a>
+        </div>
+      </div>
+
+      <div class="pt-3 border-t border-slate-100">
+        <p class="px-3 mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">About &amp; Legal</p>
+        <div class="space-y-1">
+          <a href="/" class="block px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-slate-100">Home &amp; All Tools</a>
+          <a href="/about" class="block px-3 py-2 rounded-xl bg-indigo-50 text-indigo-700 font-semibold">About Us</a>
+          <a href="/contact" class="block px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-slate-100">Contact</a>
+          <a href="/privacy-policy" class="block px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-slate-100">Privacy Policy</a>
+          <a href="/disclaimer" class="block px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-slate-100">Disclaimer</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="px-4 py-3 border-t border-slate-100 text-[11px] text-slate-500">
+      100% Local Browser Processing
+    </div>
+  </aside>
+
+  <!-- ===================================================================== -->
+  <!-- HEADER WITH THREE-LINE BUTTON + BRAND + SHARE TOOL BUTTON             -->
+  <!-- ===================================================================== -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-xs">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3">
-      <div class="flex items-center justify-between gap-3">
-        <a href="/" class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-emerald-600 flex items-center justify-center text-white font-extrabold shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <button type="button" onclick="toggleNavDrawer(true)" aria-label="Open all tools menu" class="p-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100 hover:text-slate-900 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+
+        <a href="/" class="flex items-center gap-2.5 group shrink-0" aria-label="SahilWebKit Home">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 via-indigo-700 to-emerald-600 flex items-center justify-center text-white font-extrabold text-sm shadow-xs group-hover:scale-105 transition-transform">
             SW
           </div>
           <div>
@@ -47,80 +158,266 @@
         </a>
       </div>
 
-      <nav aria-label="Primary tools" class="mt-3 pt-2.5 border-t border-slate-100 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-        <a href="/" class="px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 whitespace-nowrap transition">Solar &amp; Battery</a>
-        <a href="/saas-calculator" class="px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 whitespace-nowrap transition">SaaS Metrics</a>
-        <a href="/ev-charging-calculator" class="px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 whitespace-nowrap transition">EV Savings</a>
-        <a href="/image-kb-reducer" class="px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 whitespace-nowrap transition">Image KB Reducer</a>
-        <a href="/pdf-merger" class="px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 whitespace-nowrap transition">PDF Merger</a>
-        <a href="/image-to-pdf" class="px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 whitespace-nowrap transition">Images to PDF</a>
-      </nav>
+      <button type="button" onclick="sharePage()" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-200 rounded-xl hover:bg-slate-50 active:scale-95 transition">
+        <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+        </svg>
+        <span>Share Page</span>
+      </button>
     </div>
   </header>
 
-  <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-10">
-    <article class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-10 shadow-xs space-y-6 text-slate-700 leading-relaxed">
-      <div class="border-b border-slate-100 pb-5">
-        <span class="inline-block px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold mb-2">About the Platform</span>
-        <h1 class="text-3xl font-extrabold text-slate-900">About SahilWebKit</h1>
-        <p class="text-sm text-slate-500 mt-1">Fast, private, zero-upload web utilities and quantitative calculators.</p>
-      </div>
+  <!-- ===================================================================== -->
+  <!-- MAIN CONTENT: ABOUT SAHILWEBKIT & CREATOR SAHIL MOR SHAB              -->
+  <!-- ===================================================================== -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-10">
 
-      <section class="space-y-3">
-        <h2 class="text-xl font-bold text-slate-900">Our Mission</h2>
-        <p>
-          <strong>SahilWebKit</strong> (<a href="https://sahilwebkit.com" class="text-indigo-600 underline">sahilwebkit.com</a>) was created to solve two everyday frustrations on the modern web: bloated online file converters that force users to upload sensitive PDFs and photos to unknown remote servers, and overly simplistic calculators that ignore real-world engineering and financial losses.
-        </p>
-        <p>
-          Every utility on SahilWebKit runs directly inside your browser—with no sign-up walls, no watermarks, and zero server-side file retention.
-        </p>
-      </section>
+    <article class="bg-white rounded-3xl border border-slate-200 shadow-xs p-6 sm:p-10 space-y-8 text-slate-700 leading-relaxed">
 
-      <section class="space-y-3">
-        <h2 class="text-xl font-bold text-slate-900">What You Can Do on SahilWebKit</h2>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
-            <h3 class="font-bold text-slate-900 text-sm">Engineering &amp; Financial Calculators</h3>
-            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
-              Off-grid Solar &amp; LiFePO4 battery sizing, SaaS LTV:CAC &amp; payback modeling, and EV home-charging cost comparisons built with realistic efficiency factors.
+      <!-- Page Header -->
+      <header class="border-b border-slate-100 pb-6 space-y-3">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold uppercase tracking-wider">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          About the Platform &amp; Creator
+        </span>
+        <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+          About SahilWebKit
+        </h1>
+        <p class="text-sm sm:text-base text-slate-500">
+          Fast, private, zero-upload web utilities and quantitative calculators built for everyday reliability.
+        </p>
+      </header>
+
+      <!-- Creator & YouTube Channel Spotlight Card -->
+      <section class="rounded-2xl bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white p-6 sm:p-8 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1.5">
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-rose-500/20 border border-rose-400/30 text-rose-300 text-[11px] font-bold uppercase tracking-wider">
+              Founder &amp; Official YouTube Channel
+            </span>
+            <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">
+              Sahil Mor Shab
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-300 max-w-xl leading-relaxed">
+              Creator of <strong>SahilWebKit</strong> (<code>sahilwebkit.com</code>), sharing practical technology tutorials, electronics &amp; EV projects, and step-by-step web tool walkthroughs on YouTube.
             </p>
           </div>
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
-            <h3 class="font-bold text-slate-900 text-sm">100% Local Browser File Studio</h3>
-            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
-              Compress JPEG/PNG images to exact KB targets, merge multi-page PDF documents, and convert scanned images into clean PDFs completely offline in your browser memory.
-            </p>
+
+          <div class="flex flex-wrap sm:flex-col gap-2.5 shrink-0">
+            <a href="https://youtube.com/@sahilmorshab1261?si=fiK7e14NEQ7l4qzb" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs sm:text-sm font-extrabold shadow-xs transition">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+              <span>Visit Sahil Mor Shab Channel</span>
+            </a>
+            <button type="button" onclick="openVideoPopup(true)"
+              class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold border border-white/15 transition">
+              <span>&#9654; Watch Featured Short</span>
+            </button>
           </div>
         </div>
       </section>
 
-      <section class="space-y-3">
-        <h2 class="text-xl font-bold text-slate-900">Who Builds SahilWebKit</h2>
+      <!-- Section 1: Our Mission -->
+      <section class="space-y-3 text-sm sm:text-base">
+        <h2 class="text-xl font-bold text-slate-900">1. Our Mission &amp; Zero-Upload Privacy Architecture</h2>
         <p>
-          SahilWebKit is developed and maintained by <strong>Sahil Mor</strong>, an Electronics &amp; Communication Engineering student and web developer based in Haryana, India. Combining hands-on experience in power electronics, battery systems, and lightweight client-side web architecture, Sahil built this suite to deliver instant, mobile-friendly tools for students, founders, homeowners, and professionals worldwide.
+          <strong>SahilWebKit</strong> (<a href="https://sahilwebkit.com" class="text-indigo-600 font-semibold underline">https://sahilwebkit.com</a>) was created by <strong>Sahil Mor Shab</strong> to solve a widespread problem on the modern web: everyday utility websites that force users to upload sensitive personal documents—such as Aadhaar cards, passport photographs, handwritten signatures, marksheets, and bank statements—onto remote servers just to compress an image or combine two PDFs.
+        </p>
+        <p>
+          Every file and image utility on SahilWebKit runs <strong>100% locally inside your web browser</strong> using HTML5 Canvas and client-side JavaScript engines (<code>pdf-lib</code>). Zero bytes of your personal documents ever leave your phone or laptop, ensuring total privacy, instant processing speeds, and zero watermarks.
         </p>
       </section>
 
-      <section class="space-y-3">
-        <h2 class="text-xl font-bold text-slate-900">Disclaimer &amp; Accuracy</h2>
-        <p class="text-sm text-slate-600">
-          All calculators on SahilWebKit are provided for informational, educational, and preliminary planning purposes. Before finalizing electrical installations, solar array wiring, or corporate financial commitments, always verify specifications with a certified engineer or licensed financial advisor.
+      <!-- Scroll Trigger Sentinel for Automatic Video Pop-up -->
+      <div id="video-scroll-trigger" class="h-1 w-full" aria-hidden="true"></div>
+
+      <!-- Section 2: What You Can Do on SahilWebKit -->
+      <section class="space-y-4 text-sm sm:text-base">
+        <h2 class="text-xl font-bold text-slate-900">2. What You Can Do on SahilWebKit</h2>
+        <p>
+          Our platform combines two specialized toolkits—each paired with transparent mathematical formulas, step-by-step guides, and real-world reference tables:
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="rounded-2xl bg-slate-50 border border-slate-200/80 p-5 space-y-2">
+            <h3 class="font-extrabold text-base text-slate-900">Local File &amp; Exam Photo Studio</h3>
+            <ul class="space-y-1.5 text-xs sm:text-sm text-slate-600">
+              <li>&bull; <a href="/photo-name-date" class="text-indigo-600 font-semibold hover:underline">Add Name &amp; Date on Photo</a> — Print DOP/DOB strips &amp; attach signatures for UPSC, SSC &amp; NTA forms.</li>
+              <li>&bull; <a href="/image-kb-reducer" class="text-indigo-600 font-semibold hover:underline">Exact-KB Image Reducer</a> — Hit strict 10 KB–50 KB upload ceilings without blurry artifacts.</li>
+              <li>&bull; <a href="/pdf-merger" class="text-indigo-600 font-semibold hover:underline">PDF Merger</a> — Combine PDFs in exact sequence, pick page ranges &amp; strip metadata offline.</li>
+              <li>&bull; <a href="/image-to-pdf" class="text-indigo-600 font-semibold hover:underline">Images to PDF</a> — Convert JPG, PNG &amp; WebP scans into clean A4 or Letter PDFs.</li>
+            </ul>
+          </div>
+
+          <div class="rounded-2xl bg-slate-50 border border-slate-200/80 p-5 space-y-2">
+            <h3 class="font-extrabold text-base text-slate-900">Engineering &amp; Quantitative Calculators</h3>
+            <ul class="space-y-1.5 text-xs sm:text-sm text-slate-600">
+              <li>&bull; <a href="/solar-calculator" class="text-indigo-600 font-semibold hover:underline">Off-Grid Solar &amp; LiFePO4 Calculator</a> — Size 12V/24V/48V battery banks, PV arrays &amp; MPPT controllers.</li>
+              <li>&bull; <a href="/ev-charging-calculator" class="text-indigo-600 font-semibold hover:underline">EV Charging Savings Calculator</a> — Compare wall-to-wheel EV cost/km against petrol vehicles.</li>
+              <li>&bull; <a href="/saas-calculator" class="text-indigo-600 font-semibold hover:underline">SaaS Churn &amp; LTV Calculator</a> — Model gross-margin LTV, LTV:CAC ratios &amp; payback months.</li>
+              <li>&bull; <a href="/emi-calculator" class="text-indigo-600 font-semibold hover:underline">EMI &amp; Loan Prepayment Calculator</a> — Simulate reducing-balance EMIs &amp; prepayment savings.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Editorial Integrity & Contact -->
+      <section class="space-y-3 text-sm sm:text-base">
+        <h2 class="text-xl font-bold text-slate-900">3. Editorial Standards &amp; Community Connection</h2>
+        <p>
+          Built in Haryana, India by <strong>Sahil Mor Shab</strong> (Sahil Mor), SahilWebKit is committed to accuracy, clean user experience, and strict compliance with web accessibility and advertising policies. All tools are supported by non-intrusive advertising so every utility remains completely free for students, engineers, and everyday users worldwide.
+        </p>
+        <p>
+          Subscribe to our official YouTube channel <a href="https://youtube.com/@sahilmorshab1261?si=fiK7e14NEQ7l4qzb" target="_blank" rel="noopener noreferrer" class="text-rose-600 font-bold underline">Sahil Mor Shab (@sahilmorshab1261)</a> for video tutorials, or reach out via our <a href="/contact" class="text-indigo-600 font-semibold underline">Contact page</a> and email <strong>support@sahilwebkit.com</strong>.
         </p>
       </section>
+
     </article>
+
   </main>
 
-  <!-- FOOTER -->
+  <!-- ===================================================================== -->
+  <!-- FLOATING AUTO-PLAY POP-UP VIDEO PLAYER ON SCROLL (Sahil Mor Shab)     -->
+  <!-- ===================================================================== -->
+  <div id="yt-scroll-popup" role="dialog" aria-label="Featured Video from Sahil Mor Shab"
+    class="fixed bottom-4 right-4 z-50 w-72 sm:w-80 bg-slate-950 text-white rounded-2xl shadow-2xl border border-slate-700/90 overflow-hidden transform translate-y-8 opacity-0 pointer-events-none transition-all duration-300">
+    <!-- Popup Top Bar -->
+    <div class="px-3.5 py-2.5 bg-slate-900 border-b border-slate-800 flex items-center justify-between gap-2">
+      <a href="https://youtube.com/@sahilmorshab1261?si=fiK7e14NEQ7l4qzb" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 min-w-0 group">
+        <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse shrink-0"></span>
+        <span class="text-xs font-extrabold text-white truncate group-hover:text-rose-400 transition">Sahil Mor Shab</span>
+      </a>
+      <div class="flex items-center gap-1 shrink-0">
+        <button type="button" onclick="closeVideoPopup()" aria-label="Close video popup"
+          class="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Responsive 9:16 / Compact Vertical Embed Container for YouTube Short kTUCMk4IzUQ -->
+    <div id="yt-iframe-container" class="w-full aspect-[9/12] bg-black relative flex items-center justify-center">
+      <!-- Iframe injected automatically when user scrolls down -->
+    </div>
+
+    <!-- Popup Bottom Channel Link -->
+    <div class="px-3.5 py-2 bg-slate-900 border-t border-slate-800 flex items-center justify-between text-[11px]">
+      <span class="text-slate-400">Official Channel</span>
+      <a href="https://youtube.com/@sahilmorshab1261?si=fiK7e14NEQ7l4qzb" target="_blank" rel="noopener noreferrer" class="font-bold text-rose-400 hover:text-rose-300">
+        Subscribe on YouTube &rarr;
+      </a>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER (Exact SahilWebKit Style + Centered "All Rights Reserved")     -->
+  <!-- ===================================================================== -->
   <footer class="bg-white border-t border-slate-200 mt-12">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-      <div>© 2026 <strong class="text-slate-800">SahilWebKit</strong> · Free Browser Utilities &amp; Engineering Calculators</div>
-      <div class="flex flex-wrap items-center gap-4">
-        <a href="/" class="hover:text-indigo-600">Home</a>
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+      <div>
+        <a href="/" class="font-extrabold text-xl tracking-tight text-slate-900">Sahil<span class="text-indigo-600">WebKit</span></a>
+        <p class="text-xs sm:text-sm text-slate-500 mt-1.5">
+          Fast, privacy-first online calculators and local browser file utilities. Zero server uploads, zero registration required.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm font-semibold text-slate-700">
+        <a href="/privacy-policy" class="hover:text-indigo-600 transition">Privacy Policy</a>
+        <a href="/contact" class="hover:text-indigo-600 transition">Contact</a>
         <a href="/about" class="font-bold text-indigo-600">About Us</a>
-        <a href="/contact" class="hover:text-indigo-600">Contact</a>
-        <a href="/privacy-policy" class="hover:text-indigo-600">Privacy Policy</a>
+        <a href="/disclaimer" class="hover:text-indigo-600 transition">Disclaimer</a>
+        <a href="https://youtube.com/@sahilmorshab1261?si=fiK7e14NEQ7l4qzb" target="_blank" rel="noopener noreferrer" class="text-rose-600 hover:text-rose-700 transition">YouTube (Sahil Mor Shab)</a>
+      </div>
+
+      <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm text-slate-600">
+        <span class="font-bold text-slate-900">All Tools:</span>
+        <a href="/photo-name-date" class="hover:text-indigo-600 transition">Add Name &amp; Date on Photo</a>
+        <a href="/solar-calculator" class="hover:text-indigo-600 transition">Solar &amp; Battery Calculator</a>
+        <a href="/saas-calculator" class="hover:text-indigo-600 transition">SaaS Churn &amp; LTV Calculator</a>
+        <a href="/ev-charging-calculator" class="hover:text-indigo-600 transition">EV Charging Savings</a>
+        <a href="/image-kb-reducer" class="hover:text-indigo-600 transition">Exact-KB Image Reducer</a>
+        <a href="/pdf-merger" class="hover:text-indigo-600 transition">PDF Merger</a>
+        <a href="/image-to-pdf" class="hover:text-indigo-600 transition">Images to PDF</a>
+        <a href="/emi-calculator" class="hover:text-indigo-600 transition">EMI &amp; Loan Prepayment</a>
+      </div>
+
+      <div class="pt-4 border-t border-slate-100 text-center text-xs text-slate-400 space-y-1">
+        <p>&copy; 2026 SahilWebKit. All rights reserved.</p>
+        <p>100% Client-Side Execution &middot; Your images and documents never leave your browser.</p>
       </div>
     </div>
   </footer>
+
+  <script>
+    let popupOpened = false;
+    let popupDismissed = false;
+
+    function toggleNavDrawer(open) {
+      const drawer = document.getElementById('nav-drawer');
+      const backdrop = document.getElementById('drawer-backdrop');
+      if (open) {
+        backdrop.classList.remove('hidden');
+        drawer.classList.remove('-translate-x-full');
+      } else {
+        drawer.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+    }
+
+    function sharePage() {
+      if (navigator.share) {
+        navigator.share({
+          title: 'About SahilWebKit & Sahil Mor Shab',
+          url: window.location.href
+        }).catch(() => {});
+      } else {
+        navigator.clipboard?.writeText(window.location.href);
+        alert('Page link copied to clipboard!');
+      }
+    }
+
+    function openVideoPopup(forceManual) {
+      if (popupDismissed && !forceManual) return;
+      if (popupOpened && !forceManual) return;
+
+      const popup = document.getElementById('yt-scroll-popup');
+      const container = document.getElementById('yt-iframe-container');
+
+      // Embed YouTube Short ID kTUCMk4IzUQ with autoplay=1&mute=1 (required by mobile/desktop browsers for automatic playback)
+      if (!container.querySelector('iframe')) {
+        container.innerHTML = `
+          <iframe
+            class="w-full h-full"
+            src="https://www.youtube.com/embed/kTUCMk4IzUQ?autoplay=1&mute=1&playsinline=1&rel=0&loop=1&playlist=kTUCMk4IzUQ"
+            title="Sahil Mor Shab Featured YouTube Video"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen>
+          </iframe>
+        `;
+      }
+
+      popup.classList.remove('translate-y-8', 'opacity-0', 'pointer-events-none');
+      popup.classList.add('translate-y-0', 'opacity-100');
+      popupOpened = true;
+    }
+
+    function closeVideoPopup() {
+      const popup = document.getElementById('yt-scroll-popup');
+      const container = document.getElementById('yt-iframe-container');
+      popup.classList.add('translate-y-8', 'opacity-0', 'pointer-events-none');
+      popup.classList.remove('translate-y-0', 'opacity-100');
+      container.innerHTML = ''; // Stop playback when closed
+      popupOpened = false;
+      popupDismissed = true;
+    }
+
+    // Trigger automatic pop-up video playback when user scrolls down
+    window.addEventListener('scroll', () => {
+      if (!popupOpened && !popupDismissed && window.scrollY > 180) {
+        openVideoPopup(false);
+      }
+    }, { passive: true });
+  </script>
 </body>
 </html>
