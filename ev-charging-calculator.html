@@ -232,7 +232,7 @@
       <span class="text-xs text-slate-400 mt-1">48px clearance below calculator prevents accidental clicks</span>
     </div> -->
 
-    <!-- 700-WORD EV CHARGING GUIDE & FAQ -->
+    <!-- 700-WORD EV CHARGING GUIDE & FAQ --
     <article class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs space-y-6 text-slate-700 leading-relaxed">
       <h2 class="text-2xl font-extrabold text-slate-900">How to Calculate Real-World EV Home Charging Costs &amp; Savings</h2>
       <p>
@@ -281,7 +281,7 @@
       <!-- AD SLOT 3: MID-ARTICLE --
       <div aria-label="Advertisement" class="my-8 min-h-[250px] rounded-2xl border border-dashed border-slate-300 bg-slate-50 flex flex-col items-center justify-center text-center px-4 py-6">
         <span class="text-[10px] font-bold tracking-widest uppercase text-slate-400">Advertisement · In-Article Responsive Unit</span>
-      </div>-->
+      </div>--
 
       <h3 class="text-lg font-bold text-slate-900">3. Frequently Asked Questions</h3>
       <div class="space-y-4">
@@ -298,7 +298,190 @@
           </p>
         </div>
       </div>
-    </article>
+    </article>-->
+    <!-- EDUCATIONAL GUIDE & FAQ: EV CHARGING SAVINGS CALCULATOR -->
+<article class="bg-white rounded-2xl border border-slate-200 shadow-xs p-6 sm:p-10 space-y-8 text-slate-700 leading-relaxed">
+
+  <header class="border-b border-slate-100 pb-6 space-y-2">
+    <span class="inline-block px-3 py-1 rounded-full bg-sky-50 text-sky-700 text-xs font-bold uppercase tracking-wider">
+      Complete Electric Vehicle Running Cost &amp; Charging Math Guide
+    </span>
+    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+      How to Calculate True EV Cost per Kilometre, Charging Losses &amp; Break-Even Payback
+    </h2>
+    <p class="text-sm sm:text-base text-slate-500">
+      Switching from a petrol scooter or car to an electric vehicle cuts daily fuel expenditure dramatically—but comparing sticker battery capacity against petrol pump prices without accounting for charger conversion efficiency, home vs. public DC tariffs, and upfront purchase price gaps gives a misleading picture.
+    </p>
+  </header>
+
+  <section class="space-y-3">
+    <h3 class="text-xl font-bold text-slate-900">1. The Real Engineering Formulas Behind EV Energy Consumption</h3>
+    <p>
+      An electric vehicle draws slightly more electricity from your wall socket than the net kilowatt-hours stored inside the battery pack because the onboard AC-to-DC rectifier, battery management system (BMS), and thermal cooling fans consume power during charging. Use these exact equations—built into <strong>SahilWebKit's EV Charging Savings Calculator</strong>—to compute true running cost:
+    </p>
+    <ul class="list-disc pl-5 space-y-2.5 text-sm sm:text-base">
+      <li>
+        <strong>Net Vehicle Consumption (Wh/km or kWh per 100 km):</strong> Divide usable battery energy by real-world driving range on a single charge:
+        <div class="mt-1.5 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 font-mono text-xs sm:text-sm text-slate-800">
+          Driving Efficiency (kWh/km) = Usable Battery Capacity (kWh) &divide; Real-World Range (km)
+        </div>
+      </li>
+      <li>
+        <strong>Wall-to-Wheel Electricity Cost per km (Including ~10%–12% Charging Loss):</strong> Divide your electricity tariff per unit (kWh) by charging efficiency (~0.88 to 0.90 for Level 2 AC charging) and multiply by driving consumption:
+        <div class="mt-1.5 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 font-mono text-xs sm:text-sm text-slate-800">
+          EV Cost per km = (kWh/km &divide; Charger Efficiency) &times; Electricity Tariff per kWh
+        </div>
+      </li>
+      <li>
+        <strong>Equivalent Petrol Vehicle Fuel Cost per km:</strong> Divide current petrol price per litre by real-world city mileage (km/l):
+        <div class="mt-1.5 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 font-mono text-xs sm:text-sm text-slate-800">
+          ICE Fuel Cost per km = Fuel Price per Litre &divide; Vehicle Mileage (km/l)
+        </div>
+      </li>
+      <li>
+        <strong>Upfront Price Premium Break-Even Distance (km):</strong> Divide the extra purchase price paid for the EV over a comparable petrol model by your net per-kilometre fuel savings:
+        <div class="mt-1.5 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 font-mono text-xs sm:text-sm text-slate-800">
+          Break-Even Distance (km) = Upfront EV Price Difference &divide; (ICE Cost/km &minus; EV Cost/km)
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="space-y-4">
+    <h3 class="text-xl font-bold text-slate-900">2. Real-World Cost Comparison: Home AC vs. Public DC Fast Charging vs. Petrol</h3>
+    <p class="text-sm sm:text-base">
+      Where you plug in matters almost as much as what you drive. Charging overnight on a residential or dedicated EV meter costs a fraction of commercial highway DC fast chargers:
+    </p>
+
+    <div class="overflow-x-auto rounded-xl border border-slate-200">
+      <table class="w-full text-left border-collapse text-xs sm:text-sm">
+        <thead>
+          <tr class="bg-slate-50 border-b border-slate-200 text-slate-900">
+            <th class="py-3 px-4 font-bold">Vehicle Category &amp; Energy Source</th>
+            <th class="py-3 px-4 font-bold">Typical Consumption / Mileage</th>
+            <th class="py-3 px-4 font-bold">Tariff / Fuel Rate</th>
+            <th class="py-3 px-4 font-bold">Net Running Cost / km</th>
+            <th class="py-3 px-4 font-bold">Monthly Cost (1,200 km)</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-200">
+          <tr>
+            <td class="py-3 px-4 font-semibold text-slate-900">Electric Scooter (Home AC Socket)</td>
+            <td class="py-3 px-4">3.2 kWh / 100 km (~32 Wh/km)</td>
+            <td class="py-3 px-4">&#8377;7.50 / kWh (Home)</td>
+            <td class="py-3 px-4 font-semibold text-emerald-700">&#8377;0.27 / km</td>
+            <td class="py-3 px-4">&#8377;324</td>
+          </tr>
+          <tr>
+            <td class="py-3 px-4 font-semibold text-slate-900">110cc–125cc Petrol Scooter</td>
+            <td class="py-3 px-4">45 km / litre (City traffic)</td>
+            <td class="py-3 px-4">&#8377;96.00 / litre</td>
+            <td class="py-3 px-4 text-rose-700">&#8377;2.13 / km</td>
+            <td class="py-3 px-4">&#8377;2,556</td>
+          </tr>
+          <tr>
+            <td class="py-3 px-4 font-semibold text-slate-900">Compact Electric SUV (Home AC Wallbox)</td>
+            <td class="py-3 px-4">14.0 kWh / 100 km (140 Wh/km)</td>
+            <td class="py-3 px-4">&#8377;8.00 / kWh (Home)</td>
+            <td class="py-3 px-4 font-semibold text-emerald-700">&#8377;1.26 / km</td>
+            <td class="py-3 px-4">&#8377;1,512</td>
+          </tr>
+          <tr>
+            <td class="py-3 px-4 font-semibold text-slate-900">Compact Electric SUV (Highway DC Fast)</td>
+            <td class="py-3 px-4">14.0 kWh / 100 km (140 Wh/km)</td>
+            <td class="py-3 px-4">&#8377;21.00 / kWh (+GST)</td>
+            <td class="py-3 px-4 text-amber-700">&#8377;3.25 / km</td>
+            <td class="py-3 px-4">&#8377;3,900</td>
+          </tr>
+          <tr>
+            <td class="py-3 px-4 font-semibold text-slate-900">Compact Petrol Automatic SUV</td>
+            <td class="py-3 px-4">13.5 km / litre (City + Highway)</td>
+            <td class="py-3 px-4">&#8377;96.00 / litre</td>
+            <td class="py-3 px-4 text-rose-700">&#8377;7.11 / km</td>
+            <td class="py-3 px-4">&#8377;8,532</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="space-y-3">
+    <h3 class="text-xl font-bold text-slate-900">3. Worked Payback Example: Compact Electric Car vs. Petrol Car</h3>
+    <p class="text-sm sm:text-base">
+      Suppose an electric hatchback costs <strong>&#8377;2,20,000 ($2,600)</strong> more upfront than its petrol equivalent, and you drive <strong>1,500 km per month (18,000 km/year)</strong> with 85% home charging at &#8377;8/kWh and 15% public fast charging at &#8377;20/kWh:
+    </p>
+    <ul class="list-disc pl-5 space-y-2 text-sm sm:text-base">
+      <li>
+        <strong>Blended EV Running Cost:</strong> At 135 Wh/km and 89% charger efficiency, your blended energy cost averages <strong>&#8377;1.49/km</strong>—or <strong>&#8377;2,235/month</strong>.
+      </li>
+      <li>
+        <strong>Equivalent Petrol Fuel Spend:</strong> At 14 km/l and &#8377;96/litre, the petrol car costs <strong>&#8377;6.86/km</strong>—or <strong>&#8377;10,290/month</strong>.
+      </li>
+      <li>
+        <strong>Net Monthly Fuel Savings &amp; Break-Even Point:</strong> You save <strong>&#8377;8,055 every month</strong> (&#8377;96,660/year) on fuel alone, recovering the entire &#8377;2,20,000 upfront price difference in just <strong>41,000 km (~2.3 years)</strong>—before even counting lower periodic oil-filter maintenance costs.
+      </li>
+    </ul>
+  </section>
+
+  <section class="space-y-3">
+    <h3 class="text-xl font-bold text-slate-900">4. Practical Habits to Maximize EV Battery Longevity &amp; Efficiency</h3>
+    <p class="text-sm sm:text-base">
+      Keep daily AC charging between <strong>20% and 80% State of Charge (SoC)</strong> for NMC battery packs (while charging LFP battery packs to <strong>100% once a week</strong> so the BMS can balance cell voltages accurately), maintain manufacturer-recommended cold tyre PSI, and use moderate regenerative braking in stop-and-go city traffic to recover up to 15%–20% of kinetic energy back into the pack.
+    </p>
+  </section>
+
+  <!-- FAQ SECTION (6 QUESTIONS) -->
+  <section class="border-t border-slate-200 pt-8 space-y-4">
+    <h3 class="text-xl font-bold text-slate-900">Frequently Asked Questions (FAQ)</h3>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+      <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-1.5">
+        <h4 class="font-bold text-sm text-slate-900">1. Why does my electricity meter show 33 kWh used when my EV battery is only 30 kWh?</h4>
+        <p class="text-xs sm:text-sm text-slate-600">
+          Roughly 8% to 12% of wall electricity is consumed as heat inside the onboard AC-to-DC charger, voltage conversion circuits, and battery cooling pump during charging. Our calculator automatically includes this wall-to-battery loss factor so your bill estimate matches your actual meter reading.
+        </p>
+      </div>
+
+      <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-1.5">
+        <h4 class="font-bold text-sm text-slate-900">2. Should I apply for a separate domestic EV electricity meter connection?</h4>
+        <p class="text-xs sm:text-sm text-slate-600">
+          If your regular household bill already crosses into the highest slab tariff (&#8377;8–&#8377;10+/kWh), adding an EV will push all extra units into that top slab. Many state electricity boards offer dedicated LT EV connections at flat subsidized rates (&#8377;4.50–&#8377;6.50/kWh) that pay back the meter deposit within 4–6 months.
+        </p>
+      </div>
+
+      <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-1.5">
+        <h4 class="font-bold text-sm text-slate-900">3. Does highway driving above 90 km/h increase EV electricity consumption?</h4>
+        <p class="text-xs sm:text-sm text-slate-600">
+          Yes. Aerodynamic drag grows with the square of vehicle speed, and EVs lack multi-speed highway overdrive gears. Driving at 100–110 km/h typically consumes 20% to 30% more Wh/km than steady city or 70–80 km/h cruising.
+        </p>
+      </div>
+
+      <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-1.5">
+        <h4 class="font-bold text-sm text-slate-900">4. How much power does the EV air conditioner consume while parked in traffic?</h4>
+        <p class="text-xs sm:text-sm text-slate-600">
+          An electric compressor running in 40&deg;C summer heat draws roughly <strong>1.0 kW to 1.8 kW</strong> initially to cool the cabin, then settles around <strong>0.5 kW to 0.8 kW</strong>—meaning an hour of stationary traffic consumes less than 1 unit (kWh) of battery energy.
+        </p>
+      </div>
+
+      <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-1.5">
+        <h4 class="font-bold text-sm text-slate-900">5. Does frequent DC fast charging damage an EV battery pack?</h4>
+        <p class="text-xs sm:text-sm text-slate-600">
+          Occasional DC fast charging on highway road trips is completely safe because liquid-cooled BMS systems throttle current when cell temperatures rise. However, relying on high-power DC fast charging daily instead of gentle overnight Level 2 AC charging accelerates long-term capacity fade.
+        </p>
+      </div>
+
+      <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-1.5">
+        <h4 class="font-bold text-sm text-slate-900">6. What is the real-world difference between LFP and NMC batteries in electric cars?</h4>
+        <p class="text-xs sm:text-sm text-slate-600">
+          <strong>LFP (Lithium Iron Phosphate)</strong> packs tolerate regular 100% charging, handle high ambient temperatures better, and offer 3,000+ charge cycles. <strong>NMC (Nickel Manganese Cobalt)</strong> packs offer higher energy density (lighter weight for long range) and slightly stronger cold-weather performance.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+</article>
+
   </main>
 
   <!-- FOOTER -->
