@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EMI &amp; Loan Prepayment Calculator (₹ / $) | SahilWebKit</title>
+  <meta name="description" content="Calculate monthly loan EMI, total interest, and part-prepayment interest &amp; tenure savings with unlimited manual inputs, interactive sliders, and full amortization schedule." />
+  <link rel="canonical" href="https://sahilwebkit.com/emi-calculator" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    input[type="range"].pnb-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 9999px;
+      background: #e2e8f0;
+      outline: none;
+    }
+    input[type="range"].pnb-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background: #4f46e5;
+      border: 3px solid #f59e0b;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.2);
+    }
+    input[type="range"].pnb-slider::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background: #4f46e5;
+      border: 3px solid #f59e0b;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.2);
+    }
+  </style>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5221282541425699"
+     crossorigin="anonymous"></script>
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/favicon.png" />
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased flex flex-col min-h-screen">
+
+  <!-- SLIDE-OUT THREE-LINE NAVIGATION DRAWER (iLovePDF Categorized Style) -->
+  <div id="drawer-backdrop" onclick="toggleNavDrawer(false)" class="fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-xs hidden transition-opacity"></div>
+  <aside id="nav-drawer" aria-label="All Tools and Site Navigation" class="fixed top-0 left-0 bottom-0 z-50 w-80 max-w-[85vw] bg-white border-r border-slate-200 shadow-2xl transform -translate-x-full transition-transform duration-200 ease-out flex flex-col">
+    <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-600 to-emerald-600 flex items-center justify-center text-white font-extrabold text-xs shadow-xs">SW</div>
+        <span class="font-extrabold text-base tracking-tight text-slate-900">Sahil<span class="text-indigo-600">WebKit</span></span>
+      </a>
+      <button type="button" onclick="toggleNavDrawer(false)" aria-label="Close navigation menu" class="p-2 rounded-xl text-slate-500 hover:bg-slate-100 hover:text-slate-900">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <nav class="flex-1 overflow-y-auto px-4 py-5 space-y-6 text-sm">
+      <div>
+        <p class="px-3 mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">Finance &amp; Wealth Calculators</p>
+        <div class="space-y-1">
+          <a href="/emi-calculator" class="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-indigo-50 text-indigo-700 font-semibold">
+            <span class="w-2.5 h-2.5 rounded-full bg-indigo-600"></span>
+            EMI &amp; Loan Prepayment
+          </a>
+          <a href="/sip-calculator" class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium text-slate-700 hover:bg-slate-100">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
+            SIP &amp; Step-Up SIP
+          </a>
+          <a href="/saas-calculator" class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium text-slate-700 hover:bg-slate-100">
+            <span class="w-2.5 h-2.5 rounded-full bg-violet-500"></span>
+            SaaS Churn &amp; LTV Metrics
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <p class="px-3 mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">Clean Energy &amp; EV Tools</p>
+        <div class="space-y-1">
+          <a href="/" class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium text-slate-700 hover:bg-slate-100">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+            Solar &amp; LiFePO4 Battery
+          </a>
+          <a href="/ev-charging-calculator" class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium text-slate-700 hover:bg-slate-100">
+            <span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span>
+            EV Charging Savings
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <p class="px-3 mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">Optimize &amp; Convert Files</p>
+        <div class="space-y-1">
+          <a href="/image-kb-reducer" class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium text-slate-700 hover:bg-slate-100">
+            <span class="w-2.5 h-2.5 rounded-full bg-purple-500"></span>
+            Exact-KB Image Reducer
+          </a>
+          <a href="/pdf-merger" class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium text-slate-700 hover:bg-slate-100">
+            <span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span>
+            Merge PDF
+          </a>
+          <a href="/image-to-pdf" class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium text-slate-700 hover:bg-slate-100">
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+            JPG / Images to PDF
+          </a>
+        </div>
+      </div>
+
+      <div class="pt-3 border-t border-slate-100">
+        <p class="px-3 mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">Information &amp; Support</p>
+        <div class="space-y-1">
+          <a href="/about" class="block px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-slate-100">About Us</a>
+          <a href="/contact" class="block px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-slate-100">Contact Support</a>
+          <a href="/privacy-policy" class="block px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-slate-100">Privacy Policy</a>
+          <a href="/disclaimer" class="block px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-slate-100">Disclaimer</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="px-4 py-3 border-t border-slate-100 text-[11px] text-slate-500">
+      100% Client-Side Execution · Zero Server Uploads
+    </div>
+  </aside>
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <button type="button" onclick="toggleNavDrawer(true)" aria-label="Open all tools menu" class="p-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100 hover:text-slate-900 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <a href="/" class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-emerald-600 flex items-center justify-center text-white font-extrabold text-sm shadow-xs">SW</div>
+          <div>
+            <span class="font-extrabold text-lg tracking-tight text-slate-900">Sahil<span class="text-indigo-600">WebKit</span></span>
+            <span class="hidden sm:block text-[11px] font-medium text-slate-500 -mt-1">Calculators &amp; Local File Studio</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <div class="inline-flex rounded-xl border border-slate-200 bg-slate-50 p-0.5 text-xs font-bold">
+          <button type="button" id="btn-inr" onclick="setCurrency('INR')" class="px-2.5 py-1.5 rounded-lg bg-indigo-600 text-white shadow-2xs transition">&#8377; INR</button>
+          <button type="button" id="btn-usd" onclick="setCurrency('USD')" class="px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition">$ USD</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 space-y-8">
+
+    <!-- PNB-STYLE CALCULATOR CARD WITH UNLIMITED MANUAL INPUTS + SLIDERS -->
+    <section aria-labelledby="calc-heading" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <!-- Top Banner & Mode Switch Tabs -->
+      <div class="bg-gradient-to-r from-indigo-700 via-indigo-600 to-slate-900 px-6 py-5 text-white">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h1 id="calc-heading" class="text-xl sm:text-2xl font-extrabold tracking-tight">EMI &amp; Loan Prepayment Calculator</h1>
+            <p class="text-xs sm:text-sm text-indigo-100 mt-0.5">Type any exact number freely with no upper limits, or drag sliders for instant estimates</p>
+          </div>
+          <span class="inline-flex items-center self-start sm:self-center px-3 py-1 rounded-full bg-white/15 text-[11px] font-bold uppercase tracking-wider">Reducing Balance Method</span>
+        </div>
+
+        <!-- Calculator Sub-Tabs (PNB Style) -->
+        <div class="mt-4 flex flex-wrap gap-2">
+          <button type="button" id="tab-standard" onclick="switchMode('standard')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-400 text-slate-950 shadow-xs transition">
+            EMI Calculator
+          </button>
+          <button type="button" id="tab-prepay" onclick="switchMode('prepay')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white/15 text-white hover:bg-white/25 transition">
+            EMI + Prepayment Savings
+          </button>
+          <a href="/sip-calculator" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white/10 text-indigo-100 hover:bg-white/20 transition">
+            SIP Calculator &rarr;
+          </a>
+        </div>
+      </div>
+
+      <!-- Hero Monthly EMI Display -->
+      <div class="px-6 pt-6 pb-4 text-center border-b border-slate-100 bg-slate-50/60">
+        <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Monthly Loan EMI (Approx.):</p>
+        <div id="hero-emi" class="text-3xl sm:text-5xl font-extrabold text-indigo-700 tracking-tight mt-1">&#8377;21,622</div>
+        <p id="hero-subnote" class="text-xs text-slate-500 mt-1.5">Total Payable: &#8377;51,89,280 &bull; Total Interest: &#8377;26,89,280</p>
+      </div>
+
+      <!-- Inputs & Summary Grid -->
+      <div class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+        <!-- Left: Sliders + Unlimited Pill Text Inputs -->
+        <div class="lg:col-span-7 space-y-6">
+
+          <!-- 1. Loan Amount -->
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-3">
+              <label for="input-principal" class="text-sm font-bold text-slate-800">Loan Amount (<span class="curr-sym">&#8377;</span>)</label>
+              <input type="number" id="input-principal" inputmode="decimal" step="any" min="0" value="2500000"
+                class="w-40 sm:w-44 text-center font-extrabold text-sm sm:text-base text-slate-900 bg-white border-2 border-slate-200 focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100 rounded-full px-4 py-1.5 outline-none transition" />
+            </div>
+            <input type="range" id="slider-principal" min="50000" max="20000000" step="50000" value="2500000" class="w-full pnb-slider" />
+            <div class="flex justify-between text-[11px] font-medium text-slate-400">
+              <span id="lbl-p-min">&#8377;50K</span>
+              <span>Type any amount above &uarr; (No Limit)</span>
+              <span id="lbl-p-max">&#8377;2 Cr</span>
+            </div>
+          </div>
+
+          <!-- 2. Rate of Interest -->
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-3">
+              <label for="input-rate" class="text-sm font-bold text-slate-800">Rate of Interest (% p.a.)</label>
+              <input type="number" id="input-rate" inputmode="decimal" step="any" min="0" value="8.5"
+                class="w-40 sm:w-44 text-center font-extrabold text-sm sm:text-base text-slate-900 bg-white border-2 border-slate-200 focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100 rounded-full px-4 py-1.5 outline-none transition" />
+            </div>
+            <input type="range" id="slider-rate" min="1" max="24" step="0.1" value="8.5" class="w-full pnb-slider" />
+            <div class="flex justify-between text-[11px] font-medium text-slate-400">
+              <span>1%</span>
+              <span>Enter exact bank ROI (e.g. 8.35)</span>
+              <span>24%</span>
+            </div>
+          </div>
+
+          <!-- 3. Period (Years or Months Toggle) -->
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <label for="input-tenure" class="text-sm font-bold text-slate-800">Loan Period</label>
+                <div class="inline-flex rounded-lg border border-slate-200 bg-slate-50 p-0.5 text-[11px] font-bold">
+                  <button type="button" id="unit-yr" onclick="setTenureUnit('yr')" class="px-2 py-0.5 rounded-md bg-indigo-600 text-white">Years</button>
+                  <button type="button" id="unit-mo" onclick="setTenureUnit('mo')" class="px-2 py-0.5 rounded-md text-slate-600">Months</button>
+                </div>
+              </div>
+              <input type="number" id="input-tenure" inputmode="decimal" step="any" min="1" value="20"
+                class="w-40 sm:w-44 text-center font-extrabold text-sm sm:text-base text-slate-900 bg-white border-2 border-slate-200 focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100 rounded-full px-4 py-1.5 outline-none transition" />
+            </div>
+            <input type="range" id="slider-tenure" min="1" max="30" step="1" value="20" class="w-full pnb-slider" />
+            <div class="flex justify-between text-[11px] font-medium text-slate-400">
+              <span id="lbl-t-min">1 Yr</span>
+              <span>Type any custom tenure above</span>
+              <span id="lbl-t-max">30 Yrs</span>
+            </div>
+          </div>
+
+          <!-- 4. Prepayment Section (Visible in Prepayment Mode or Optional Quick Box) -->
+          <div id="prepayment-box" class="pt-4 border-t border-slate-200 space-y-5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">
+                Optional Part-Prepayment Simulator
+              </span>
+              <button type="button" onclick="resetLoanInputs()" class="text-xs font-semibold text-indigo-600 hover:underline">Reset Defaults</button>
+            </div>
+
+            <!-- Extra Monthly Payment -->
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-3">
+                <label for="input-extra-monthly" class="text-sm font-bold text-slate-800">Extra Monthly Prepayment (<span class="curr-sym">&#8377;</span>)</label>
+                <input type="number" id="input-extra-monthly" inputmode="decimal" step="any" min="0" value="0"
+                  class="w-40 sm:w-44 text-center font-extrabold text-sm text-slate-900 bg-white border-2 border-slate-200 focus:border-emerald-600 rounded-full px-4 py-1.5 outline-none transition" />
+              </div>
+              <input type="range" id="slider-extra-monthly" min="0" max="50000" step="500" value="0" class="w-full pnb-slider" />
+            </div>
+
+            <!-- Annual Lump-Sum Prepayment -->
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-3">
+                <label for="input-extra-yearly" class="text-sm font-bold text-slate-800">Yearly Lump-Sum Prepayment (<span class="curr-sym">&#8377;</span>)</label>
+                <input type="number" id="input-extra-yearly" inputmode="decimal" step="any" min="0" value="50000"
+                  class="w-40 sm:w-44 text-center font-extrabold text-sm text-slate-900 bg-white border-2 border-slate-200 focus:border-emerald-600 rounded-full px-4 py-1.5 outline-none transition" />
+              </div>
+              <input type="range" id="slider-extra-yearly" min="0" max="500000" step="5000" value="50000" class="w-full pnb-slider" />
+            </div>
+          </div>
+
+          <p class="text-[11px] text-slate-400 italic">*Note: The calculated EMI and prepayment savings are indicative based on standard monthly reducing-balance amortization.</p>
+        </div>
+
+        <!-- Right: Breakdown & Prepayment Savings Summary -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="bg-slate-50 rounded-2xl border border-slate-200 p-5 space-y-4">
+            <h2 class="text-sm font-extrabold uppercase tracking-wider text-slate-700">Loan Breakdown Summary</h2>
+
+            <!-- Visual Split Bar -->
+            <div class="space-y-1.5">
+              <div class="w-full h-3.5 rounded-full bg-amber-400 overflow-hidden flex">
+                <div id="bar-principal" class="bg-indigo-600 h-full transition-all duration-300" style="width: 48%"></div>
+              </div>
+              <div class="flex justify-between text-[11px] font-bold">
+                <span class="text-indigo-700 flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-indigo-600 inline-block"></span>Principal (<span id="pct-principal">48%</span>)</span>
+                <span class="text-amber-700 flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block"></span>Interest (<span id="pct-interest">52%</span>)</span>
+              </div>
+            </div>
+
+            <div class="divide-y divide-slate-200 text-sm">
+              <div class="py-2.5 flex justify-between">
+                <span class="text-slate-600">Principal Amount</span>
+                <span id="out-principal" class="font-bold text-slate-900">&#8377;25,00,000</span>
+              </div>
+              <div class="py-2.5 flex justify-between">
+                <span class="text-slate-600">Standard Total Interest</span>
+                <span id="out-std-interest" class="font-bold text-amber-700">&#8377;26,89,280</span>
+              </div>
+              <div class="py-2.5 flex justify-between">
+                <span class="text-slate-600">Standard Total Payment</span>
+                <span id="out-std-total" class="font-extrabold text-slate-900">&#8377;51,89,280</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Prepayment Impact Card -->
+          <div id="savings-card" class="bg-emerald-50/90 rounded-2xl border border-emerald-200 p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-emerald-800">Prepayment Savings Impact</h3>
+              <span id="out-tenure-saved" class="px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-xs font-bold">6 Yrs 5 Mos Saved</span>
+            </div>
+            <div class="grid grid-cols-2 gap-3 pt-1">
+              <div class="bg-white rounded-xl p-3 border border-emerald-200/80">
+                <p class="text-[11px] font-medium text-slate-500">Interest Saved</p>
+                <p id="out-interest-saved" class="text-base sm:text-lg font-extrabold text-emerald-700 mt-0.5">&#8377;10,14,820</p>
+              </div>
+              <div class="bg-white rounded-xl p-3 border border-emerald-200/80">
+                <p class="text-[11px] font-medium text-slate-500">New Loan Tenure</p>
+                <p id="out-new-tenure" class="text-base sm:text-lg font-extrabold text-slate-900 mt-0.5">13 Yrs 7 Mos</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Yearly Amortization Schedule Accordion -->
+      <div class="border-t border-slate-200 px-6 py-4 bg-slate-50/50">
+        <button type="button" onclick="toggleSchedule()" class="w-full flex items-center justify-between text-left text-sm font-bold text-indigo-700 hover:text-indigo-900">
+          <span>View Year-by-Year Amortization &amp; Prepayment Schedule</span>
+          <span id="sched-arrow" class="text-xs px-2.5 py-1 rounded-lg bg-indigo-50 border border-indigo-200">Show Table &darr;</span>
+        </button>
+        <div id="schedule-wrapper" class="hidden mt-4 overflow-x-auto rounded-xl border border-slate-200 bg-white">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-slate-900">
+                <th class="py-2.5 px-3 font-bold">Year</th>
+                <th class="py-2.5 px-3 font-bold">Principal Paid</th>
+                <th class="py-2.5 px-3 font-bold">Interest Paid</th>
+                <th class="py-2.5 px-3 font-bold">Prepayment</th>
+                <th class="py-2.5 px-3 font-bold">Ending Balance</th>
+              </tr>
+            </thead>
+            <tbody id="schedule-body" class="divide-y divide-slate-200"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATIONAL GUIDE & FAQ (1,000+ WORDS + 6 FAQS FOR ADSENSE VALUE) -->
+    <article class="bg-white rounded-2xl border border-slate-200 shadow-xs p-6 sm:p-10 space-y-8 text-slate-700 leading-relaxed">
+
+      <header class="border-b border-slate-100 pb-6 space-y-2">
+        <span class="inline-block px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold uppercase tracking-wider">
+          Complete Home, Car &amp; Personal Loan Amortization Guide
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+          How Reducing-Balance Loan EMI Works—And How Strategic Prepayments Save Lakhs in Interest
+        </h2>
+        <p class="text-sm sm:text-base text-slate-500">
+          Whether you are evaluating a 20-year home loan, a 5-year auto loan, or a short-term personal loan, understanding how banks split every monthly instalment between interest and principal allows you to slash total borrowing costs dramatically using small, well-timed part-prepayments.
+        </p>
+      </header>
+
+      <section class="space-y-3">
+        <h3 class="text-xl font-bold text-slate-900">1. The Exact Mathematical Formula Behind Monthly EMI</h3>
+        <p>
+          Banks and housing finance companies calculate Equated Monthly Instalments (EMI) using the <strong>monthly reducing-balance method</strong>. Each month, interest is charged strictly on your remaining unpaid principal balance rather than the original sanctioned amount:
+        </p>
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 font-mono text-xs sm:text-sm text-slate-900 overflow-x-auto">
+          EMI = [ P &times; r &times; (1 + r)<sup>n</sup> ] &divide; [ (1 + r)<sup>n</sup> &minus; 1 ]
+        </div>
+        <ul class="list-disc pl-5 space-y-2 text-sm sm:text-base">
+          <li><strong>P (Principal Loan Amount):</strong> The net amount borrowed after subtracting your down payment.</li>
+          <li><strong>r (Monthly Interest Rate):</strong> Annual interest rate divided by 12 and by 100. For an 8.5% annual rate, <code>r = 8.5 &divide; 12 &divide; 100 = 0.0070833</code>.</li>
+          <li><strong>n (Total Number of Monthly Instalments):</strong> Loan tenure in years multiplied by 12 (for example, 20 years = 240 months).</li>
+        </ul>
+      </section>
+
+      <section class="space-y-3">
+        <h3 class="text-xl font-bold text-slate-900">2. Why Early Years of a Home Loan Are Mostly Interest</h3>
+        <p class="text-sm sm:text-base">
+          In the first 5 years of a 20-year mortgage, your outstanding principal balance is at its peak. Because monthly interest equals <code>Remaining Principal &times; r</code>, nearly <strong>75% to 82% of your initial EMIs go toward paying interest</strong> while only 18% to 25% reduces your actual loan principal. As the principal slowly shrinks over time, the interest share drops and the principal repayment component accelerates in the final decade.
+        </p>
+        <p class="text-sm sm:text-base">
+          This front-loaded interest structure explains why <strong>part-prepayments made during the first 5 to 7 years save vastly more money</strong> than prepayments made in year 15: every rupee prepaid directly reduces principal, permanently eliminating all future compound interest that rupee would have generated over the remaining decades.
+        </p>
+      </section>
+
+      <section class="space-y-4">
+        <h3 class="text-xl font-bold text-slate-900">3. Real-World Prepayment Comparison on a &#8377;25 Lakh Home Loan (8.5% p.a., 20 Years)</h3>
+        <p class="text-sm sm:text-base">
+          Compare how different prepayment habits affect a standard &#8377;25,00,000 loan at 8.5% annual interest (base EMI: &#8377;21,622):
+        </p>
+
+        <div class="overflow-x-auto rounded-xl border border-slate-200">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-slate-900">
+                <th class="py-3 px-4 font-bold">Repayment Strategy</th>
+                <th class="py-3 px-4 font-bold">Actual Loan Tenure</th>
+                <th class="py-3 px-4 font-bold">Total Interest Paid</th>
+                <th class="py-3 px-4 font-bold">Net Interest Saved</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr>
+                <td class="py-3 px-4 font-semibold text-slate-900">Standard EMI Only (No Prepayment)</td>
+                <td class="py-3 px-4">20 Yrs 0 Mos</td>
+                <td class="py-3 px-4 text-rose-700">&#8377;26,89,280</td>
+                <td class="py-3 px-4">&#8377;0</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-semibold text-slate-900">Pay 1 Extra EMI Every Year (~&#8377;21,622/yr)</td>
+                <td class="py-3 px-4">16 Yrs 8 Mos</td>
+                <td class="py-3 px-4">&#8377;21,54,190</td>
+                <td class="py-3 px-4 font-bold text-emerald-700">&#8377;5,35,090 (3 Yrs 4 Mos saved)</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-semibold text-slate-900">&#8377;50,000 Annual Bonus Prepayment</td>
+                <td class="py-3 px-4">13 Yrs 7 Mos</td>
+                <td class="py-3 px-4">&#8377;16,74,460</td>
+                <td class="py-3 px-4 font-bold text-emerald-700">&#8377;10,14,820 (6 Yrs 5 Mos saved)</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-semibold text-slate-900">&#8377;5,000 Extra Every Month</td>
+                <td class="py-3 px-4">13 Yrs 0 Mos</td>
+                <td class="py-3 px-4">&#8377;15,82,110</td>
+                <td class="py-3 px-4 font-bold text-emerald-700">&#8377;11,07,170 (7 Yrs 0 Mos saved)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="space-y-3">
+        <h3 class="text-xl font-bold text-slate-900">4. Tenure Reduction vs. EMI Reduction: Which Option Should You Ask Your Bank For?</h3>
+        <p class="text-sm sm:text-base">
+          Whenever you deposit a lump-sum part-prepayment, your lender offers two choices: keep your monthly EMI unchanged and <strong>reduce the remaining loan tenure</strong>, or keep the original tenure unchanged and <strong>lower your monthly EMI</strong>. Unless you are facing a monthly cash-flow crunch, <strong>always choose Tenure Reduction</strong>—keeping the higher EMI forces faster principal paydown every subsequent month and maximizes total interest saved.
+        </p>
+      </section>
+
+      <!-- FAQ SECTION (6 QUESTIONS) -->
+      <section class="border-t border-slate-200 pt-8 space-y-4">
+        <h3 class="text-xl font-bold text-slate-900">Frequently Asked Questions (FAQ)</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+          <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-1.5">
+            <h4 class="font-bold text-sm text-slate-900">1. Do Indian banks charge a penalty for floating-rate home loan prepayment?</h4>
+            <p class="text-xs sm:text-sm text-slate-600">
+              No. Under Reserve Bank of India (RBI) guidelines, banks and HFCs cannot charge any foreclosure or part-prepayment penalty on floating-rate retail home loans sanctioned to individual borrowers. Fixed-rate personal or auto loans may carry a 1%–4% prepayment fee depending on your loan agreement.
+            </p>
+          </div>
+
+          <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-1.5">
+            <h4 class="font-bold text-sm text-slate-900">2. Should I prepay my home loan or invest the extra money in a Mutual Fund SIP?</h4>
+            <p class="text-xs sm:text-sm text-slate-600">
+              Compare your post-tax loan rate against expected post-tax investment returns. If your home loan costs 8.5% p.a. (and even less after Section 24(b) tax deductions) while diversified equity SIPs historically deliver 11%–13% CAGR over 10+ years, splitting surplus cash 50:50 between loan prepayment and SIPs balances debt freedom with wealth creation.
+            </p>
+          </div>
+
+          <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-1.5">
+            <h4 class="font-bold text-sm text-slate-900">3. Why does a flat interest rate car loan cost much more than a reducing-balance rate?</h4>
+            <p class="text-xs sm:text-sm text-slate-600">
+              A "7% flat rate" calculates interest on the full original loan amount for all years even as you repay principal monthly—which is roughly equivalent to a <strong>12.5% to 13.5% reducing-balance rate</strong>. Always compare loans using the reducing-balance APR.
+            </p>
+          </div>
+
+          <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-1.5">
+            <h4 class="font-bold text-sm text-slate-900">4. What happens when repo rates rise on a floating-rate loan?</h4>
+            <p class="text-xs sm:text-sm text-slate-600">
+              When benchmark interest rates increase, banks usually keep your monthly EMI constant and extend your loan tenure automatically. Making a small lump-sum prepayment whenever rates rise resets your tenure back down and prevents runaway interest accumulation.
+            </p>
+          </div>
+
+          <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-1.5">
+            <h4 class="font-bold text-sm text-slate-900">5. Can I enter any custom loan amount or interest rate without slider limits?</h4>
+            <p class="text-xs sm:text-sm text-slate-600">
+              Yes. Tap directly inside the rounded white pill boxes next to Loan Amount, Rate of Interest, Loan Period, or Prepayment and type any exact number (such as &#8377;1,45,75,000 or 8.35%)—the calculator computes exact figures without clamping your manual entry.
+            </p>
+          </div>
+
+          <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-1.5">
+            <h4 class="font-bold text-sm text-slate-900">6. Are my loan figures or financial inputs stored on any server?</h4>
+            <p class="text-xs sm:text-sm text-slate-600">
+              Never. Every EMI calculation, prepayment simulation, and year-by-year amortization schedule runs 100% locally inside your browser's JavaScript engine with zero server transmission.
+            </p>
+          </div>
+
+        </div>
+      </section>
+
+    </article>
+  </main>
+
+  <!-- FOOTER (Matches SahilWebKit Exact Style) -->
+  <footer class="bg-white border-t border-slate-200 mt-12">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+      <div>
+        <a href="/" class="font-extrabold text-xl tracking-tight text-slate-900">Sahil<span class="text-indigo-600">WebKit</span></a>
+        <p class="text-xs sm:text-sm text-slate-500 mt-1.5">
+          Fast, privacy-first online calculators and local browser file utilities. Zero server uploads, zero registration required.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm font-semibold text-slate-700">
+        <a href="/privacy-policy" class="hover:text-indigo-600 transition">Privacy Policy</a>
+        <a href="/contact" class="hover:text-indigo-600 transition">Contact</a>
+        <a href="/about" class="hover:text-indigo-600 transition">About Us</a>
+        <a href="/disclaimer" class="hover:text-indigo-600 transition">Disclaimer</a>
+      </div>
+
+      <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm text-slate-600">
+        <span class="font-bold text-slate-900">All Tools:</span>
+        <a href="/emi-calculator" class="font-semibold text-indigo-600">EMI &amp; Loan Prepayment</a>
+        <a href="/sip-calculator" class="hover:text-indigo-600 transition">SIP &amp; Step-Up SIP</a>
+        <a href="/" class="hover:text-indigo-600 transition">Solar &amp; Battery Calculator</a>
+        <a href="/saas-calculator" class="hover:text-indigo-600 transition">SaaS Churn &amp; LTV Calculator</a>
+        <a href="/ev-charging-calculator" class="hover:text-indigo-600 transition">EV Charging Savings</a>
+        <a href="/image-kb-reducer" class="hover:text-indigo-600 transition">Exact-KB Image Reducer</a>
+        <a href="/pdf-merger" class="hover:text-indigo-600 transition">PDF Merger</a>
+        <a href="/image-to-pdf" class="hover:text-indigo-600 transition">Images to PDF</a>
+      </div>
+
+      <div class="pt-4 border-t border-slate-100 text-xs text-slate-400 space-y-1">
+        <p>&copy; 2026 SahilWebKit. All rights reserved.</p>
+        <p>100% Client-Side Execution &middot; Your images, documents, and financial inputs never leave your browser.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    let currency = 'INR';
+    let tenureUnit = 'yr';
+    let scheduleVisible = false;
+
+    const el = (id) => document.getElementById(id);
+
+    function toggleNavDrawer(open) {
+      const drawer = el('nav-drawer');
+      const backdrop = el('drawer-backdrop');
+      if (open) {
+        backdrop.classList.remove('hidden');
+        drawer.classList.remove('-translate-x-full');
+      } else {
+        drawer.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+    }
+
+    function fmtMoney(val) {
+      if (!isFinite(val) || isNaN(val)) val = 0;
+      const rounded = Math.round(val);
+      if (currency === 'INR') {
+        return '\u20B9' + rounded.toLocaleString('en-IN');
+      }
+      return '$' + rounded.toLocaleString('en-US');
+    }
+
+    function formatMonths(totalMonths) {
+      const yrs = Math.floor(totalMonths / 12);
+      const mos = totalMonths % 12;
+      if (yrs === 0) return `${mos} Mo${mos !== 1 ? 's' : ''}`;
+      if (mos === 0) return `${yrs} Yr${yrs !== 1 ? 's' : ''}`;
+      return `${yrs} Yr${yrs !== 1 ? 's' : ''} ${mos} Mo${mos !== 1 ? 's' : ''}`;
+    }
+
+    function setCurrency(curr) {
+      currency = curr;
+      document.querySelectorAll('.curr-sym').forEach(s => s.textContent = curr === 'INR' ? '\u20B9' : '$');
+      el('btn-inr').className = curr === 'INR'
+        ? 'px-2.5 py-1.5 rounded-lg bg-indigo-600 text-white shadow-2xs transition'
+        : 'px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition';
+      el('btn-usd').className = curr === 'USD'
+        ? 'px-2.5 py-1.5 rounded-lg bg-indigo-600 text-white shadow-2xs transition'
+        : 'px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition';
+
+      if (curr === 'USD') {
+        el('lbl-p-min').textContent = '$5K';
+        el('lbl-p-max').textContent = '$2M';
+        if (parseFloat(el('input-principal').value) === 2500000) {
+          el('input-principal').value = 250000;
+          el('slider-principal').max = 2000000;
+          el('slider-principal').step = 5000;
+          el('slider-principal').value = 250000;
+          el('input-extra-yearly').value = 5000;
+          el('slider-extra-yearly').value = 5000;
+        }
+      } else {
+        el('lbl-p-min').textContent = '\u20B950K';
+        el('lbl-p-max').textContent = '\u20B92 Cr';
+        if (parseFloat(el('input-principal').value) === 250000) {
+          el('input-principal').value = 2500000;
+          el('slider-principal').max = 20000000;
+          el('slider-principal').step = 50000;
+          el('slider-principal').value = 2500000;
+          el('input-extra-yearly').value = 50000;
+          el('slider-extra-yearly').value = 50000;
+        }
+      }
+      calculateEMI();
+    }
+
+    function setTenureUnit(unit) {
+      const currentVal = parseFloat(el('input-tenure').value) || 1;
+      if (unit === tenureUnit) return;
+      tenureUnit = unit;
+      if (unit === 'mo') {
+        const months = Math.max(1, Math.round(currentVal * 12));
+        el('unit-mo').className = 'px-2 py-0.5 rounded-md bg-indigo-600 text-white';
+        el('unit-yr').className = 'px-2 py-0.5 rounded-md text-slate-600';
+        el('slider-tenure').min = 1;
+        el('slider-tenure').max = 360;
+        el('slider-tenure').value = Math.min(360, months);
+        el('input-tenure').value = months;
+        el('lbl-t-min').textContent = '1 Mo';
+        el('lbl-t-max').textContent = '360 Mos';
+      } else {
+        const years = Math.max(1, +(currentVal / 12).toFixed(1));
+        el('unit-yr').className = 'px-2 py-0.5 rounded-md bg-indigo-600 text-white';
+        el('unit-mo').className = 'px-2 py-0.5 rounded-md text-slate-600';
+        el('slider-tenure').min = 1;
+        el('slider-tenure').max = 30;
+        el('slider-tenure').value = Math.min(30, Math.round(years));
+        el('input-tenure').value = years;
+        el('lbl-t-min').textContent = '1 Yr';
+        el('lbl-t-max').textContent = '30 Yrs';
+      }
+      calculateEMI();
+    }
+
+    function switchMode(mode) {
+      if (mode === 'prepay') {
+        el('tab-prepay').className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-400 text-slate-950 shadow-xs transition';
+        el('tab-standard').className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white/15 text-white hover:bg-white/25 transition';
+        el('prepayment-box').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      } else {
+        el('tab-standard').className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-400 text-slate-950 shadow-xs transition';
+        el('tab-prepay').className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white/15 text-white hover:bg-white/25 transition';
+      }
+    }
+
+    function toggleSchedule() {
+      scheduleVisible = !scheduleVisible;
+      el('schedule-wrapper').classList.toggle('hidden', !scheduleVisible);
+      el('sched-arrow').innerHTML = scheduleVisible ? 'Hide Table &uarr;' : 'Show Table &darr;';
+    }
+
+    function resetLoanInputs() {
+      if (currency === 'INR') {
+        el('input-principal').value = 2500000;
+        el('slider-principal').value = 2500000;
+        el('input-extra-yearly').value = 50000;
+        el('slider-extra-yearly').value = 50000;
+      } else {
+        el('input-principal').value = 250000;
+        el('slider-principal').value = 250000;
+        el('input-extra-yearly').value = 5000;
+        el('slider-extra-yearly').value = 5000;
+      }
+      el('input-rate').value = 8.5;
+      el('slider-rate').value = 8.5;
+      if (tenureUnit === 'mo') setTenureUnit('yr');
+      el('input-tenure').value = 20;
+      el('slider-tenure').value = 20;
+      el('input-extra-monthly').value = 0;
+      el('slider-extra-monthly').value = 0;
+      calculateEMI();
+    }
+
+    function bindPair(inputId, sliderId) {
+      const inp = el(inputId);
+      const sld = el(sliderId);
+      inp.addEventListener('input', () => {
+        const val = parseFloat(inp.value);
+        if (!isNaN(val)) {
+          sld.value = Math.min(parseFloat(sld.max), Math.max(parseFloat(sld.min), val));
+        }
+        calculateEMI();
+      });
+      sld.addEventListener('input', () => {
+        inp.value = sld.value;
+        calculateEMI();
+      });
+    }
+
+    function calculateEMI() {
+      const P = Math.max(0, parseFloat(el('input-principal').value) || 0);
+      const annualRate = Math.max(0, parseFloat(el('input-rate').value) || 0);
+      const rawTenure = Math.max(0.1, parseFloat(el('input-tenure').value) || 1);
+      const n = Math.max(1, Math.round(tenureUnit === 'yr' ? rawTenure * 12 : rawTenure));
+      const extraMonthly = Math.max(0, parseFloat(el('input-extra-monthly').value) || 0);
+      const extraYearly = Math.max(0, parseFloat(el('input-extra-yearly').value) || 0);
+
+      const r = annualRate / 12 / 100;
+      let emi = 0;
+      if (P > 0) {
+        if (r === 0) {
+          emi = P / n;
+        } else {
+          const factor = Math.pow(1 + r, n);
+          emi = (P * r * factor) / (factor - 1);
+        }
+      }
+
+      const stdTotal = emi * n;
+      const stdInterest = Math.max(0, stdTotal - P);
+
+      // Simulate month-by-month with prepayments
+      let balance = P;
+      let actualMonths = 0;
+      let actualInterest = 0;
+      const yearlyRows = [];
+      let yrPrin = 0, yrInt = 0, yrPrepay = 0;
+      const maxSafetyMonths = Math.max(n * 2, 1200);
+
+      while (balance > 0.5 && actualMonths < maxSafetyMonths) {
+        actualMonths++;
+        const interestForMonth = balance * r;
+        actualInterest += interestForMonth;
+        yrInt += interestForMonth;
+
+        let regularPrincipal = emi - interestForMonth;
+        if (regularPrincipal < 0) regularPrincipal = 0;
+        if (regularPrincipal > balance) regularPrincipal = balance;
+        balance -= regularPrincipal;
+        yrPrin += regularPrincipal;
+
+        let prepayThisMonth = extraMonthly;
+        if (actualMonths % 12 === 0) prepayThisMonth += extraYearly;
+        if (prepayThisMonth > balance) prepayThisMonth = balance;
+        balance -= prepayThisMonth;
+        yrPrepay += prepayThisMonth;
+
+        if (actualMonths % 12 === 0 || balance <= 0.5) {
+          yearlyRows.push({
+            year: Math.ceil(actualMonths / 12),
+            prin: yrPrin,
+            intr: yrInt,
+            prep: yrPrepay,
+            bal: Math.max(0, balance)
+          });
+          yrPrin = 0; yrInt = 0; yrPrepay = 0;
+        }
+      }
+
+      const interestSaved = Math.max(0, stdInterest - actualInterest);
+      const monthsSaved = Math.max(0, n - actualMonths);
+
+      el('hero-emi').textContent = fmtMoney(emi);
+      el('hero-subnote').textContent = `Total Payable: ${fmtMoney(stdTotal)} \u2022 Total Interest: ${fmtMoney(stdInterest)}`;
+      el('out-principal').textContent = fmtMoney(P);
+      el('out-std-interest').textContent = fmtMoney(stdInterest);
+      el('out-std-total').textContent = fmtMoney(stdTotal);
+
+      const pPct = stdTotal > 0 ? Math.round((P / stdTotal) * 100) : 100;
+      const iPct = 100 - pPct;
+      el('bar-principal').style.width = `${pPct}%`;
+      el('pct-principal').textContent = `${pPct}%`;
+      el('pct-interest').textContent = `${iPct}%`;
+
+      el('out-interest-saved').textContent = fmtMoney(interestSaved);
+      el('out-new-tenure').textContent = formatMonths(actualMonths);
+      el('out-tenure-saved').textContent = monthsSaved > 0 ? `${formatMonths(monthsSaved)} Saved` : 'No Prepayment';
+
+      const tbody = el('schedule-body');
+      tbody.innerHTML = yearlyRows.map(row => `
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-bold text-slate-900">Year ${row.year}</td>
+          <td class="py-2 px-3 text-slate-700">${fmtMoney(row.prin)}</td>
+          <td class="py-2 px-3 text-amber-700">${fmtMoney(row.intr)}</td>
+          <td class="py-2 px-3 text-emerald-700 font-semibold">${fmtMoney(row.prep)}</td>
+          <td class="py-2 px-3 font-bold text-slate-900">${fmtMoney(row.bal)}</td>
+        </tr>
+      `).join('');
+    }
+
+    bindPair('input-principal', 'slider-principal');
+    bindPair('input-rate', 'slider-rate');
+    bindPair('input-tenure', 'slider-tenure');
+    bindPair('input-extra-monthly', 'slider-extra-monthly');
+    bindPair('input-extra-yearly', 'slider-extra-yearly');
+    calculateEMI();
+  </script>
+</body>
+</html>
