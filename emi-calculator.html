@@ -4,8 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>EMI &amp; Loan Prepayment Calculator (₹ / $) | SahilWebKit</title>
-  <meta name="description" content="Calculate monthly loan EMI, total interest, and part-prepayment interest &amp; tenure savings with unlimited manual inputs, interactive sliders, and full amortization schedule." />
+  <meta name="description" content="Calculate monthly reducing-balance loan EMI, total interest, and part-prepayment interest &amp; tenure savings with unlimited manual inputs, sliders, and full amortization schedule." />
+  <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://sahilwebkit.com/emi-calculator" />
+
+  <!-- Open Graph Metadata -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SahilWebKit" />
+  <meta property="og:title" content="EMI &amp; Loan Prepayment Calculator (₹ / $) | SahilWebKit" />
+  <meta property="og:description" content="Compute exact monthly loan EMI and simulate how extra monthly or annual prepayments slash total interest and tenure 100% locally in your browser." />
+  <meta property="og:url" content="https://sahilwebkit.com/emi-calculator" />
+
+  <!-- Fonts & Tailwind CSS -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -19,7 +29,7 @@
           }
         }
       }
-    }
+    };
   </script>
   <style>
     .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -53,14 +63,68 @@
       box-shadow: 0 2px 6px rgba(15, 23, 42, 0.2);
     }
   </style>
+
+  <!-- JSON-LD Structured Data: WebApplication & FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "SahilWebKit EMI & Loan Prepayment Calculator",
+        "url": "https://sahilwebkit.com/emi-calculator",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Any (Web Browser)",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "INR"
+        },
+        "description": "Free client-side reducing-balance EMI and loan part-prepayment calculator with unlimited manual inputs, interactive sliders, and year-by-year amortization schedule."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Do Indian banks charge a penalty for floating-rate home loan prepayment?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Under Reserve Bank of India (RBI) guidelines, banks and HFCs cannot charge any foreclosure or part-prepayment penalty on floating-rate retail home loans sanctioned to individual borrowers."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does a flat interest rate car loan cost much more than a reducing-balance rate?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A 7% flat rate calculates interest on the full original loan amount for all years even as you repay principal monthly—which is roughly equivalent to a 12.5% to 13.5% reducing-balance rate."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I enter any custom loan amount or interest rate without slider limits?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Tap directly inside the rounded pill boxes next to Loan Amount, Rate of Interest, Loan Period, or Prepayment and type any exact number with no upper limits."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5221282541425699"
      crossorigin="anonymous"></script>
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png" />
   <link rel="apple-touch-icon" href="/favicon.png" />
 </head>
-<body class="bg-slate-50 text-slate-900 font-sans antialiased flex flex-col min-h-screen">
+<body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-indigo-100 selection:text-indigo-900 flex flex-col min-h-screen">
 
-  <!-- SLIDE-OUT THREE-LINE NAVIGATION DRAWER (iLovePDF Categorized Style) -->
+  <!-- ===================================================================== -->
+  <!-- SLIDE-OUT THREE-LINE NAVIGATION DRAWER                                -->
+  <!-- ===================================================================== -->
   <div id="drawer-backdrop" onclick="toggleNavDrawer(false)" class="fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-xs hidden transition-opacity"></div>
   <aside id="nav-drawer" aria-label="All Tools and Site Navigation" class="fixed top-0 left-0 bottom-0 z-50 w-80 max-w-[85vw] bg-white border-r border-slate-200 shadow-2xl transform -translate-x-full transition-transform duration-200 ease-out flex flex-col">
     <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
@@ -75,60 +139,55 @@
 
     <nav class="flex-1 overflow-y-auto px-4 py-5 space-y-6 text-sm">
       <div>
-        <p class="px-3 mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">Finance &amp; Wealth Calculators</p>
+        <p class="px-3 mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">Calculators (4)</p>
         <div class="space-y-1">
-          <a href="/emi-calculator" class="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-indigo-50 text-indigo-700 font-semibold">
-            <span class="w-2.5 h-2.5 rounded-full bg-indigo-600"></span>
+          <a href="/emi-calculator" class="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-indigo-50 text-indigo-700 font-semibold">
+            <span class="w-2 h-2 rounded-full bg-indigo-600"></span>
             EMI &amp; Loan Prepayment
           </a>
-          <a href="/sip-calculator" class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium text-slate-700 hover:bg-slate-100">
-            <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
-            SIP &amp; Step-Up SIP
+          <a href="/solar-calculator" class="flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            Solar &amp; LiFePO4 Battery
           </a>
-          <a href="/saas-calculator" class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium text-slate-700 hover:bg-slate-100">
-            <span class="w-2.5 h-2.5 rounded-full bg-violet-500"></span>
+          <a href="/ev-charging-calculator" class="flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition">
+            <span class="w-2 h-2 rounded-full bg-sky-500"></span>
+            EV Charging Savings
+          </a>
+          <a href="/saas-calculator" class="flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition">
+            <span class="w-2 h-2 rounded-full bg-violet-500"></span>
             SaaS Churn &amp; LTV Metrics
           </a>
         </div>
       </div>
 
       <div>
-        <p class="px-3 mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">Clean Energy &amp; EV Tools</p>
+        <p class="px-3 mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">File &amp; Photo Studio (4)</p>
         <div class="space-y-1">
-          <a href="/" class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium text-slate-700 hover:bg-slate-100">
-            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
-            Solar &amp; LiFePO4 Battery
+          <a href="/photo-name-date" class="flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition">
+            <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+            Add Name &amp; Date on Photo
           </a>
-          <a href="/ev-charging-calculator" class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium text-slate-700 hover:bg-slate-100">
-            <span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span>
-            EV Charging Savings
-          </a>
-        </div>
-      </div>
-
-      <div>
-        <p class="px-3 mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">Optimize &amp; Convert Files</p>
-        <div class="space-y-1">
-          <a href="/image-kb-reducer" class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium text-slate-700 hover:bg-slate-100">
-            <span class="w-2.5 h-2.5 rounded-full bg-purple-500"></span>
+          <a href="/image-kb-reducer" class="flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition">
+            <span class="w-2 h-2 rounded-full bg-purple-500"></span>
             Exact-KB Image Reducer
           </a>
-          <a href="/pdf-merger" class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium text-slate-700 hover:bg-slate-100">
-            <span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span>
-            Merge PDF
+          <a href="/pdf-merger" class="flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition">
+            <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+            PDF Merger
           </a>
-          <a href="/image-to-pdf" class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium text-slate-700 hover:bg-slate-100">
-            <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
-            JPG / Images to PDF
+          <a href="/image-to-pdf" class="flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition">
+            <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+            Images to PDF
           </a>
         </div>
       </div>
 
       <div class="pt-3 border-t border-slate-100">
-        <p class="px-3 mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">Information &amp; Support</p>
+        <p class="px-3 mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">About &amp; Legal</p>
         <div class="space-y-1">
+          <a href="/" class="block px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-slate-100">Home &amp; All Tools</a>
           <a href="/about" class="block px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-slate-100">About Us</a>
-          <a href="/contact" class="block px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-slate-100">Contact Support</a>
+          <a href="/contact" class="block px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-slate-100">Contact</a>
           <a href="/privacy-policy" class="block px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-slate-100">Privacy Policy</a>
           <a href="/disclaimer" class="block px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-slate-100">Disclaimer</a>
         </div>
@@ -136,19 +195,26 @@
     </nav>
 
     <div class="px-4 py-3 border-t border-slate-100 text-[11px] text-slate-500">
-      100% Client-Side Execution · Zero Server Uploads
+      100% Local Browser Processing
     </div>
   </aside>
 
-  <!-- HEADER -->
+  <!-- ===================================================================== -->
+  <!-- HEADER WITH THREE-LINE BUTTON + BRAND + CURRENCY & SHARE CONTROLS     -->
+  <!-- ===================================================================== -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-xs">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3">
         <button type="button" onclick="toggleNavDrawer(true)" aria-label="Open all tools menu" class="p-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100 hover:text-slate-900 transition">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
         </button>
-        <a href="/" class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-emerald-600 flex items-center justify-center text-white font-extrabold text-sm shadow-xs">SW</div>
+
+        <a href="/" class="flex items-center gap-2.5 group shrink-0" aria-label="SahilWebKit Home">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 via-indigo-700 to-emerald-600 flex items-center justify-center text-white font-extrabold text-sm shadow-xs group-hover:scale-105 transition-transform">
+            SW
+          </div>
           <div>
             <span class="font-extrabold text-lg tracking-tight text-slate-900">Sahil<span class="text-indigo-600">WebKit</span></span>
             <span class="hidden sm:block text-[11px] font-medium text-slate-500 -mt-1">Calculators &amp; Local File Studio</span>
@@ -161,16 +227,30 @@
           <button type="button" id="btn-inr" onclick="setCurrency('INR')" class="px-2.5 py-1.5 rounded-lg bg-indigo-600 text-white shadow-2xs transition">&#8377; INR</button>
           <button type="button" id="btn-usd" onclick="setCurrency('USD')" class="px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition">$ USD</button>
         </div>
+
+        <button type="button" onclick="copyPageUrl()" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-200 rounded-xl hover:bg-slate-50 active:scale-95 transition">
+          <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+          </svg>
+          <span class="hidden sm:inline">Share Tool</span>
+        </button>
       </div>
     </div>
   </header>
 
-  <!-- MAIN WORKSPACE -->
+  <!-- Toast Notification -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-xl shadow-lg border border-slate-700">
+    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+    <span id="toast-msg">Notification</span>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN WORKSPACE AREA                                                   -->
+  <!-- ===================================================================== -->
   <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 space-y-8">
 
-    <!-- PNB-STYLE CALCULATOR CARD WITH UNLIMITED MANUAL INPUTS + SLIDERS -->
+    <!-- CALCULATOR CARD WITH UNLIMITED MANUAL INPUTS + SLIDERS -->
     <section aria-labelledby="calc-heading" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-      <!-- Top Banner & Mode Switch Tabs -->
       <div class="bg-gradient-to-r from-indigo-700 via-indigo-600 to-slate-900 px-6 py-5 text-white">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
           <div>
@@ -180,7 +260,6 @@
           <span class="inline-flex items-center self-start sm:self-center px-3 py-1 rounded-full bg-white/15 text-[11px] font-bold uppercase tracking-wider">Reducing Balance Method</span>
         </div>
 
-        <!-- Calculator Sub-Tabs (PNB Style) -->
         <div class="mt-4 flex flex-wrap gap-2">
           <button type="button" id="tab-standard" onclick="switchMode('standard')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-400 text-slate-950 shadow-xs transition">
             EMI Calculator
@@ -188,17 +267,14 @@
           <button type="button" id="tab-prepay" onclick="switchMode('prepay')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white/15 text-white hover:bg-white/25 transition">
             EMI + Prepayment Savings
           </button>
-          <a href="/sip-calculator" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white/10 text-indigo-100 hover:bg-white/20 transition">
-            SIP Calculator &rarr;
-          </a>
         </div>
       </div>
 
       <!-- Hero Monthly EMI Display -->
       <div class="px-6 pt-6 pb-4 text-center border-b border-slate-100 bg-slate-50/60">
         <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Monthly Loan EMI (Approx.):</p>
-        <div id="hero-emi" class="text-3xl sm:text-5xl font-extrabold text-indigo-700 tracking-tight mt-1">&#8377;21,622</div>
-        <p id="hero-subnote" class="text-xs text-slate-500 mt-1.5">Total Payable: &#8377;51,89,280 &bull; Total Interest: &#8377;26,89,280</p>
+        <div id="hero-emi" class="text-3xl sm:text-5xl font-extrabold text-indigo-700 tracking-tight mt-1">&#8377;21,696</div>
+        <p id="hero-subnote" class="text-xs text-slate-500 mt-1.5">Total Payable: &#8377;52,06,940 &bull; Total Interest: &#8377;27,06,940</p>
       </div>
 
       <!-- Inputs & Summary Grid -->
@@ -258,7 +334,7 @@
             </div>
           </div>
 
-          <!-- 4. Prepayment Section (Visible in Prepayment Mode or Optional Quick Box) -->
+          <!-- 4. Prepayment Section -->
           <div id="prepayment-box" class="pt-4 border-t border-slate-200 space-y-5">
             <div class="flex items-center justify-between">
               <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">
@@ -296,7 +372,6 @@
           <div class="bg-slate-50 rounded-2xl border border-slate-200 p-5 space-y-4">
             <h2 class="text-sm font-extrabold uppercase tracking-wider text-slate-700">Loan Breakdown Summary</h2>
 
-            <!-- Visual Split Bar -->
             <div class="space-y-1.5">
               <div class="w-full h-3.5 rounded-full bg-amber-400 overflow-hidden flex">
                 <div id="bar-principal" class="bg-indigo-600 h-full transition-all duration-300" style="width: 48%"></div>
@@ -314,16 +389,15 @@
               </div>
               <div class="py-2.5 flex justify-between">
                 <span class="text-slate-600">Standard Total Interest</span>
-                <span id="out-std-interest" class="font-bold text-amber-700">&#8377;26,89,280</span>
+                <span id="out-std-interest" class="font-bold text-amber-700">&#8377;27,06,940</span>
               </div>
               <div class="py-2.5 flex justify-between">
                 <span class="text-slate-600">Standard Total Payment</span>
-                <span id="out-std-total" class="font-extrabold text-slate-900">&#8377;51,89,280</span>
+                <span id="out-std-total" class="font-extrabold text-slate-900">&#8377;52,06,940</span>
               </div>
             </div>
           </div>
 
-          <!-- Prepayment Impact Card -->
           <div id="savings-card" class="bg-emerald-50/90 rounded-2xl border border-emerald-200 p-5 space-y-3">
             <div class="flex items-center justify-between">
               <h3 class="text-xs font-extrabold uppercase tracking-wider text-emerald-800">Prepayment Savings Impact</h3>
@@ -332,7 +406,7 @@
             <div class="grid grid-cols-2 gap-3 pt-1">
               <div class="bg-white rounded-xl p-3 border border-emerald-200/80">
                 <p class="text-[11px] font-medium text-slate-500">Interest Saved</p>
-                <p id="out-interest-saved" class="text-base sm:text-lg font-extrabold text-emerald-700 mt-0.5">&#8377;10,14,820</p>
+                <p id="out-interest-saved" class="text-base sm:text-lg font-extrabold text-emerald-700 mt-0.5">&#8377;10,21,450</p>
               </div>
               <div class="bg-white rounded-xl p-3 border border-emerald-200/80">
                 <p class="text-[11px] font-medium text-slate-500">New Loan Tenure</p>
@@ -409,7 +483,7 @@
       <section class="space-y-4">
         <h3 class="text-xl font-bold text-slate-900">3. Real-World Prepayment Comparison on a &#8377;25 Lakh Home Loan (8.5% p.a., 20 Years)</h3>
         <p class="text-sm sm:text-base">
-          Compare how different prepayment habits affect a standard &#8377;25,00,000 loan at 8.5% annual interest (base EMI: &#8377;21,622):
+          Compare how different prepayment habits affect a standard &#8377;25,00,000 loan at 8.5% annual interest (base EMI: &#8377;21,696):
         </p>
 
         <div class="overflow-x-auto rounded-xl border border-slate-200">
@@ -426,26 +500,26 @@
               <tr>
                 <td class="py-3 px-4 font-semibold text-slate-900">Standard EMI Only (No Prepayment)</td>
                 <td class="py-3 px-4">20 Yrs 0 Mos</td>
-                <td class="py-3 px-4 text-rose-700">&#8377;26,89,280</td>
+                <td class="py-3 px-4 text-rose-700">&#8377;27,06,940</td>
                 <td class="py-3 px-4">&#8377;0</td>
               </tr>
               <tr>
-                <td class="py-3 px-4 font-semibold text-slate-900">Pay 1 Extra EMI Every Year (~&#8377;21,622/yr)</td>
+                <td class="py-3 px-4 font-semibold text-slate-900">Pay 1 Extra EMI Every Year (~&#8377;21,696/yr)</td>
                 <td class="py-3 px-4">16 Yrs 8 Mos</td>
-                <td class="py-3 px-4">&#8377;21,54,190</td>
-                <td class="py-3 px-4 font-bold text-emerald-700">&#8377;5,35,090 (3 Yrs 4 Mos saved)</td>
+                <td class="py-3 px-4">&#8377;21,68,410</td>
+                <td class="py-3 px-4 font-bold text-emerald-700">&#8377;5,38,530 (3 Yrs 4 Mos saved)</td>
               </tr>
               <tr>
                 <td class="py-3 px-4 font-semibold text-slate-900">&#8377;50,000 Annual Bonus Prepayment</td>
                 <td class="py-3 px-4">13 Yrs 7 Mos</td>
-                <td class="py-3 px-4">&#8377;16,74,460</td>
-                <td class="py-3 px-4 font-bold text-emerald-700">&#8377;10,14,820 (6 Yrs 5 Mos saved)</td>
+                <td class="py-3 px-4">&#8377;16,85,490</td>
+                <td class="py-3 px-4 font-bold text-emerald-700">&#8377;10,21,450 (6 Yrs 5 Mos saved)</td>
               </tr>
               <tr>
                 <td class="py-3 px-4 font-semibold text-slate-900">&#8377;5,000 Extra Every Month</td>
                 <td class="py-3 px-4">13 Yrs 0 Mos</td>
-                <td class="py-3 px-4">&#8377;15,82,110</td>
-                <td class="py-3 px-4 font-bold text-emerald-700">&#8377;11,07,170 (7 Yrs 0 Mos saved)</td>
+                <td class="py-3 px-4">&#8377;15,91,820</td>
+                <td class="py-3 px-4 font-bold text-emerald-700">&#8377;11,15,120 (7 Yrs 0 Mos saved)</td>
               </tr>
             </tbody>
           </table>
@@ -512,7 +586,9 @@
     </article>
   </main>
 
-  <!-- FOOTER (Matches SahilWebKit Exact Style) -->
+  <!-- ===================================================================== -->
+  <!-- FOOTER (Exact SahilWebKit Style + Centered "All Rights Reserved")     -->
+  <!-- ===================================================================== -->
   <footer class="bg-white border-t border-slate-200 mt-12">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-6">
       <div>
@@ -531,17 +607,17 @@
 
       <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm text-slate-600">
         <span class="font-bold text-slate-900">All Tools:</span>
-        <a href="/emi-calculator" class="font-semibold text-indigo-600">EMI &amp; Loan Prepayment</a>
-        <a href="/sip-calculator" class="hover:text-indigo-600 transition">SIP &amp; Step-Up SIP</a>
-        <a href="/" class="hover:text-indigo-600 transition">Solar &amp; Battery Calculator</a>
+        <a href="/photo-name-date" class="hover:text-indigo-600 transition">Add Name &amp; Date on Photo</a>
+        <a href="/solar-calculator" class="hover:text-indigo-600 transition">Solar &amp; Battery Calculator</a>
         <a href="/saas-calculator" class="hover:text-indigo-600 transition">SaaS Churn &amp; LTV Calculator</a>
         <a href="/ev-charging-calculator" class="hover:text-indigo-600 transition">EV Charging Savings</a>
         <a href="/image-kb-reducer" class="hover:text-indigo-600 transition">Exact-KB Image Reducer</a>
         <a href="/pdf-merger" class="hover:text-indigo-600 transition">PDF Merger</a>
         <a href="/image-to-pdf" class="hover:text-indigo-600 transition">Images to PDF</a>
+        <a href="/emi-calculator" class="font-semibold text-indigo-600">EMI &amp; Loan Prepayment</a>
       </div>
 
-      <div class="pt-4 border-t border-slate-100 text-xs text-slate-400 space-y-1">
+      <div class="pt-4 border-t border-slate-100 text-center text-xs text-slate-400 space-y-1">
         <p>&copy; 2026 SahilWebKit. All rights reserved.</p>
         <p>100% Client-Side Execution &middot; Your images, documents, and financial inputs never leave your browser.</p>
       </div>
@@ -567,11 +643,30 @@
       }
     }
 
+    function copyPageUrl() {
+      const tempInput = document.createElement('input');
+      tempInput.value = window.location.href;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        const toast = el('toast');
+        el('toast-msg').textContent = 'EMI Calculator link copied!';
+        toast.classList.remove('hidden');
+        toast.classList.add('flex');
+        setTimeout(() => {
+          toast.classList.add('hidden');
+          toast.classList.remove('flex');
+        }, 2500);
+      } catch (e) {}
+      document.body.removeChild(tempInput);
+    }
+
     function fmtMoney(val) {
       if (!isFinite(val) || isNaN(val)) val = 0;
       const rounded = Math.round(val);
       if (currency === 'INR') {
-        return '\u20B9' + rounded.toLocaleString('en-IN');
+        return '₹' + rounded.toLocaleString('en-IN');
       }
       return '$' + rounded.toLocaleString('en-US');
     }
@@ -586,7 +681,7 @@
 
     function setCurrency(curr) {
       currency = curr;
-      document.querySelectorAll('.curr-sym').forEach(s => s.textContent = curr === 'INR' ? '\u20B9' : '$');
+      document.querySelectorAll('.curr-sym').forEach(s => s.textContent = curr === 'INR' ? '₹' : '$');
       el('btn-inr').className = curr === 'INR'
         ? 'px-2.5 py-1.5 rounded-lg bg-indigo-600 text-white shadow-2xs transition'
         : 'px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition';
@@ -606,8 +701,8 @@
           el('slider-extra-yearly').value = 5000;
         }
       } else {
-        el('lbl-p-min').textContent = '\u20B950K';
-        el('lbl-p-max').textContent = '\u20B92 Cr';
+        el('lbl-p-min').textContent = '₹50K';
+        el('lbl-p-max').textContent = '₹2 Cr';
         if (parseFloat(el('input-principal').value) === 250000) {
           el('input-principal').value = 2500000;
           el('slider-principal').max = 20000000;
@@ -725,7 +820,6 @@
       const stdTotal = emi * n;
       const stdInterest = Math.max(0, stdTotal - P);
 
-      // Simulate month-by-month with prepayments
       let balance = P;
       let actualMonths = 0;
       let actualInterest = 0;
@@ -767,7 +861,7 @@
       const monthsSaved = Math.max(0, n - actualMonths);
 
       el('hero-emi').textContent = fmtMoney(emi);
-      el('hero-subnote').textContent = `Total Payable: ${fmtMoney(stdTotal)} \u2022 Total Interest: ${fmtMoney(stdInterest)}`;
+      el('hero-subnote').textContent = `Total Payable: ${fmtMoney(stdTotal)} • Total Interest: ${fmtMoney(stdInterest)}`;
       el('out-principal').textContent = fmtMoney(P);
       el('out-std-interest').textContent = fmtMoney(stdInterest);
       el('out-std-total').textContent = fmtMoney(stdTotal);
