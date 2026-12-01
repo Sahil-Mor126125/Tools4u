@@ -103,85 +103,124 @@
   </script>
 
   <style>
-    /* Hide scrollbar on mobile horizontal navigation strip while preserving smooth touch swipe */
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5221282541425699"
        crossorigin="anonymous"></script>
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png" />
-<link rel="apple-touch-icon" href="/favicon.png" />
-
+  <link rel="apple-touch-icon" href="/favicon.png" />
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-indigo-100 selection:text-indigo-900 flex flex-col min-h-screen">
 
   <!-- ===================================================================== -->
-  <!-- UNIFIED MULTI-PAGE NAVIGATION BAR (SahilWebKit)                       -->
+  <!-- SLIDE-OUT THREE-LINE NAVIGATION DRAWER                                -->
+  <!-- ===================================================================== -->
+  <div id="drawer-backdrop" onclick="toggleNavDrawer(false)" class="fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-xs hidden transition-opacity"></div>
+  <aside id="nav-drawer" aria-label="All Tools and Site Navigation" class="fixed top-0 left-0 bottom-0 z-50 w-80 max-w-[85vw] bg-white border-r border-slate-200 shadow-2xl transform -translate-x-full transition-transform duration-200 ease-out flex flex-col">
+    <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-600 to-emerald-600 flex items-center justify-center text-white font-extrabold text-xs shadow-xs">SW</div>
+        <span class="font-extrabold text-base tracking-tight text-slate-900">Sahil<span class="text-indigo-600">WebKit</span></span>
+      </a>
+      <button type="button" onclick="toggleNavDrawer(false)" aria-label="Close navigation menu" class="p-2 rounded-xl text-slate-500 hover:bg-slate-100 hover:text-slate-900">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <nav class="flex-1 overflow-y-auto px-4 py-5 space-y-6 text-sm">
+      <div>
+        <p class="px-3 mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">Calculators</p>
+        <div class="space-y-1">
+          <a href="/" class="flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            Solar &amp; LiFePO4 Battery
+          </a>
+          <a href="/saas-calculator" class="flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition">
+            <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
+            SaaS Churn &amp; LTV Metrics
+          </a>
+          <a href="/ev-charging-calculator" class="flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition">
+            <span class="w-2 h-2 rounded-full bg-sky-500"></span>
+            EV Charging Savings
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <p class="px-3 mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">File &amp; Photo Tools (4)</p>
+        <div class="space-y-1">
+          <a href="/image-kb-reducer" class="flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition">
+            <span class="w-2 h-2 rounded-full bg-purple-500"></span>
+            Exact-KB Image Reducer
+          </a>
+          <a href="/pdf-merger" class="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-indigo-50 text-indigo-700 font-semibold">
+            <span class="w-2 h-2 rounded-full bg-blue-600"></span>
+            PDF Merger
+          </a>
+          <a href="/image-to-pdf" class="flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition">
+            <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+            Images to PDF
+          </a>
+          <a href="/photo-name-date" class="flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition">
+            <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+            Add Name &amp; Date on Photo
+          </a>
+        </div>
+      </div>
+
+      <div class="pt-3 border-t border-slate-100">
+        <p class="px-3 mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">Support &amp; Info</p>
+        <div class="space-y-1">
+          <a href="/about" class="block px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-slate-100">About Us</a>
+          <a href="/contact" class="block px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-slate-100">Contact</a>
+          <a href="/privacy-policy" class="block px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-slate-100">Privacy Policy</a>
+          <a href="/disclaimer" class="block px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-slate-100">Disclaimer</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="px-4 py-3 border-t border-slate-100 text-[11px] text-slate-500">
+      100% Local Browser Processing
+    </div>
+  </aside>
+
+  <!-- ===================================================================== -->
+  <!-- CLEAN HEADER WITH THREE-LINE BUTTON + BRAND + SHARE TOOL BUTTON       -->
   <!-- ===================================================================== -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-xs">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <!-- Top Row: Brand Logo + Privacy Badge + Share Tool Button -->
-      <div class="flex items-center justify-between py-3 gap-3">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <button type="button" onclick="toggleNavDrawer(true)" aria-label="Open all tools menu" class="p-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100 hover:text-slate-900 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+
         <a href="/" class="flex items-center gap-2.5 group shrink-0" aria-label="SahilWebKit Home">
-          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 via-indigo-700 to-emerald-600 flex items-center justify-center text-white shadow-sm group-hover:scale-105 transition-transform">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
-            </svg>
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 via-indigo-700 to-emerald-600 flex items-center justify-center text-white font-extrabold text-sm shadow-xs group-hover:scale-105 transition-transform">
+            SW
           </div>
           <div>
             <span class="font-extrabold text-lg tracking-tight text-slate-900">Sahil<span class="text-indigo-600">WebKit</span></span>
             <span class="hidden sm:block text-[11px] font-medium text-slate-500 -mt-1">Calculators &amp; Local File Studio</span>
           </div>
         </a>
+      </div>
 
       <div class="flex items-center gap-2.5">
-          <div id="tool-strip" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-2 border-t border-slate-100">
-
-          <span class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold">
-            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-            100% Local Browser Processing
-          </span>
-
-          <button type="button" onclick="copyPageUrl()" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-200 rounded-xl hover:bg-slate-50 active:scale-95 transition">
-            <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
-            </svg>
-            <span>Share Tool</span>
-          </button>
-          </div>
-      </div>
-      </div>
-    </div>
-
-      <!-- Clean Multi-Page Navigation Strip -->
-      <nav aria-label="Primary Tool Navigation" class="flex items-center gap-1.5 overflow-x-auto py-2.5 border-t border-slate-100 no-scrollbar">
-        <a href="/" class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition">
-          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-          Solar &amp; Battery
-        </a>
-        <a href="/saas-calculator" class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition">
-          <span class="w-2 h-2 rounded-full bg-indigo-400"></span>
-          SaaS Metrics
-        </a>
-        <a href="/ev-charging-calculator" class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition">
-          <span class="w-2 h-2 rounded-full bg-sky-400"></span>
-          EV Savings
-        </a>
-        <a href="/image-kb-reducer" class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition">
+        <span class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold">
           <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-          Image KB Reducer
-        </a>
-        <a href="/pdf-merger" data-active="true"
-          class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-indigo-600 text-white shadow-xs">
-          <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
-         PDF Merger
-        </a>
+          100% Local Browser Processing
+        </span>
 
-        <a href="/image-to-pdf" class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition">
-          <span class="w-2 h-2 rounded-full bg-amber-500"></span>
-          Images to PDF
-        </a>
-      </nav>
+        <button type="button" onclick="copyPageUrl()" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-200 rounded-xl hover:bg-slate-50 active:scale-95 transition">
+          <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+          </svg>
+          <span>Share Tool</span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -192,19 +231,9 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- AD SLOT 1: TOP LEADERBOARD (Fixed 90px min-height + >=48px clearance) -->
-  <!-- ===================================================================== --
-  <div class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-6">
-    <aside aria-label="Advertisement" class="w-full min-h-[90px] bg-slate-100/90 border border-dashed border-slate-300 rounded-2xl flex flex-col items-center justify-center text-center p-3">
-      <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Advertisement</span>
-      <span class="text-xs text-slate-400 mt-0.5">Top Leaderboard Display Slot (728×90 / Responsive · Zero CLS)</span>
-    </aside>
-  </div> -->
-
+  <!-- MAIN WORKSPACE AREA                                                   -->
   <!-- ===================================================================== -->
-  <!-- MAIN WORKSPACE AREA (48px / pt-12 clearance below top ad slot)        -->
-  <!-- ===================================================================== -->
-  <main class="flex-grow max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-12 pb-12 space-y-12">
+  <main class="flex-grow max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-8 pb-12 space-y-12">
 
     <!-- Page Hero & Interactive PDF Merger Tool -->
     <section aria-labelledby="tool-heading" class="space-y-6">
@@ -339,375 +368,217 @@
       </div>
     </section>
 
-    <!-- ===================================================================== -->
-    <!-- AD SLOT 2: BELOW-WORKSPACE DISPLAY UNIT (min-h-[250px] + >=48px gap)  -->
-    <!-- ===================================================================== 
-    <div class="pt-8">
-      <aside aria-label="Advertisement" class="w-full min-h-[250px] bg-slate-100/90 border border-dashed border-slate-300 rounded-2xl flex flex-col items-center justify-center text-center p-4">
-        <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Advertisement</span>
-        <span class="text-xs text-slate-400 mt-1 max-w-md">Below-Tool Display Slot (336×280 / Responsive · 48px+ clearance from action buttons)</span>
-      </aside>
-    </div>
+    <!-- EDUCATIONAL GUIDE & FAQ: LOCAL PDF MERGER -->
+    <article class="bg-white rounded-2xl border border-slate-200 shadow-xs p-6 sm:p-10 space-y-8 text-slate-700 leading-relaxed">
 
-    <!-- ===================================================================== -->
-    <!-- 750+ WORD EDUCATIONAL GUIDE, COMPARISON TABLE & FAQ                   -->
-    <!-- ===================================================================== --
-    <article class="bg-white rounded-2xl border border-slate-200 shadow-xs p-6 sm:p-10 space-y-8">
-      <div class="max-w-3xl">
-        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Zero-Upload Document Security &amp; Workflow Guide</span>
-        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">How Browser-Based PDF Merging Works Without Uploading Your Files</h2>
-        <p class="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
-          Combining multiple PDF files—such as signed employment agreements, monthly VAT/tax invoices, mortgage disclosures, or multi-part academic transcripts—is an everyday necessity across legal, accounting, and administrative workflows. Yet most free online PDF tools force you to upload confidential files onto remote third-party servers before stitching them together. <strong>SahilWebKit</strong> eliminates that security bottleneck by performing the entire merge operation locally inside your web browser.
+      <header class="border-b border-slate-100 pb-6 space-y-2">
+        <span class="inline-block px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold uppercase tracking-wider">
+          Complete Document Combining &amp; Privacy Guide
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+          How to Merge Multiple PDF Files Locally Without Server Uploads or Watermarks
+        </h2>
+        <p class="text-sm sm:text-base text-slate-500">
+          Online admission portals, bank loan applications, visa checklists, and tax filings almost always require multiple certificates, statements, and ID proofs to be bundled into a single continuous PDF—yet uploading sensitive financial or identity records to unknown cloud servers creates unnecessary privacy risks.
         </p>
-      </div>
+      </header>
 
-      <!-- Two-Column Technical & Workflow Explanation --
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 pt-2">
-        <div class="space-y-3">
-          <h3 class="text-base font-bold text-slate-900">1. Why Zero-Upload Local Merging Protects Sensitive Documents</h3>
-          <p class="text-sm text-slate-600 leading-relaxed">
-            When you upload bank statements, client contracts, or medical records to a server-based PDF website, your documents travel over external networks and reside on cloud storage drives—often violating corporate NDA policies, <strong>GDPR</strong> data-minimization rules, or healthcare privacy standards.
-          </p>
-          <p class="text-sm text-slate-600 leading-relaxed">
-            SahilWebKit loads the open-source <strong>pdf-lib</strong> engine directly in your browser tab. When you drop files into the queue, JavaScript reads the raw binary <code>ArrayBuffer</code> in local RAM, extracts the exact page trees and embedded fonts you select, and writes a fresh single-file PDF blob straight to your Downloads folder. Zero bytes ever touch an external server.
-          </p>
-        </div>
+      <section class="space-y-3">
+        <h3 class="text-xl font-bold text-slate-900">Why Local Client-Side PDF Merging Matters for Sensitive Documents</h3>
+        <p>
+          Most free PDF websites operate as remote server wrappers: when you select three files on your phone or laptop, your browser transmits every page across the internet to a third-party cloud machine, runs a server-side script, and lets you download the output. For public brochures that workflow is harmless, but for personal records it introduces serious drawbacks:
+        </p>
+        <ul class="list-disc pl-5 space-y-2 text-sm sm:text-base">
+          <li>
+            <strong>Zero Exposure of Identity &amp; Financial Records:</strong> Bank passbook statements, ITR acknowledgements, Aadhaar cards, PAN cards, salary slips, and signed property agreements contain high-value personal data. Processing them via <code>pdf-lib</code> inside your browser's local memory ensures not a single byte leaves your device.
+          </li>
+          <li>
+            <strong>No Daily File Limits, Paywalls, or Forced Watermarks:</strong> Because your own device CPU and RAM perform the page assembly rather than rented cloud servers, there are no artificial "maximum 2 files per hour" caps, registration walls, or promotional banners stamped across your final document.
+          </li>
+          <li>
+            <strong>Original Vector Text &amp; Print Sharpness Preserved:</strong> Rather than rasterizing PDF pages into blurry low-DPI images and re-packing them, local object-level merging copies the exact internal page trees, embedded fonts, vector lines, and selectable text from each source PDF intact.
+          </li>
+        </ul>
+      </section>
 
-        <div class="space-y-3">
-          <h3 class="text-base font-bold text-slate-900">2. Step-by-Step Workflow &amp; Custom Page Range Tips</h3>
-          <ul class="space-y-2.5 text-sm text-slate-600">
-            <li class="flex items-start gap-2">
-              <span class="w-5 h-5 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
-              <span><strong>Batch-Add Your PDFs:</strong> Drag and drop all files at once or add additional PDFs from different folders sequentially.</span>
-            </li>
-            <li class="flex items-start gap-2">
-              <span class="w-5 h-5 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
-              <span><strong>Arrange Exact Sequence:</strong> Use the <em>Move Up / Move Down</em> arrows or click <em>Sort A–Z</em> to order numbered invoices or chapters cleanly.</span>
-            </li>
-            <li class="flex items-start gap-2">
-              <span class="w-5 h-5 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
-              <span><strong>Filter Page Ranges (Optional):</strong> Type ranges like <code>1-2, 5</code> in any file's Page Range field to skip blank cover sheets or terms-and-conditions appendices.</span>
-            </li>
-            <li class="flex items-start gap-2">
-              <span class="w-5 h-5 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">4</span>
-              <span><strong>Sanitize &amp; Export:</strong> Keep <em>Strip Legacy Metadata</em> enabled to wipe old creator software tags, then click <em>Merge &amp; Download PDF</em>.</span>
-            </li>
-          </ul>
-        </div>
-      </div>
+      <section class="space-y-4">
+        <h3 class="text-xl font-bold text-slate-900">Common Real-World PDF Bundling Checklists &amp; Best Practices</h3>
+        <p class="text-sm sm:text-base">
+          Different portals enforce strict rules on page sequence, file size caps, and password protection. Use the table below to organize multi-document bundles cleanly before submitting:
+        </p>
 
-      <!-- Comparison Table: Browser Local vs Cloud Upload vs Desktop Software --
-      <div class="space-y-3">
-        <h3 class="text-base font-bold text-slate-900">3. Comparison: Browser Local Merge vs. Cloud Upload Sites vs. Desktop Suites</h3>
         <div class="overflow-x-auto rounded-xl border border-slate-200">
           <table class="w-full text-left border-collapse text-xs sm:text-sm">
             <thead>
-              <tr class="bg-slate-50 border-b border-slate-200 text-slate-800">
-                <th class="py-3 px-4 font-bold">Feature / Criteria</th>
-                <th class="py-3 px-4 font-bold text-indigo-700">SahilWebKit (Browser Local)</th>
-                <th class="py-3 px-4 font-bold">Cloud Upload PDF Sites</th>
-                <th class="py-3 px-4 font-bold">Paid Desktop PDF Suites</th>
+              <tr class="bg-slate-50 border-b border-slate-200 text-slate-900">
+                <th class="py-3 px-4 font-bold">Use Case</th>
+                <th class="py-3 px-4 font-bold">Recommended Page Sequence</th>
+                <th class="py-3 px-4 font-bold">Typical Portal Size Cap</th>
+                <th class="py-3 px-4 font-bold">Pre-Merge Tip</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-slate-200 text-slate-600">
+            <tbody class="divide-y divide-slate-200">
               <tr>
-                <td class="py-3 px-4 font-bold text-slate-900">Document Privacy</td>
-                <td class="py-3 px-4 text-emerald-700 font-semibold">100% Local (Zero Server Upload)</td>
-                <td class="py-3 px-4 text-rose-700">Uploaded to external cloud servers</td>
-                <td class="py-3 px-4">Local on installed PC</td>
+                <td class="py-3 px-4 font-semibold text-slate-900">College / Job Document Verification</td>
+                <td class="py-3 px-4">10th Marksheet → 12th Marksheet → Degree / Diploma → Caste / Domicile Certificate → ID Proof</td>
+                <td class="py-3 px-4">2 MB – 5 MB</td>
+                <td class="py-3 px-4">Keep every page upright in portrait orientation so verification officers do not have to rotate screens.</td>
               </tr>
               <tr>
-                <td class="py-3 px-4 font-bold text-slate-900">Cost &amp; Account Limits</td>
-                <td class="py-3 px-4 text-emerald-700 font-semibold">Free · Unlimited merges</td>
-                <td class="py-3 px-4">Often capped at 2 tasks/day or paywalled</td>
-                <td class="py-3 px-4">$15–$25/month subscription</td>
+                <td class="py-3 px-4 font-semibold text-slate-900">Home / Education Loan &amp; Visa File</td>
+                <td class="py-3 px-4">Cover Index → 6-Month Bank Statements (Chronological) → ITR / Form-16 → KYC Documents</td>
+                <td class="py-3 px-4">5 MB – 10 MB</td>
+                <td class="py-3 px-4">Unlock password-protected bank e-statements first using "Print to PDF" before merging.</td>
               </tr>
               <tr>
-                <td class="py-3 px-4 font-bold text-slate-900">Processing Speed</td>
-                <td class="py-3 px-4 text-emerald-700 font-semibold">Instant (No upload/download wait)</td>
-                <td class="py-3 px-4">Slow on large multi-MB scans</td>
-                <td class="py-3 px-4">Fast (Requires 1 GB+ installation)</td>
+                <td class="py-3 px-4 font-semibold text-slate-900">Expense Claims &amp; GST Invoices</td>
+                <td class="py-3 px-4">Summary Sheet → Tax Invoices (Date-wise) → Payment Receipts / Delivery Challans</td>
+                <td class="py-3 px-4">5 MB – 15 MB</td>
+                <td class="py-3 px-4">Use clear, descriptive output filenames like <code>November-2026-Invoices.pdf</code>.</td>
               </tr>
               <tr>
-                <td class="py-3 px-4 font-bold text-slate-900">Works Offline &amp; on Mobile</td>
-                <td class="py-3 px-4 text-emerald-700 font-semibold">Yes (iOS, Android, Windows, Mac)</td>
-                <td class="py-3 px-4">Requires constant internet upload</td>
-                <td class="py-3 px-4">Desktop OS only</td>
+                <td class="py-3 px-4 font-semibold text-slate-900">Academic Lab Practicals &amp; Assignments</td>
+                <td class="py-3 px-4">Title Cover Page → Index → Practical Experiments (1 to N) → Viva / Conclusion</td>
+                <td class="py-3 px-4">10 MB – 25 MB</td>
+                <td class="py-3 px-4">Export Word/Docs cover pages to PDF first, then merge directly with scanned handwritten sheets.</td>
               </tr>
             </tbody>
           </table>
         </div>
-      </div>
+      </section>
 
-      <!-- =================================================================== -->
-      <!-- AD SLOT 3: MID-ARTICLE DISPLAY UNIT (Between Table & FAQ, >=40px)   -->
-      <!-- =================================================================== --
-      <div class="py-2">
-        <aside aria-label="Advertisement" class="w-full min-h-[250px] bg-slate-100/90 border border-dashed border-slate-300 rounded-2xl flex flex-col items-center justify-center text-center p-4">
-          <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Advertisement</span>
-          <span class="text-xs text-slate-400 mt-1 max-w-md">Mid-Article In-Content Display Slot (Responsive · Zero CLS)</span>
-        </aside>
-      </div>
+      <section class="space-y-3">
+        <h3 class="text-xl font-bold text-slate-900">Step-by-Step Guide to Combining PDFs Cleanly</h3>
+        <ol class="list-decimal pl-5 space-y-2.5 text-sm sm:text-base">
+          <li>
+            <strong>Select or Drop All Source PDFs Together:</strong> Tap the file selector and pick two or more <code>.pdf</code> files from your device storage. Each file appears in the queue showing its filename, file size, and exact page count.
+          </li>
+          <li>
+            <strong>Arrange the Exact Reading Order:</strong> Use the up/down reorder controls to place cover letters, index pages, or primary certificates at the top and supporting annexes at the bottom. Remove any accidental duplicate file with a single click.
+          </li>
+          <li>
+            <strong>Check Mixed Page Sizes (A4 vs. Letter vs. Scanned Receipts):</strong> When merging bank e-statements (usually standard A4) with mobile-scanned receipts, each page retains its native dimensions inside the combined PDF so no text gets cropped or distorted.
+          </li>
+          <li>
+            <strong>Generate &amp; Inspect the Output PDF:</strong> Click <strong>Merge &amp; Download PDF</strong>. Within milliseconds, your browser builds the unified PDF blob and saves it directly to your Downloads folder. Open it once to verify every page transitions smoothly in order.
+          </li>
+        </ol>
+      </section>
 
-      <!-- Frequently Asked Questions (5 Detailed Questions) --
-      <div class="border-t border-slate-200 pt-6 space-y-4">
-        <h3 class="text-lg font-bold text-slate-900">Frequently Asked Questions</h3>
+      <section class="space-y-3">
+        <h3 class="text-xl font-bold text-slate-900">How Browser-Based PDF Assembly Works Under the Hood</h3>
+        <p class="text-sm sm:text-base">
+          A PDF file is structured internally as a cross-referenced tree of objects—catalog dictionaries, page nodes, content streams, and embedded font resources. When you merge documents in <strong>SahilWebKit's PDF Merger</strong>, the client-side engine parses the binary byte arrays of each uploaded file directly in JavaScript, clones every page node into a fresh master <code>PDFDocument</code> container, resolves internal object reference numbers so fonts and vector graphics never collide across files, and serializes a standards-compliant PDF 1.7 file ready for immediate download or printing.
+        </p>
+      </section>
+
+      <!-- FAQ SECTION (6 QUESTIONS) -->
+      <section class="border-t border-slate-200 pt-8 space-y-4">
+        <h3 class="text-xl font-bold text-slate-900">Frequently Asked Questions (FAQ)</h3>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80">
-            <h4 class="text-sm font-bold text-slate-900">1. Are my PDF contracts, invoices, or bank statements uploaded to a server?</h4>
-            <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
-              Never. Every PDF file is read and combined strictly inside your browser's local memory using JavaScript. You can even turn off your internet connection after loading this page and merge confidential documents offline.
+
+          <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-1.5">
+            <h4 class="font-bold text-sm text-slate-900">1. Why does a bank statement or Aadhaar PDF fail to merge with an encryption error?</h4>
+            <p class="text-xs sm:text-sm text-slate-600">
+              Bank e-statements and government e-Aadhaar downloads are encrypted with an owner/user password. Open the locked PDF in Chrome or Edge, enter your password once, press <strong>Ctrl+P (Print) → Save as PDF</strong> to create an unlocked copy, and then merge that unlocked file.
             </p>
           </div>
 
-          <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80">
-            <h4 class="text-sm font-bold text-slate-900">2. Can I merge specific page ranges instead of entire PDF files?</h4>
-            <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
-              Yes. Next to each queued PDF, use the <strong>Pages</strong> box to enter ranges like <code>1-3, 6</code>. Leave it blank or type <code>all</code> to include every page in that file.
+          <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-1.5">
+            <h4 class="font-bold text-sm text-slate-900">2. Does merging PDFs reduce text quality or make searchable text unselectable?</h4>
+            <p class="text-xs sm:text-sm text-slate-600">
+              No. Unlike image-based converters, our merger copies native PDF vector paths and embedded text layers directly. Searchable invoices, bank statements, and resumes remain 100% crisp and text-selectable after merging.
             </p>
           </div>
 
-          <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80">
-            <h4 class="text-sm font-bold text-slate-900">3. Why does a password-protected PDF show an encryption notice?</h4>
-            <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
-              Encrypted bank or payroll PDFs lock their internal page streams with a cipher. To merge one, open it in Chrome or Adobe Reader, enter your password, choose <strong>Print → Save as PDF</strong> to save an unlocked copy, and add that unlocked file here.
+          <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-1.5">
+            <h4 class="font-bold text-sm text-slate-900">3. How many PDF files or pages can I combine at once?</h4>
+            <p class="text-xs sm:text-sm text-slate-600">
+              There is no hard server cap because processing happens on your own phone or computer. Most modern browsers smoothly merge 10 to 30+ PDF files (hundreds of pages) in under two seconds, limited only by your device's available RAM.
             </p>
           </div>
 
-          <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80">
-            <h4 class="text-sm font-bold text-slate-900">4. Is there any limit on file size or number of PDFs?</h4>
-            <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
-              There are no artificial file limits or daily quotas. Because merging runs on your device's own RAM, you can combine 10, 25, or 50+ PDFs in seconds while preserving original vector text sharpness and clickable hyperlinks.
+          <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-1.5">
+            <h4 class="font-bold text-sm text-slate-900">4. Are my merged PDF documents stored or logged anywhere online?</h4>
+            <p class="text-xs sm:text-sm text-slate-600">
+              Never. Your files are read locally via the browser FileReader API and never transmitted to any backend server or cloud bucket. Closing or refreshing the browser tab immediately clears all files from memory.
             </p>
           </div>
 
-          <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 md:col-span-2">
-            <h4 class="text-sm font-bold text-slate-900">5. What does "Strip Legacy Author &amp; Producer Metadata" do?</h4>
-            <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
-              PDF files often carry hidden document properties revealing the original employee's computer username, accounting software version, or internal keywords. Checking <strong>Strip Legacy Author &amp; Producer Metadata</strong> resets those fields cleanly before generating your merged download.
+          <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-1.5">
+            <h4 class="font-bold text-sm text-slate-900">5. Can I combine JPG or PNG photos together with existing PDFs?</h4>
+            <p class="text-xs sm:text-sm text-slate-600">
+              First convert your JPG or PNG scans into a PDF using our <strong>Images to PDF</strong> tool (set to A4 page size), and then drop that generated PDF into the <strong>PDF Merger</strong> alongside your existing PDF documents to combine everything into one file.
             </p>
           </div>
+
+          <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-1.5">
+            <h4 class="font-bold text-sm text-slate-900">6. What if the combined PDF file is slightly too large for a portal's MB limit?</h4>
+            <p class="text-xs sm:text-sm text-slate-600">
+              If your source PDFs contain heavy smartphone camera scans, compress those scanned photos to 150–250 KB first with our <strong>Exact-KB Image Reducer</strong>, convert them via <strong>Images to PDF</strong>, and merge them—keeping the final multi-page PDF comfortably under 2 MB.
+            </p>
+          </div>
+
         </div>
-      </div>
-    </article>-->
-    <!-- EDUCATIONAL GUIDE & FAQ: LOCAL PDF MERGER -->
-<article class="bg-white rounded-2xl border border-slate-200 shadow-xs p-6 sm:p-10 space-y-8 text-slate-700 leading-relaxed">
+      </section>
 
-  <header class="border-b border-slate-100 pb-6 space-y-2">
-    <span class="inline-block px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold uppercase tracking-wider">
-      Complete Document Combining &amp; Privacy Guide
-    </span>
-    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-      How to Merge Multiple PDF Files Locally Without Server Uploads or Watermarks
-    </h2>
-    <p class="text-sm sm:text-base text-slate-500">
-      Online admission portals, bank loan applications, visa checklists, and tax filings almost always require multiple certificates, statements, and ID proofs to be bundled into a single continuous PDF—yet uploading sensitive financial or identity records to unknown cloud servers creates unnecessary privacy risks.
-    </p>
-  </header>
-
-  <section class="space-y-3">
-    <h3 class="text-xl font-bold text-slate-900">Why Local Client-Side PDF Merging Matters for Sensitive Documents</h3>
-    <p>
-      Most free PDF websites operate as remote server wrappers: when you select three files on your phone or laptop, your browser transmits every page across the internet to a third-party cloud machine, runs a server-side script, and lets you download the output. For public brochures that workflow is harmless, but for personal records it introduces serious drawbacks:
-    </p>
-    <ul class="list-disc pl-5 space-y-2 text-sm sm:text-base">
-      <li>
-        <strong>Zero Exposure of Identity &amp; Financial Records:</strong> Bank passbook statements, ITR acknowledgements, Aadhaar cards, PAN cards, salary slips, and signed property agreements contain high-value personal data. Processing them via <code>pdf-lib</code> inside your browser's local memory ensures not a single byte leaves your device.
-      </li>
-      <li>
-        <strong>No Daily File Limits, Paywalls, or Forced Watermarks:</strong> Because your own device CPU and RAM perform the page assembly rather than rented cloud servers, there are no artificial "maximum 2 files per hour" caps, registration walls, or promotional banners stamped across your final document.
-      </li>
-      <li>
-        <strong>Original Vector Text &amp; Print Sharpness Preserved:</strong> Rather than rasterizing PDF pages into blurry low-DPI images and re-packing them, local object-level merging copies the exact internal page trees, embedded fonts, vector lines, and selectable text from each source PDF intact.
-      </li>
-    </ul>
-  </section>
-
-  <section class="space-y-4">
-    <h3 class="text-xl font-bold text-slate-900">Common Real-World PDF Bundling Checklists &amp; Best Practices</h3>
-    <p class="text-sm sm:text-base">
-      Different portals enforce strict rules on page sequence, file size caps, and password protection. Use the table below to organize multi-document bundles cleanly before submitting:
-    </p>
-
-    <div class="overflow-x-auto rounded-xl border border-slate-200">
-      <table class="w-full text-left border-collapse text-xs sm:text-sm">
-        <thead>
-          <tr class="bg-slate-50 border-b border-slate-200 text-slate-900">
-            <th class="py-3 px-4 font-bold">Use Case</th>
-            <th class="py-3 px-4 font-bold">Recommended Page Sequence</th>
-            <th class="py-3 px-4 font-bold">Typical Portal Size Cap</th>
-            <th class="py-3 px-4 font-bold">Pre-Merge Tip</th>
-          </tr>
-        </thead>
-        <tbody class="divide-y divide-slate-200">
-          <tr>
-            <td class="py-3 px-4 font-semibold text-slate-900">College / Job Document Verification</td>
-            <td class="py-3 px-4">10th Marksheet → 12th Marksheet → Degree / Diploma → Caste / Domicile Certificate → ID Proof</td>
-            <td class="py-3 px-4">2 MB – 5 MB</td>
-            <td class="py-3 px-4">Keep every page upright in portrait orientation so verification officers do not have to rotate screens.</td>
-          </tr>
-          <tr>
-            <td class="py-3 px-4 font-semibold text-slate-900">Home / Education Loan &amp; Visa File</td>
-            <td class="py-3 px-4">Cover Index → 6-Month Bank Statements (Chronological) → ITR / Form-16 → KYC Documents</td>
-            <td class="py-3 px-4">5 MB – 10 MB</td>
-            <td class="py-3 px-4">Unlock password-protected bank e-statements first using "Print to PDF" before merging.</td>
-          </tr>
-          <tr>
-            <td class="py-3 px-4 font-semibold text-slate-900">Expense Claims &amp; GST Invoices</td>
-            <td class="py-3 px-4">Summary Sheet → Tax Invoices (Date-wise) → Payment Receipts / Delivery Challans</td>
-            <td class="py-3 px-4">5 MB – 15 MB</td>
-            <td class="py-3 px-4">Use clear, descriptive output filenames like <code>November-2026-Invoices.pdf</code>.</td>
-          </tr>
-          <tr>
-            <td class="py-3 px-4 font-semibold text-slate-900">Academic Lab Practicals &amp; Assignments</td>
-            <td class="py-3 px-4">Title Cover Page → Index → Practical Experiments (1 to N) → Viva / Conclusion</td>
-            <td class="py-3 px-4">10 MB – 25 MB</td>
-            <td class="py-3 px-4">Export Word/Docs cover pages to PDF first, then merge directly with scanned handwritten sheets.</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <section class="space-y-3">
-    <h3 class="text-xl font-bold text-slate-900">Step-by-Step Guide to Combining PDFs Cleanly</h3>
-    <ol class="list-decimal pl-5 space-y-2.5 text-sm sm:text-base">
-      <li>
-        <strong>Select or Drop All Source PDFs Together:</strong> Tap the file selector and pick two or more <code>.pdf</code> files from your device storage. Each file appears in the queue showing its filename, file size, and exact page count.
-      </li>
-      <li>
-        <strong>Arrange the Exact Reading Order:</strong> Use the up/down reorder controls to place cover letters, index pages, or primary certificates at the top and supporting annexes at the bottom. Remove any accidental duplicate file with a single click.
-      </li>
-      <li>
-        <strong>Check Mixed Page Sizes (A4 vs. Letter vs. Scanned Receipts):</strong> When merging bank e-statements (usually standard A4) with mobile-scanned receipts, each page retains its native dimensions inside the combined PDF so no text gets cropped or distorted.
-      </li>
-      <li>
-        <strong>Generate &amp; Inspect the Output PDF:</strong> Click <strong>Merge &amp; Download PDF</strong>. Within milliseconds, your browser builds the unified PDF blob and saves it directly to your Downloads folder. Open it once to verify every page transitions smoothly in order.
-      </li>
-    </ol>
-  </section>
-
-  <section class="space-y-3">
-    <h3 class="text-xl font-bold text-slate-900">How Browser-Based PDF Assembly Works Under the Hood</h3>
-    <p class="text-sm sm:text-base">
-      A PDF file is structured internally as a cross-referenced tree of objects—catalog dictionaries, page nodes, content streams, and embedded font resources. When you merge documents in <strong>SahilWebKit's PDF Merger</strong>, the client-side engine parses the binary byte arrays of each uploaded file directly in JavaScript, clones every page node into a fresh master <code>PDFDocument</code> container, resolves internal object reference numbers so fonts and vector graphics never collide across files, and serializes a standards-compliant PDF 1.7 file ready for immediate download or printing.
-    </p>
-  </section>
-
-  <!-- FAQ SECTION (6 QUESTIONS) -->
-  <section class="border-t border-slate-200 pt-8 space-y-4">
-    <h3 class="text-xl font-bold text-slate-900">Frequently Asked Questions (FAQ)</h3>
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-
-      <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-1.5">
-        <h4 class="font-bold text-sm text-slate-900">1. Why does a bank statement or Aadhaar PDF fail to merge with an encryption error?</h4>
-        <p class="text-xs sm:text-sm text-slate-600">
-          Bank e-statements and government e-Aadhaar downloads are encrypted with an owner/user password. Open the locked PDF in Chrome or Edge, enter your password once, press <strong>Ctrl+P (Print) → Save as PDF</strong> to create an unlocked copy, and then merge that unlocked file.
-        </p>
-      </div>
-
-      <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-1.5">
-        <h4 class="font-bold text-sm text-slate-900">2. Does merging PDFs reduce text quality or make searchable text unselectable?</h4>
-        <p class="text-xs sm:text-sm text-slate-600">
-          No. Unlike image-based converters, our merger copies native PDF vector paths and embedded text layers directly. Searchable invoices, bank statements, and resumes remain 100% crisp and text-selectable after merging.
-        </p>
-      </div>
-
-      <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-1.5">
-        <h4 class="font-bold text-sm text-slate-900">3. How many PDF files or pages can I combine at once?</h4>
-        <p class="text-xs sm:text-sm text-slate-600">
-          There is no hard server cap because processing happens on your own phone or computer. Most modern browsers smoothly merge 10 to 30+ PDF files (hundreds of pages) in under two seconds, limited only by your device's available RAM.
-        </p>
-      </div>
-
-      <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-1.5">
-        <h4 class="font-bold text-sm text-slate-900">4. Are my merged PDF documents stored or logged anywhere online?</h4>
-        <p class="text-xs sm:text-sm text-slate-600">
-          Never. Your files are read locally via the browser FileReader API and never transmitted to any backend server or cloud bucket. Closing or refreshing the browser tab immediately clears all files from memory.
-        </p>
-      </div>
-
-      <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-1.5">
-        <h4 class="font-bold text-sm text-slate-900">5. Can I combine JPG or PNG photos together with existing PDFs?</h4>
-        <p class="text-xs sm:text-sm text-slate-600">
-          First convert your JPG or PNG scans into a PDF using our <strong>Images to PDF</strong> tool (set to A4 page size), and then drop that generated PDF into the <strong>PDF Merger</strong> alongside your existing PDF documents to combine everything into one file.
-        </p>
-      </div>
-
-      <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-1.5">
-        <h4 class="font-bold text-sm text-slate-900">6. What if the combined PDF file is slightly too large for a portal's MB limit?</h4>
-        <p class="text-xs sm:text-sm text-slate-600">
-          If your source PDFs contain heavy smartphone camera scans, compress those scanned photos to 150–250 KB first with our <strong>Exact-KB Image Reducer</strong>, convert them via <strong>Images to PDF</strong>, and merge them—keeping the final multi-page PDF comfortably under 2 MB.
-        </p>
-      </div>
-
-    </div>
-  </section>
-
-</article>
-
+    </article>
 
   </main>
 
   <!-- ===================================================================== -->
-  <!-- FOOTER WITH TOOL LINKS & ADSENSE COMPLIANCE MODALS                    -->
+  <!-- FOOTER (Exact Style Matching Uploaded Screenshot)                     -->
   <!-- ===================================================================== -->
-  <footer class="bg-white border-t border-slate-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
-      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-        <div>
-          <a href="/" class="font-extrabold text-base text-slate-900">Sahil<span class="text-indigo-600">WebKit</span></a>
-          <p class="text-xs text-slate-500 mt-1 max-w-md">
-            Fast, privacy-first online calculators and local browser file utilities. Zero server uploads, zero registration required.
-          </p>
-        </div>
-      
-        <div class="flex flex-wrap items-center gap-4 sm:gap-6 text-xs font-semibold text-slate-600">
-         <a href="/privacy-policy">Privacy Policy</a>
-        <a href="/contact">Contact</a>
-        <a href="/about">About Us</a>
-          <button type="button" onclick="openLegalModal('disclaimer')" class="hover:text-indigo-600 transition">Disclaimer</button>
-        </div>
+  <footer class="bg-white border-t border-slate-200 mt-12">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+      <div>
+        <a href="/" class="font-extrabold text-xl tracking-tight text-slate-900">Sahil<span class="text-indigo-600">WebKit</span></a>
+        <p class="text-xs sm:text-sm text-slate-500 mt-1.5">
+          Fast, privacy-first online calculators and local browser file utilities. Zero server uploads, zero registration required.
+        </p>
+      </div>
 
-      <!-- Quick Internal Links to All 6 Tools -->
-      <div class="pt-5 border-t border-slate-100 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-500">
-        <span class="font-bold text-slate-700">All Tools:</span>
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm font-semibold text-slate-700">
+        <a href="/privacy-policy" class="hover:text-indigo-600 transition">Privacy Policy</a>
+        <a href="/contact" class="hover:text-indigo-600 transition">Contact</a>
+        <a href="/about" class="hover:text-indigo-600 transition">About Us</a>
+        <a href="/disclaimer" class="hover:text-indigo-600 transition">Disclaimer</a>
+      </div>
+
+      <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm text-slate-600">
+        <span class="font-bold text-slate-900">All Tools:</span>
+        <a href="/photo-name-date" class="hover:text-indigo-600 transition">Add Name &amp; Date on Photo</a>
         <a href="/" class="hover:text-indigo-600 transition">Solar &amp; Battery Calculator</a>
         <a href="/saas-calculator" class="hover:text-indigo-600 transition">SaaS Churn &amp; LTV Calculator</a>
         <a href="/ev-charging-calculator" class="hover:text-indigo-600 transition">EV Charging Savings</a>
         <a href="/image-kb-reducer" class="hover:text-indigo-600 transition">Exact-KB Image Reducer</a>
-        <a href="/pdf-merger" class="text-indigo-600 font-semibold">PDF Merger</a>
+        <a href="/pdf-merger" class="font-semibold text-indigo-600">PDF Merger</a>
         <a href="/image-to-pdf" class="hover:text-indigo-600 transition">Images to PDF</a>
       </div>
 
       <div class="pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-400">
         <p>© 2026 SahilWebKit. All rights reserved.</p>
-        <p>100% Client-Side Execution · Your images and documents never leave your browser.</p>
+        <p>100% Client-Side Execution &middot; Your images and documents never leave your browser.</p>
       </div>
     </div>
   </footer>
 
-  <!-- ===================================================================== -->
-  <!-- LEGAL & ADSENSE COMPLIANCE MODAL                                      -->
-  <!-- ===================================================================== -->
-  <div id="legal-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="bg-white rounded-2xl max-w-xl w-full p-6 sm:p-7 shadow-2xl border border-slate-200 max-h-[85vh] overflow-y-auto">
-      <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
-        <h3 id="modal-title" class="text-lg font-bold text-slate-900">Information</h3>
-        <button type="button" onclick="closeLegalModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100" aria-label="Close modal">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
-      </div>
-      <div id="modal-body" class="text-sm text-slate-600 space-y-3 leading-relaxed"></div>
-      <div class="mt-6 pt-4 border-t border-slate-100 flex justify-end">
-        <button type="button" onclick="closeLegalModal()" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800">Close</button>
-      </div>
-    </div>
-  </div>
-
   <script>
+    // =========================================================================
+    // SLIDE-OUT THREE-LINE NAVIGATION DRAWER
+    // =========================================================================
+    function toggleNavDrawer(open) {
+      const drawer = document.getElementById('nav-drawer');
+      const backdrop = document.getElementById('drawer-backdrop');
+      if (open) {
+        backdrop.classList.remove('hidden');
+        drawer.classList.remove('-translate-x-full');
+      } else {
+        drawer.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+    }
+
     // =========================================================================
     // CLIENT-SIDE PDF MERGER & PAGE REORDERER ENGINE (pdf-lib)
     // =========================================================================
@@ -767,7 +638,6 @@
       document.body.removeChild(tempInput);
     }
 
-    // Parse human page range strings like "1-3, 5" into 0-based page indices
     function parsePageIndices(rangeStr, totalPages) {
       const clean = (rangeStr || '').trim().toLowerCase();
       if (!clean || clean === 'all' || clean === '*') {
@@ -961,7 +831,6 @@
 
       container.innerHTML = pdfQueue.map((item, idx) => `
         <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <!-- File Index Badge + Name + Size/Pages -->
           <div class="flex items-start sm:items-center gap-3 min-w-0 flex-grow">
             <span class="w-7 h-7 rounded-lg bg-rose-100 text-rose-700 text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5 sm:mt-0">
               ${idx + 1}
@@ -974,7 +843,6 @@
             </div>
           </div>
 
-          <!-- Page Range Input + Move Up/Down + Remove Controls -->
           <div class="flex items-center justify-between sm:justify-end gap-2 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-200/70 shrink-0">
             <div class="flex items-center gap-1.5">
               <label for="range-${item.id}" class="text-[11px] font-semibold text-slate-500">Pages:</label>
@@ -1029,7 +897,6 @@
           return;
         }
 
-        // Strip legacy metadata if checkbox is checked
         if (document.getElementById('opt-strip-meta').checked) {
           mergedPdf.setTitle('');
           mergedPdf.setAuthor('');
@@ -1073,63 +940,6 @@
       document.body.removeChild(a);
     }
 
-    // =========================================================================
-    // LEGAL & ADSENSE COMPLIANCE MODALS
-    // =========================================================================
-    const LEGAL_PAGES = {
-      about: {
-        title: 'About SahilWebKit',
-        html: `
-          <p><strong>SahilWebKit</strong> provides fast, privacy-first online engineering calculators and client-side PDF/image utilities built for reliability and security.</p>
-          <p>Unlike cloud file websites that upload your confidential contracts and financial statements to remote servers, every file tool on SahilWebKit runs 100% locally inside your web browser.</p>
-        `
-      },
-      privacy: {
-        title: 'Privacy Policy & Cookie Disclosure',
-        html: `
-          <p><strong>1. Zero-Upload Document Guarantee:</strong> All PDF files combined or reordered on SahilWebKit are processed strictly inside your browser's local RAM via <code>pdf-lib</code>. We never upload, store, inspect, or transmit your documents to any server.</p>
-          <p><strong>2. Google AdSense &amp; Advertising Cookies:</strong> To keep all tools free, SahilWebKit displays advertisements served by Google AdSense. Third-party vendors, including Google, use cookies (such as the DoubleClick/DART cookie) to serve ads based on a user's prior visits to this website or other websites on the internet.</p>
-          <p><strong>3. Opting Out of Personalized Ads:</strong> Users may opt out of personalized advertising by visiting <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer" class="text-indigo-600 underline">Google Ads Settings</a> or <a href="https://www.aboutads.info" target="_blank" rel="noopener noreferrer" class="text-indigo-600 underline">www.aboutads.info</a>.</p>
-        `
-      },
-      disclaimer: {
-        title: 'Document & Legal Filing Disclaimer',
-        html: `
-          <p><strong>Verification Before Official Filing:</strong> While SahilWebKit preserves original vector text, fonts, and page dimensions when merging PDF documents, always review your combined PDF file in a standard PDF viewer before submitting it to courts, government portals, banks, or clients.</p>
-        `
-      },
-      contact: {
-        title: 'Contact SahilWebKit',
-        html: `
-          <p>Have a question, bug report, or tool request? Reach our team:</p>
-          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-1.5 text-xs sm:text-sm">
-            <p><strong>Support &amp; Inquiries:</strong> support@sahilwebkit.com</p>
-            <p><strong>Website:</strong> https://sahilwebkit.com</p>
-            <p><strong>Typical Response Time:</strong> 1–2 business days.</p>
-          </div>
-        `
-      }
-    };
-
-    function openLegalModal(key) {
-      const data = LEGAL_PAGES[key];
-      if (!data) return;
-      document.getElementById('modal-title').textContent = data.title;
-      document.getElementById('modal-body').innerHTML = data.html;
-      const modal = document.getElementById('legal-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeLegalModal() {
-      const modal = document.getElementById('legal-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    // =========================================================================
-    // INITIALIZE DRAG-AND-DROP ON WINDOW LOAD
-    // =========================================================================
     window.onload = function () {
       const zone = document.getElementById('pdf-dropzone');
       if (!zone) return;
@@ -1157,14 +967,5 @@
       });
     };
   </script>
-    <script>
-  window.addEventListener('DOMContentLoaded', () => {
-    const activePill = document.querySelector('#tool-strip [data-active="true"]');
-    if (activePill) {
-      activePill.scrollIntoView({ behavior: 'instant', inline: 'center', block: 'nearest' });
-    }
-  });
-</script>
-
 </body>
 </html>
