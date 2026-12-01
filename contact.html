@@ -4,8 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Contact SahilWebKit | Support, Bug Reports &amp; Tool Requests</title>
-  <meta name="description" content="Get in touch with SahilWebKit (sahilwebkit.com) for technical support, calculator feedback, partnership inquiries, or privacy questions." />
+  <meta name="description" content="Get in touch with SahilWebKit (sahilwebkit.com) operated by Sahil Mor Shab for technical support, calculator feedback, privacy inquiries, or new tool requests." />
+  <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://sahilwebkit.com/contact" />
+
+  <!-- Open Graph Metadata -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SahilWebKit" />
+  <meta property="og:title" content="Contact SahilWebKit | Support, Bug Reports &amp; Tool Requests" />
+  <meta property="og:description" content="Reach SahilWebKit support at support@sahilwebkit.com or send a direct message for calculator suggestions, bug reports, and privacy requests." />
+  <meta property="og:url" content="https://sahilwebkit.com/contact" />
+
+  <!-- Fonts & Tailwind CSS -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -14,30 +24,137 @@
     tailwind.config = {
       theme: {
         extend: {
-          fontFamily: { sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'] }
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          }
         }
       }
-    }
+    };
   </script>
-  <style>
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-  </style>
-    
+
+  <!-- JSON-LD Structured Data: ContactPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "name": "Contact SahilWebKit",
+    "url": "https://sahilwebkit.com/contact",
+    "mainEntity": {
+      "@type": "Organization",
+      "name": "SahilWebKit",
+      "url": "https://sahilwebkit.com/",
+      "founder": {
+        "@type": "Person",
+        "name": "Sahil Mor Shab"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer support",
+        "email": "support@sahilwebkit.com",
+        "availableLanguage": ["English", "Hindi"]
+      }
+    }
+  }
+  </script>
+
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5221282541425699"
-       crossorigin="anonymous"></script>
-<link rel="icon" type="image/png" sizes="192x192" href="/favicon.png" />
-<link rel="apple-touch-icon" href="/favicon.png" />
-
+     crossorigin="anonymous"></script>
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/favicon.png" />
 </head>
-<body class="bg-slate-50 text-slate-900 font-sans antialiased flex flex-col min-h-screen">
+<body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-indigo-100 selection:text-indigo-900 flex flex-col min-h-screen">
 
-  <!-- HEADER -->
+  <!-- ===================================================================== -->
+  <!-- SLIDE-OUT THREE-LINE NAVIGATION DRAWER                                -->
+  <!-- ===================================================================== -->
+  <div id="drawer-backdrop" onclick="toggleNavDrawer(false)" class="fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-xs hidden transition-opacity"></div>
+  <aside id="nav-drawer" aria-label="All Tools and Site Navigation" class="fixed top-0 left-0 bottom-0 z-50 w-80 max-w-[85vw] bg-white border-r border-slate-200 shadow-2xl transform -translate-x-full transition-transform duration-200 ease-out flex flex-col">
+    <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-600 to-emerald-600 flex items-center justify-center text-white font-extrabold text-xs shadow-xs">SW</div>
+        <span class="font-extrabold text-base tracking-tight text-slate-900">Sahil<span class="text-indigo-600">WebKit</span></span>
+      </a>
+      <button type="button" onclick="toggleNavDrawer(false)" aria-label="Close navigation menu" class="p-2 rounded-xl text-slate-500 hover:bg-slate-100 hover:text-slate-900">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <nav class="flex-1 overflow-y-auto px-4 py-5 space-y-6 text-sm">
+      <div>
+        <p class="px-3 mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">File &amp; Photo Studio (4)</p>
+        <div class="space-y-1">
+          <a href="/photo-name-date" class="flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition">
+            <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+            Add Name &amp; Date on Photo
+          </a>
+          <a href="/image-kb-reducer" class="flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition">
+            <span class="w-2 h-2 rounded-full bg-purple-500"></span>
+            Exact-KB Image Reducer
+          </a>
+          <a href="/pdf-merger" class="flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition">
+            <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+            PDF Merger
+          </a>
+          <a href="/image-to-pdf" class="flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition">
+            <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+            Images to PDF
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <p class="px-3 mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">Calculators (4)</p>
+        <div class="space-y-1">
+          <a href="/solar-calculator" class="flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            Solar &amp; LiFePO4 Battery
+          </a>
+          <a href="/ev-charging-calculator" class="flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition">
+            <span class="w-2 h-2 rounded-full bg-sky-500"></span>
+            EV Charging Savings
+          </a>
+          <a href="/saas-calculator" class="flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition">
+            <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
+            SaaS Churn &amp; LTV Metrics
+          </a>
+          <a href="/emi-calculator" class="flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition">
+            <span class="w-2 h-2 rounded-full bg-teal-500"></span>
+            EMI &amp; Loan Prepayment
+          </a>
+        </div>
+      </div>
+
+      <div class="pt-3 border-t border-slate-100">
+        <p class="px-3 mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">About &amp; Legal</p>
+        <div class="space-y-1">
+          <a href="/" class="block px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-slate-100">Home &amp; All Tools</a>
+          <a href="/about" class="block px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-slate-100">About Us</a>
+          <a href="/contact" class="block px-3 py-2 rounded-xl bg-indigo-50 text-indigo-700 font-semibold">Contact</a>
+          <a href="/privacy-policy" class="block px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-slate-100">Privacy Policy</a>
+          <a href="/disclaimer" class="block px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-slate-100">Disclaimer</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="px-4 py-3 border-t border-slate-100 text-[11px] text-slate-500">
+      100% Local Browser Processing
+    </div>
+  </aside>
+
+  <!-- ===================================================================== -->
+  <!-- HEADER WITH THREE-LINE BUTTON + BRAND + SHARE BUTTON                  -->
+  <!-- ===================================================================== -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-xs">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3">
-      <div class="flex items-center justify-between gap-3">
-        <a href="/" class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-emerald-600 flex items-center justify-center text-white font-extrabold shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <button type="button" onclick="toggleNavDrawer(true)" aria-label="Open all tools menu" class="p-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100 hover:text-slate-900 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+
+        <a href="/" class="flex items-center gap-2.5 group shrink-0" aria-label="SahilWebKit Home">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 via-indigo-700 to-emerald-600 flex items-center justify-center text-white font-extrabold text-sm shadow-xs group-hover:scale-105 transition-transform">
             SW
           </div>
           <div>
@@ -47,85 +164,212 @@
         </a>
       </div>
 
-      <nav aria-label="Primary tools" class="mt-3 pt-2.5 border-t border-slate-100 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-        <a href="/" class="px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 whitespace-nowrap transition">Solar &amp; Battery</a>
-        <a href="/saas-calculator" class="px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 whitespace-nowrap transition">SaaS Metrics</a>
-        <a href="/ev-charging-calculator" class="px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 whitespace-nowrap transition">EV Savings</a>
-        <a href="/image-kb-reducer" class="px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 whitespace-nowrap transition">Image KB Reducer</a>
-        <a href="/pdf-merger" class="px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 whitespace-nowrap transition">PDF Merger</a>
-        <a href="/image-to-pdf" class="px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 whitespace-nowrap transition">Images to PDF</a>
-      </nav>
+      <button type="button" onclick="sharePage()" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-200 rounded-xl hover:bg-slate-50 active:scale-95 transition">
+        <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+        </svg>
+        <span>Share Page</span>
+      </button>
     </div>
   </header>
 
-  <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-10">
-    <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-10 shadow-xs space-y-6 text-slate-700">
-      <div class="border-b border-slate-100 pb-5">
-        <span class="inline-block px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold mb-2">Support &amp; Feedback</span>
-        <h1 class="text-3xl font-extrabold text-slate-900">Contact Us</h1>
-        <p class="text-sm text-slate-500 mt-1">Have a bug report, feature request, or privacy inquiry? We reply within 24–48 hours.</p>
-      </div>
+  <!-- ===================================================================== -->
+  <!-- MAIN CONTACT WORKSPACE & SUPPORT DETAILS                              -->
+  <!-- ===================================================================== -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-8">
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div class="p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
-          <h2 class="text-base font-bold text-slate-900">Direct Email Support</h2>
-          <p class="text-xs text-slate-600 leading-relaxed">
-            For general questions, calculator formula suggestions, advertising inquiries, or GDPR/CCPA privacy requests:
-          </p>
-          <p class="pt-1">
-            <a href="mailto:support@sahilwebkit.com" class="inline-flex items-center gap-2 text-sm font-bold text-indigo-600 hover:text-indigo-800 underline">
-              support@sahilwebkit.com
-            </a>
-          </p>
-          <p class="text-[11px] text-slate-400">Operated by Sahil Mor · Haryana, India</p>
+    <section class="bg-white rounded-3xl border border-slate-200 shadow-xs p-6 sm:p-10 space-y-8 text-slate-700 leading-relaxed">
+
+      <!-- Page Title -->
+      <header class="border-b border-slate-100 pb-6 space-y-2.5">
+        <span class="inline-block px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold uppercase tracking-wider">
+          Support &amp; Inquiries
+        </span>
+        <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+          Contact Us
+        </h1>
+        <p class="text-sm sm:text-base text-slate-500">
+          Have a bug report, calculator formula suggestion, tool request, or privacy inquiry? We reply within 1–2 business days.
+        </p>
+      </header>
+
+      <!-- Two-Column Contact Cards + Direct Message Composer -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+
+        <!-- Left Column (5 cols): Direct Contact Channels -->
+        <div class="md:col-span-5 space-y-4">
+          <div class="rounded-2xl bg-slate-50 border border-slate-200 p-5 space-y-3">
+            <h2 class="text-base font-extrabold text-slate-900">Direct Email Support</h2>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              For general questions, engineering formula suggestions, advertising inquiries, or GDPR/CCPA privacy requests:
+            </p>
+            <div class="pt-1">
+              <a href="mailto:support@sahilwebkit.com" class="inline-flex items-center gap-2 text-sm font-extrabold text-indigo-600 hover:text-indigo-800 break-all">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                <span>support@sahilwebkit.com</span>
+              </a>
+            </div>
+            <button type="button" onclick="copyEmail()" class="w-full py-2 px-3 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-xs font-bold text-slate-700 transition">
+              <span id="copy-email-label">Copy Support Email</span>
+            </button>
+          </div>
+
+          <div class="rounded-2xl bg-slate-50 border border-slate-200 p-5 space-y-2.5 text-xs sm:text-sm">
+            <h3 class="font-extrabold text-slate-900">Publisher &amp; Operations</h3>
+            <p class="text-slate-600"><strong>Operated by:</strong> Sahil Mor Shab (Sahil Mor)</p>
+            <p class="text-slate-600"><strong>Location:</strong> Haryana, India</p>
+            <p class="text-slate-600"><strong>Response Time:</strong> Within 24–48 hours</p>
+            <p class="pt-1">
+              <a href="https://youtube.com/@sahilmorshab1261?si=fiK7e14NEQ7l4qzb" target="_blank" rel="noopener noreferrer" class="text-rose-600 font-bold hover:underline">
+                YouTube: @sahilmorshab1261 &rarr;
+              </a>
+            </p>
+          </div>
         </div>
 
-        <form onsubmit="sendMailto(event)" class="p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-3.5">
-          <h2 class="text-base font-bold text-slate-900">Quick Message Launcher</h2>
-          <div>
-            <label for="c-name" class="block text-xs font-semibold text-slate-700 mb-1">Your Name</label>
-            <input type="text" id="c-name" required placeholder="Enter your name" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-          </div>
-          <div>
-            <label for="c-subject" class="block text-xs font-semibold text-slate-700 mb-1">Topic</label>
-            <select id="c-subject" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500">
-              <option value="Tool Feedback / Bug Report">Tool Feedback / Bug Report</option>
-              <option value="New Calculator Suggestion">New Calculator Suggestion</option>
-              <option value="Privacy / AdSense Inquiry">Privacy / AdSense Inquiry</option>
-              <option value="Other">Other</option>
-            </select>
-          </div>
-          <div>
-            <label for="c-msg" class="block text-xs font-semibold text-slate-700 mb-1">Message</label>
-            <textarea id="c-msg" rows="3" required placeholder="How can we help?" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
-          </div>
-          <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition shadow-xs">
-            Compose Email in Mail App
-          </button>
-        </form>
+        <!-- Right Column (7 cols): Interactive Support Message Composer -->
+        <div class="md:col-span-7 rounded-2xl bg-white border border-slate-200 p-5 sm:p-6 space-y-4">
+          <h2 class="text-base font-extrabold text-slate-900">Send a Quick Message</h2>
+          <p class="text-xs text-slate-500">Fill out the details below to open a pre-addressed message in your email app or copy it for instant sending.</p>
+
+          <form onsubmit="handleContactSubmit(event)" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div>
+                <label for="c-name" class="block text-xs font-bold text-slate-700 mb-1">Your Name</label>
+                <input type="text" id="c-name" required placeholder="e.g. Rahul Sharma"
+                  class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:border-indigo-600 outline-none" />
+              </div>
+              <div>
+                <label for="c-topic" class="block text-xs font-bold text-slate-700 mb-1">Topic / Tool</label>
+                <select id="c-topic" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-900 bg-white focus:border-indigo-600 outline-none">
+                  <option value="General Support / Feedback">General Support / Feedback</option>
+                  <option value="Add Name & Date on Photo">Add Name &amp; Date on Photo</option>
+                  <option value="Exact-KB Image Reducer">Exact-KB Image Reducer</option>
+                  <option value="PDF Merger / Images to PDF">PDF Merger / Images to PDF</option>
+                  <option value="Solar / EV / EMI / SaaS Calculator">Solar / EV / EMI / SaaS Calculator</option>
+                  <option value="Privacy / Legal / Advertising">Privacy / Legal / Advertising</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="c-message" class="block text-xs font-bold text-slate-700 mb-1">Message Details</label>
+              <textarea id="c-message" rows="4" required placeholder="Describe your question, device/browser details, or new tool suggestion..."
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-indigo-600 outline-none"></textarea>
+            </div>
+
+            <button type="submit" class="w-full py-3 px-5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm shadow-xs transition">
+              Open in Email App &amp; Send &rarr;
+            </button>
+          </form>
+
+          <p id="contact-status" class="hidden text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl p-3"></p>
+        </div>
+
       </div>
-    </div>
+
+      <!-- Common Support Notes (Helpful Content for AdSense Quality) -->
+      <section class="border-t border-slate-100 pt-6 space-y-3 text-xs sm:text-sm text-slate-600">
+        <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Before You Contact Support</h2>
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li><strong>File &amp; Photo Privacy:</strong> Because all image resizing, name/date printing, and PDF merging tools execute 100% locally inside your browser, we do not store or have access to any files you process on SahilWebKit.</li>
+          <li><strong>Reporting a Tool Issue:</strong> Please mention which browser (Chrome, Safari, Edge, Firefox) and device (Android, iPhone, Windows, Mac) you are using so we can reproduce and fix the issue rapidly.</li>
+          <li><strong>Requesting a New Calculator or Utility:</strong> Tell us the exact formula or daily workflow you need—we regularly build new free utilities suggested by readers and students.</li>
+        </ul>
+      </section>
+
+    </section>
+
   </main>
 
-  <!-- FOOTER -->
+  <!-- ===================================================================== -->
+  <!-- FOOTER (Exact SahilWebKit Style + Centered "All Rights Reserved")     -->
+  <!-- ===================================================================== -->
   <footer class="bg-white border-t border-slate-200 mt-12">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-      <div>© 2026 <strong class="text-slate-800">SahilWebKit</strong> · Free Browser Utilities &amp; Engineering Calculators</div>
-      <div class="flex flex-wrap items-center gap-4">
-        <a href="/" class="hover:text-indigo-600">Home</a>
-        <a href="/about" class="hover:text-indigo-600">About Us</a>
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+      <div>
+        <a href="/" class="font-extrabold text-xl tracking-tight text-slate-900">Sahil<span class="text-indigo-600">WebKit</span></a>
+        <p class="text-xs sm:text-sm text-slate-500 mt-1.5">
+          Fast, privacy-first online calculators and local browser file utilities. Zero server uploads, zero registration required.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm font-semibold text-slate-700">
+        <a href="/privacy-policy" class="hover:text-indigo-600 transition">Privacy Policy</a>
         <a href="/contact" class="font-bold text-indigo-600">Contact</a>
-        <a href="/privacy-policy" class="hover:text-indigo-600">Privacy Policy</a>
+        <a href="/about" class="hover:text-indigo-600 transition">About Us</a>
+        <a href="/disclaimer" class="hover:text-indigo-600 transition">Disclaimer</a>
+      </div>
+
+      <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm text-slate-600">
+        <span class="font-bold text-slate-900">All Tools:</span>
+        <a href="/photo-name-date" class="hover:text-indigo-600 transition">Add Name &amp; Date on Photo</a>
+        <a href="/solar-calculator" class="hover:text-indigo-600 transition">Solar &amp; Battery Calculator</a>
+        <a href="/saas-calculator" class="hover:text-indigo-600 transition">SaaS Churn &amp; LTV Calculator</a>
+        <a href="/ev-charging-calculator" class="hover:text-indigo-600 transition">EV Charging Savings</a>
+        <a href="/image-kb-reducer" class="hover:text-indigo-600 transition">Exact-KB Image Reducer</a>
+        <a href="/pdf-merger" class="hover:text-indigo-600 transition">PDF Merger</a>
+        <a href="/image-to-pdf" class="hover:text-indigo-600 transition">Images to PDF</a>
+        <a href="/emi-calculator" class="hover:text-indigo-600 transition">EMI &amp; Loan Prepayment</a>
+      </div>
+
+      <div class="pt-4 border-t border-slate-100 text-center text-xs text-slate-400 space-y-1">
+        <p>&copy; 2026 SahilWebKit. All rights reserved.</p>
+        <p>100% Client-Side Execution &middot; Your images and documents never leave your browser.</p>
       </div>
     </div>
   </footer>
 
   <script>
-    function sendMailto(e) {
+    function toggleNavDrawer(open) {
+      const drawer = document.getElementById('nav-drawer');
+      const backdrop = document.getElementById('drawer-backdrop');
+      if (open) {
+        backdrop.classList.remove('hidden');
+        drawer.classList.remove('-translate-x-full');
+      } else {
+        drawer.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+    }
+
+    function sharePage() {
+      if (navigator.share) {
+        navigator.share({
+          title: 'Contact SahilWebKit',
+          url: window.location.href
+        }).catch(() => {});
+      } else {
+        navigator.clipboard?.writeText(window.location.href);
+        alert('Contact page link copied to clipboard!');
+      }
+    }
+
+    function copyEmail() {
+      navigator.clipboard?.writeText('support@sahilwebkit.com');
+      const lbl = document.getElementById('copy-email-label');
+      lbl.textContent = 'Copied: support@sahilwebkit.com';
+      setTimeout(() => {
+        lbl.textContent = 'Copy Support Email';
+      }, 2500);
+    }
+
+    function handleContactSubmit(e) {
       e.preventDefault();
-      const name = encodeURIComponent(document.getElementById('c-name').value.trim());
-      const subject = encodeURIComponent('[SahilWebKit] ' + document.getElementById('c-subject').value);
-      const body = encodeURIComponent('Name: ' + decodeURIComponent(name) + '\n\n' + document.getElementById('c-msg').value.trim());
+      const name = document.getElementById('c-name').value.trim();
+      const topic = document.getElementById('c-topic').value;
+      const msg = document.getElementById('c-message').value.trim();
+      const subject = encodeURIComponent(`[SahilWebKit] ${topic} - from ${name}`);
+      const body = encodeURIComponent(`Name: ${name}
+Topic: ${topic}
+
+Message:
+${msg}`);
+
+      const status = document.getElementById('contact-status');
+      status.textContent = 'Opening your default email client addressed to support@sahilwebkit.com...';
+      status.classList.remove('hidden');
+
       window.location.href = `mailto:support@sahilwebkit.com?subject=${subject}&body=${body}`;
     }
   </script>
