@@ -3,13 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EV Home Charging Cost &amp; Petrol Fuel Savings Calculator | SahilWebKit</title>
-  <meta name="description" content="Calculate electric vehicle home charging cost per session, monthly electricity spend, and annual savings vs. petrol/gasoline cars in USD ($) or GBP (£)." />
+  <title>EV Charging Savings &amp; Cost per km Calculator (₹ / $) | SahilWebKit</title>
+  <meta name="description" content="Calculate true electric vehicle wall-to-wheel running cost per km, charging losses, home AC vs public DC fast charging costs, and petrol payback break-even distance 100% locally in your browser." />
+  <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://sahilwebkit.com/ev-charging-calculator" />
-  <meta property="og:title" content="EV Home Charging Cost & Petrol Savings Calculator | SahilWebKit" />
-  <meta property="og:description" content="Compare EV off-peak home charging costs against petrol/gasoline fuel expenses and estimate Level 2 charger payback." />
+
+  <!-- Open Graph Metadata -->
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SahilWebKit" />
+  <meta property="og:title" content="EV Charging Savings &amp; Cost per km Calculator (₹ / $) | SahilWebKit" />
+  <meta property="og:description" content="Compare electric scooter and car running costs against petrol vehicles with charger conversion losses, home vs public DC tariffs, and break-even distance." />
   <meta property="og:url" content="https://sahilwebkit.com/ev-charging-calculator" />
+
+  <!-- Fonts & Tailwind CSS -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -18,45 +24,57 @@
     tailwind.config = {
       theme: {
         extend: {
-          fontFamily: { sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'] }
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          }
         }
       }
-    }
+    };
   </script>
-  <style>
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-  </style>
+
+  <!-- JSON-LD Structured Data: WebApplication & FAQPage -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "WebApplication",
-        "name": "EV Home Charging Cost & Fuel Savings Calculator",
+        "name": "SahilWebKit EV Charging Savings & Cost per km Calculator",
         "url": "https://sahilwebkit.com/ev-charging-calculator",
         "applicationCategory": "UtilitiesApplication",
-        "operatingSystem": "All",
-        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-        "description": "Calculate EV kWh charging cost, charging time, and annual fuel savings compared to internal combustion vehicles."
+        "operatingSystem": "Any (Web Browser)",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "INR"
+        },
+        "description": "Free client-side electric vehicle running cost, wall-to-wheel charging loss, and petrol break-even payback calculator."
       },
       {
         "@type": "FAQPage",
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Why does charging an EV take slightly more kWh than the battery capacity?",
+            "name": "Why does my electricity meter show 33 kWh used when my EV battery is only 30 kWh?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Onboard AC-to-DC inverters and battery thermal management lose roughly 8% to 12% of electricity as heat during Level 2 charging, so pulling 66 kWh from the wall typically stores around 60 kWh in the battery pack."
+              "text": "Roughly 8% to 12% of wall electricity is consumed as heat inside the onboard AC-to-DC charger, voltage conversion circuits, and battery cooling pump during charging. Our calculator automatically includes this wall-to-battery loss factor."
             }
           },
           {
             "@type": "Question",
-            "name": "How much cheaper is off-peak home EV charging than petrol?",
+            "name": "Should I apply for a separate domestic EV electricity meter connection?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Charging overnight on an off-peak EV electricity tariff typically costs 65% to 80% less per mile driven than refueling a comparable 30 MPG petrol or gasoline car."
+              "text": "If your regular household bill already crosses into the highest slab tariff, many state electricity boards offer dedicated LT EV connections at flat subsidized rates that pay back the meter deposit within 4–6 months."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does frequent DC fast charging damage an EV battery pack?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Occasional DC fast charging on highway road trips is safe because liquid-cooled BMS systems throttle current when cell temperatures rise, though overnight Level 2 AC charging is gentler for daily use."
             }
           }
         ]
@@ -64,20 +82,105 @@
     ]
   }
   </script>
+
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5221282541425699"
-       crossorigin="anonymous"></script>
+     crossorigin="anonymous"></script>
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png" />
-<link rel="apple-touch-icon" href="/favicon.png" />
-
+  <link rel="apple-touch-icon" href="/favicon.png" />
 </head>
-<body class="bg-slate-50 text-slate-900 font-sans antialiased flex flex-col min-h-screen">
+<body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-indigo-100 selection:text-indigo-900 flex flex-col min-h-screen">
 
-  <!-- STICKY MULTI-PAGE HEADER -->
+  <!-- ===================================================================== -->
+  <!-- SLIDE-OUT THREE-LINE NAVIGATION DRAWER                                -->
+  <!-- ===================================================================== -->
+  <div id="drawer-backdrop" onclick="toggleNavDrawer(false)" class="fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-xs hidden transition-opacity"></div>
+  <aside id="nav-drawer" aria-label="All Tools and Site Navigation" class="fixed top-0 left-0 bottom-0 z-50 w-80 max-w-[85vw] bg-white border-r border-slate-200 shadow-2xl transform -translate-x-full transition-transform duration-200 ease-out flex flex-col">
+    <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-600 to-emerald-600 flex items-center justify-center text-white font-extrabold text-xs shadow-xs">SW</div>
+        <span class="font-extrabold text-base tracking-tight text-slate-900">Sahil<span class="text-indigo-600">WebKit</span></span>
+      </a>
+      <button type="button" onclick="toggleNavDrawer(false)" aria-label="Close navigation menu" class="p-2 rounded-xl text-slate-500 hover:bg-slate-100 hover:text-slate-900">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <nav class="flex-1 overflow-y-auto px-4 py-5 space-y-6 text-sm">
+      <div>
+        <p class="px-3 mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">Calculators (4)</p>
+        <div class="space-y-1">
+          <a href="/ev-charging-calculator" class="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-sky-50 text-sky-800 font-semibold">
+            <span class="w-2 h-2 rounded-full bg-sky-600"></span>
+            EV Charging Savings
+          </a>
+          <a href="/solar-calculator" class="flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            Solar &amp; LiFePO4 Battery
+          </a>
+          <a href="/saas-calculator" class="flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition">
+            <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
+            SaaS Churn &amp; LTV Metrics
+          </a>
+          <a href="/emi-calculator" class="flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition">
+            <span class="w-2 h-2 rounded-full bg-teal-500"></span>
+            EMI &amp; Loan Prepayment
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <p class="px-3 mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">File &amp; Photo Studio (4)</p>
+        <div class="space-y-1">
+          <a href="/photo-name-date" class="flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition">
+            <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+            Add Name &amp; Date on Photo
+          </a>
+          <a href="/image-kb-reducer" class="flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition">
+            <span class="w-2 h-2 rounded-full bg-purple-500"></span>
+            Exact-KB Image Reducer
+          </a>
+          <a href="/pdf-merger" class="flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition">
+            <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+            PDF Merger
+          </a>
+          <a href="/image-to-pdf" class="flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition">
+            <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+            Images to PDF
+          </a>
+        </div>
+      </div>
+
+      <div class="pt-3 border-t border-slate-100">
+        <p class="px-3 mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">About &amp; Legal</p>
+        <div class="space-y-1">
+          <a href="/" class="block px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-slate-100">Home &amp; All Tools</a>
+          <a href="/about" class="block px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-slate-100">About Us</a>
+          <a href="/contact" class="block px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-slate-100">Contact</a>
+          <a href="/privacy-policy" class="block px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-slate-100">Privacy Policy</a>
+          <a href="/disclaimer" class="block px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-slate-100">Disclaimer</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="px-4 py-3 border-t border-slate-100 text-[11px] text-slate-500">
+      100% Local Browser Processing
+    </div>
+  </aside>
+
+  <!-- ===================================================================== -->
+  <!-- HEADER WITH THREE-LINE BUTTON + BRAND + CURRENCY & SHARE CONTROLS     -->
+  <!-- ===================================================================== -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-xs">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3">
-      <div class="flex items-center justify-between gap-3">
-        <a href="/" class="flex items-center gap-2.5 group">
-          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-emerald-600 flex items-center justify-center text-white font-extrabold shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <button type="button" onclick="toggleNavDrawer(true)" aria-label="Open all tools menu" class="p-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100 hover:text-slate-900 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+
+        <a href="/" class="flex items-center gap-2.5 group shrink-0" aria-label="SahilWebKit Home">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 via-indigo-700 to-emerald-600 flex items-center justify-center text-white font-extrabold text-sm shadow-xs group-hover:scale-105 transition-transform">
             SW
           </div>
           <div>
@@ -85,512 +188,565 @@
             <span class="hidden sm:block text-[11px] font-medium text-slate-500 -mt-1">Calculators &amp; Local File Studio</span>
           </div>
         </a>
-
-        <div class="flex items-center gap-2">
-          <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200" role="group" aria-label="Currency selector">
-            <button type="button" id="btn-usd" onclick="setCurrency('USD')" class="px-2.5 py-1.5 text-xs font-bold rounded-lg bg-white text-indigo-700 shadow-xs transition">USD ($)</button>
-            <button type="button" id="btn-gbp" onclick="setCurrency('GBP')" class="px-2.5 py-1.5 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition">GBP (£)</button>
-          </div>
-        </div>
       </div>
 
-      <!-- 6-PAGE NAVIGATION BAR -->
-      <nav aria-label="Primary tools" class="mt-3 pt-2.5 border-t border-slate-100 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-        <a href="/" class="px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 whitespace-nowrap transition">Solar &amp; Battery</a>
-        <a href="/saas-calculator" class="px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 whitespace-nowrap transition">SaaS Metrics</a>
-        <a href="/ev-charging-calculator" aria-current="page" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 whitespace-nowrap">EV Savings</a>
-        <a href="/image-kb-reducer" class="px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 whitespace-nowrap transition">Image KB Reducer</a>
-        <a href="/pdf-merger" class="px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 whitespace-nowrap transition">PDF Merger</a>
-        <a href="/image-to-pdf" class="px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 whitespace-nowrap transition">Images to PDF</a>
-      </nav>
+      <div class="flex items-center gap-2">
+        <div class="inline-flex rounded-xl border border-slate-200 bg-slate-50 p-0.5 text-xs font-bold">
+          <button type="button" id="btn-inr" onclick="setCurrency('INR')" class="px-2.5 py-1.5 rounded-lg bg-sky-600 text-white shadow-2xs transition">&#8377; INR</button>
+          <button type="button" id="btn-usd" onclick="setCurrency('USD')" class="px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition">$ USD</button>
+        </div>
+
+        <button type="button" onclick="copyPageUrl()" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-200 rounded-xl hover:bg-slate-50 active:scale-95 transition">
+          <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+          </svg>
+          <span class="hidden sm:inline">Share Tool</span>
+        </button>
+      </div>
     </div>
   </header>
 
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8">
+  <!-- Toast Notification -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-xl shadow-lg border border-slate-700">
+    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+    <span id="toast-msg">Notification</span>
+  </div>
 
-    <!-- AD SLOT 1: TOP LEADERBOARD (48px clearance below) --
-    <div aria-label="Advertisement" class="mb-12 min-h-[90px] rounded-2xl border border-dashed border-slate-300 bg-slate-100/70 flex flex-col items-center justify-center text-center px-4 py-3">
-      <span class="text-[10px] font-bold tracking-widest uppercase text-slate-400">Advertisement · Top Leaderboard (728×90 / Responsive)</span>
-      <span class="text-xs text-slate-400 mt-0.5">Reserved 90px container prevents layout shift</span>
-    </div> -->
+  <!-- ===================================================================== -->
+  <!-- MAIN WORKSPACE AREA                                                   -->
+  <!-- ===================================================================== -->
+  <main class="flex-grow max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-8 pb-12 space-y-12">
 
-    <!-- HERO HEADING -->
-    <section class="mb-8">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold mb-3">
-        Includes 90% Charger Efficiency &amp; Off-Peak Tariff Modeling
-      </div>
-      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
-        EV Home Charging Cost &amp; Fuel Savings Calculator
-      </h1>
-      <p class="mt-2.5 text-base text-slate-600 max-w-3xl leading-relaxed">
-        Calculate exact electricity costs per charging session, overnight Level 2 charge duration, and annual savings versus petrol or gasoline vehicles.
-      </p>
-    </section>
-
-    <!-- CALCULATOR WORKSPACE -->
-    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-      <!-- INPUTS -->
-      <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-5">
-        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-          <h2 class="text-base font-bold text-slate-900">1. Vehicle, Tariff &amp; Driving Inputs</h2>
-          <button type="button" onclick="resetEv()" class="text-xs font-semibold text-emerald-600 hover:text-emerald-800">Reset Defaults</button>
+    <!-- Interactive EV Charging Savings Calculator -->
+    <section aria-labelledby="ev-heading" class="space-y-6">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-50 border border-sky-200 text-sky-800 text-xs font-semibold mb-3">
+          Electric Mobility Engineering &middot; Wall-to-Wheel Efficiency &amp; Payback
         </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label for="battery-kwh" class="block text-xs font-semibold text-slate-700 mb-1.5">EV Battery Size (kWh)</label>
-            <input type="number" id="battery-kwh" value="75" min="10" max="250" step="1" oninput="calcEv()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-            <p class="text-[11px] text-slate-400 mt-1">Usable pack capacity (e.g., 60–82 kWh)</p>
-          </div>
-
-          <div>
-            <label for="charge-pct" class="block text-xs font-semibold text-slate-700 mb-1.5">Charge Added per Session (%)</label>
-            <input type="number" id="charge-pct" value="60" min="5" max="100" step="5" oninput="calcEv()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-            <p class="text-[11px] text-slate-400 mt-1">e.g., 20% to 80% = 60% added</p>
-          </div>
-
-          <div>
-            <label for="elec-rate" class="block text-xs font-semibold text-slate-700 mb-1.5">Electricity Rate (<span class="curr-sym">$</span>/kWh)</label>
-            <input type="number" id="elec-rate" value="0.14" min="0.01" max="2" step="0.01" oninput="calcEv()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-            <p class="text-[11px] text-slate-400 mt-1">Off-peak night rate ($0.08–$0.16 / £0.07–£0.24)</p>
-          </div>
-
-          <div>
-            <label for="charger-kw" class="block text-xs font-semibold text-slate-700 mb-1.5">Home Charger Power (kW)</label>
-            <input type="number" id="charger-kw" value="7.4" min="1.4" max="22" step="0.1" oninput="calcEv()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-            <p class="text-[11px] text-slate-400 mt-1">32A Level 2 = 7.4 kW · 48A = 11.5 kW</p>
-          </div>
-
-          <div>
-            <label for="annual-miles" class="block text-xs font-semibold text-slate-700 mb-1.5">Annual Distance (Miles)</label>
-            <input type="number" id="annual-miles" value="12000" min="500" step="500" oninput="calcEv()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-            <p class="text-[11px] text-slate-400 mt-1">Average US/UK driver: 10,000–13,500 mi</p>
-          </div>
-
-          <div>
-            <label for="ev-eff" class="block text-xs font-semibold text-slate-700 mb-1.5">EV Efficiency (Miles / kWh)</label>
-            <input type="number" id="ev-eff" value="3.6" min="1.5" max="6" step="0.1" oninput="calcEv()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-            <p class="text-[11px] text-slate-400 mt-1">Sedan: 3.8–4.2 · SUV/Truck: 2.4–3.3</p>
-          </div>
-
-          <div>
-            <label for="gas-price" class="block text-xs font-semibold text-slate-700 mb-1.5">Petrol / Gas Price (<span class="curr-sym">$</span>/Gallon)</label>
-            <input type="number" id="gas-price" value="3.45" min="1" max="15" step="0.05" oninput="calcEv()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-            <p class="text-[11px] text-slate-400 mt-1">UK ~£6.20/imp gal · US ~$3.45/gal</p>
-          </div>
-
-          <div>
-            <label for="ice-mpg" class="block text-xs font-semibold text-slate-700 mb-1.5">Comparison Car MPG</label>
-            <input type="number" id="ice-mpg" value="28" min="8" max="80" step="1" oninput="calcEv()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-            <p class="text-[11px] text-slate-400 mt-1">Miles per gallon of replaced petrol car</p>
-          </div>
-        </div>
+        <h1 id="ev-heading" class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+          EV Charging Savings &amp; Cost per km Calculator
+        </h1>
+        <p class="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed">
+          Calculate true electric vehicle running costs including onboard charger efficiency losses, home AC vs. public DC fast charging mix, monthly fuel savings against petrol vehicles, and upfront price break-even distance.
+        </p>
       </div>
 
-      <!-- RESULTS -->
-      <div class="lg:col-span-6 bg-slate-900 text-white rounded-2xl p-6 shadow-md space-y-5">
-        <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-          <h2 class="text-base font-bold">2. Charging Cost &amp; Annual Fuel Savings</h2>
-          <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">90% Wall-to-Battery Eff.</span>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- Left Column (7 cols): Vehicle & Charging Inputs -->
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+            <h2 class="text-base font-bold text-slate-900">1. Vehicle &amp; Charging Parameters</h2>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="applyEvPreset('scooter')" class="px-2.5 py-1 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-800 text-xs font-bold transition">2W Scooter</button>
+              <button type="button" onclick="applyEvPreset('car')" class="px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-800 text-xs font-bold transition">4W EV Car</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Usable Battery Capacity -->
+            <div>
+              <label for="ev-battery-kwh" class="block text-xs font-bold text-slate-700 mb-1.5">Usable Battery Capacity (kWh)</label>
+              <input type="number" id="ev-battery-kwh" inputmode="decimal" min="0.5" step="0.1" value="30"
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-bold text-slate-900 focus:border-sky-600 focus:ring-2 focus:ring-sky-100 outline-none" />
+              <p class="text-[11px] text-slate-400 mt-1">Scooter: 3–4 kWh &bull; Car: 25–60 kWh</p>
+            </div>
+
+            <!-- Real-World Range per Full Charge -->
+            <div>
+              <label for="ev-range-km" class="block text-xs font-bold text-slate-700 mb-1.5">Real-World Range per Charge (km)</label>
+              <input type="number" id="ev-range-km" inputmode="decimal" min="10" step="5" value="220"
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-bold text-slate-900 focus:border-sky-600 focus:ring-2 focus:ring-sky-100 outline-none" />
+              <p class="text-[11px] text-slate-400 mt-1">Use real road range (75–85% of MIDC/ARAI)</p>
+            </div>
+
+            <!-- Home Electricity Tariff -->
+            <div>
+              <label for="ev-home-tariff" class="block text-xs font-bold text-slate-700 mb-1.5">Home AC Tariff (<span class="curr-sym">&#8377;</span> / kWh)</label>
+              <input type="number" id="ev-home-tariff" inputmode="decimal" min="0" step="0.1" value="8"
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-bold text-slate-900 focus:border-sky-600 outline-none" />
+            </div>
+
+            <!-- Public DC Fast Charging Tariff -->
+            <div>
+              <label for="ev-dc-tariff" class="block text-xs font-bold text-slate-700 mb-1.5">Public DC Fast Tariff (<span class="curr-sym">&#8377;</span> / kWh)</label>
+              <input type="number" id="ev-dc-tariff" inputmode="decimal" min="0" step="0.5" value="20"
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-bold text-slate-900 focus:border-sky-600 outline-none" />
+            </div>
+
+            <!-- Home Charging Share (%) -->
+            <div>
+              <label for="ev-home-share" class="block text-xs font-bold text-slate-700 mb-1.5">Home Charging Share (%)</label>
+              <input type="number" id="ev-home-share" inputmode="decimal" min="0" max="100" step="5" value="85"
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-bold text-slate-900 focus:border-sky-600 outline-none" />
+              <p class="text-[11px] text-slate-400 mt-1">Remaining % uses Public DC Fast rate</p>
+            </div>
+
+            <!-- Onboard Charger Efficiency (%) -->
+            <div>
+              <label for="ev-charger-eff" class="block text-xs font-bold text-slate-700 mb-1.5">Charger Efficiency (%)</label>
+              <select id="ev-charger-eff" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-bold text-slate-900 bg-white focus:border-sky-600 outline-none">
+                <option value="0.90">90% (Level 2 Wallbox / Efficient)</option>
+                <option value="0.88" selected>88% (Standard 15A Home Socket)</option>
+                <option value="0.85">85% (Hot Climate / Active Cooling)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Petrol Vehicle Comparison Inputs -->
+          <div class="pt-4 border-t border-slate-100 space-y-3">
+            <p class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Petrol / ICE Vehicle Comparison</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="ice-fuel-price" class="block text-xs font-bold text-slate-700 mb-1.5">Petrol Price (<span class="curr-sym">&#8377;</span> / Litre)</label>
+                <input type="number" id="ice-fuel-price" inputmode="decimal" min="1" step="0.5" value="96"
+                  class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-bold text-slate-900 focus:border-sky-600 outline-none" />
+              </div>
+              <div>
+                <label for="ice-mileage" class="block text-xs font-bold text-slate-700 mb-1.5">Petrol Mileage (km / Litre)</label>
+                <input type="number" id="ice-mileage" inputmode="decimal" min="1" step="0.5" value="14"
+                  class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-bold text-slate-900 focus:border-sky-600 outline-none" />
+              </div>
+              <div>
+                <label for="ev-monthly-km" class="block text-xs font-bold text-slate-700 mb-1.5">Monthly Distance Driven (km)</label>
+                <input type="number" id="ev-monthly-km" inputmode="decimal" min="50" step="50" value="1500"
+                  class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-bold text-slate-900 focus:border-sky-600 outline-none" />
+              </div>
+              <div>
+                <label for="ev-price-gap" class="block text-xs font-bold text-slate-700 mb-1.5">Upfront EV Price Premium (<span class="curr-sym">&#8377;</span>)</label>
+                <input type="number" id="ev-price-gap" inputmode="decimal" min="0" step="5000" value="220000"
+                  class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-bold text-slate-900 focus:border-sky-600 outline-none" />
+              </div>
+            </div>
+          </div>
         </div>
 
-        <div class="grid grid-cols-2 gap-4">
-          <div class="bg-slate-800/80 rounded-xl p-4 border border-slate-700/70">
-            <div class="text-xs text-slate-400 font-medium">Annual Fuel Savings</div>
-            <div id="out-savings" class="text-2xl sm:text-3xl font-extrabold text-emerald-400 mt-1">$960</div>
-            <div id="out-5yr" class="text-[11px] text-slate-400 mt-1">5-year savings: $4,800</div>
+        <!-- Right Column (5 cols): Running Cost & Savings Summary -->
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6 space-y-5">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <h2 class="text-base font-bold text-slate-900">2. Running Cost &amp; Payback</h2>
+            <span id="out-wh-km" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-100 text-sky-800">136 Wh/km</span>
           </div>
 
-          <div class="bg-slate-800/80 rounded-xl p-4 border border-slate-700/70">
-            <div class="text-xs text-slate-400 font-medium">Cost per Charge Session</div>
-            <div id="out-session-cost" class="text-2xl sm:text-3xl font-extrabold text-sky-300 mt-1">$7.00</div>
-            <div id="out-session-kwh" class="text-[11px] text-slate-400 mt-1">50.0 kWh drawn from wall</div>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="rounded-2xl bg-emerald-50/90 border border-emerald-200 p-4">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-800">EV Cost / km</p>
+              <p id="out-ev-cpk" class="text-2xl sm:text-3xl font-extrabold text-emerald-700 mt-1">&#8377;1.52</p>
+              <p id="out-full-charge" class="text-xs font-semibold text-emerald-900/75 mt-0.5">Full Charge: &#8377;334</p>
+            </div>
+
+            <div class="rounded-2xl bg-rose-50/90 border border-rose-200 p-4">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-rose-800">Petrol Cost / km</p>
+              <p id="out-ice-cpk" class="text-2xl sm:text-3xl font-extrabold text-rose-700 mt-1">&#8377;6.86</p>
+              <p id="out-savings-pct" class="text-xs font-semibold text-rose-900/75 mt-0.5">78% Cheaper per km</p>
+            </div>
           </div>
 
-          <div class="bg-slate-800/80 rounded-xl p-4 border border-slate-700/70">
-            <div class="text-xs text-slate-400 font-medium">Session Charge Time</div>
-            <div id="out-time" class="text-2xl sm:text-3xl font-extrabold text-amber-300 mt-1">6h 45m</div>
-            <div class="text-[11px] text-slate-400 mt-1">At selected home charger kW</div>
+          <div class="divide-y divide-slate-100 text-sm bg-slate-50 rounded-2xl border border-slate-200/80 px-4 py-1">
+            <div class="py-3 flex items-center justify-between">
+              <span class="text-slate-600 font-medium">Monthly EV Charging Spend</span>
+              <span id="out-ev-monthly" class="font-bold text-slate-900">&#8377;2,277</span>
+            </div>
+            <div class="py-3 flex items-center justify-between">
+              <span class="text-slate-600 font-medium">Monthly Petrol Fuel Spend</span>
+              <span id="out-ice-monthly" class="font-bold text-rose-700">&#8377;10,286</span>
+            </div>
+            <div class="py-3 flex items-center justify-between">
+              <span class="text-slate-600 font-medium">Net Monthly Fuel Savings</span>
+              <span id="out-monthly-save" class="font-extrabold text-emerald-700">&#8377;8,009 / mo</span>
+            </div>
+            <div class="py-3 flex items-center justify-between">
+              <span class="text-slate-600 font-medium">Annual Fuel Savings</span>
+              <span id="out-annual-save" class="font-extrabold text-emerald-700">&#8377;96,108 / yr</span>
+            </div>
+            <div class="py-3 flex items-center justify-between">
+              <span class="text-slate-600 font-medium">Price Gap Break-Even</span>
+              <span id="out-breakeven" class="font-extrabold text-indigo-700">41,210 km (2.3 Yrs)</span>
+            </div>
           </div>
 
-          <div class="bg-slate-800/80 rounded-xl p-4 border border-slate-700/70">
-            <div class="text-xs text-slate-400 font-medium">Annual EV Electricity Cost</div>
-            <div id="out-ev-annual" class="text-2xl sm:text-3xl font-extrabold text-indigo-300 mt-1">$519</div>
-            <div id="out-gas-annual" class="text-[11px] text-slate-400 mt-1">vs. Petrol: $1,479 / yr</div>
-          </div>
-        </div>
-
-        <div class="bg-slate-800/50 rounded-xl p-4 border border-slate-700/60 text-xs text-slate-300 leading-relaxed" id="out-ev-summary">
-          Driving 12,000 miles/year costs $0.043 per mile on home electricity compared to $0.123 per mile on petrol—saving $80/month.
-        </div>
-      </div>
-    </section>
-
-    <!-- AD SLOT 2: BELOW WORKSPACE (48px clearance) --
-    <div aria-label="Advertisement" class="my-12 min-h-[250px] rounded-2xl border border-dashed border-slate-300 bg-slate-100/70 flex flex-col items-center justify-center text-center px-4 py-6">
-      <span class="text-[10px] font-bold tracking-widest uppercase text-slate-400">Advertisement · Display Rectangle (336×280 / Responsive)</span>
-      <span class="text-xs text-slate-400 mt-1">48px clearance below calculator prevents accidental clicks</span>
-    </div> -->
-
-    <!-- 700-WORD EV CHARGING GUIDE & FAQ --
-    <article class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs space-y-6 text-slate-700 leading-relaxed">
-      <h2 class="text-2xl font-extrabold text-slate-900">How to Calculate Real-World EV Home Charging Costs &amp; Savings</h2>
-      <p>
-        Switching from an internal combustion vehicle to a battery electric vehicle (EV) shifts your transportation energy bill from unpredictable petrol stations to your home utility meter. However, accurate budgeting requires accounting for AC-to-DC charging losses, time-of-use electricity tariffs, and seasonal efficiency variations rather than multiplying raw battery kWh by daytime electricity rates.
-      </p>
-
-      <h3 class="text-lg font-bold text-slate-900">1. Accounting for Wall-to-Battery Charging Efficiency</h3>
-      <p>
-        Every electric vehicle uses an onboard charger to convert alternating current (AC) from your wall box into direct current (DC) stored inside the lithium-ion battery pack. During Level 2 charging (240V at 7.4 kW to 11.5 kW), roughly 8% to 10% of incoming electricity is consumed by inverter conversion heat and battery cooling pumps. Level 1 trickle charging on a standard 120V/15A outlet experiences higher overhead—often 14% to 16%—because vehicle computers remain awake for 24+ hours. Our calculator automatically divides stored battery energy by 0.90 so your wall-meter cost reflects real utility billing.
-      </p>
-
-      <h3 class="text-lg font-bold text-slate-900">2. Level 1 vs. Level 2 Home Charger Comparison</h3>
-      <div class="overflow-x-auto">
-        <table class="w-full text-left border-collapse text-xs sm:text-sm">
-          <thead>
-            <tr class="border-b border-slate-200 bg-slate-50 text-slate-900">
-              <th class="py-3 px-4 font-bold">Charger Type</th>
-              <th class="py-3 px-4 font-bold">Power Output</th>
-              <th class="py-3 px-4 font-bold">Range Added / Hour</th>
-              <th class="py-3 px-4 font-bold">Best Use Case</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-slate-200">
-            <tr>
-              <td class="py-3 px-4 font-semibold">Level 1 Standard Outlet</td>
-              <td class="py-3 px-4">1.4 kW – 2.3 kW</td>
-              <td class="py-3 px-4">4 – 7 Miles / hr</td>
-              <td class="py-3 px-4">Plug-in hybrids &amp; under 30 mi/day</td>
-            </tr>
-            <tr>
-              <td class="py-3 px-4 font-semibold">Level 2 Wallbox (32A)</td>
-              <td class="py-3 px-4">7.4 kW – 7.7 kW</td>
-              <td class="py-3 px-4">25 – 30 Miles / hr</td>
-              <td class="py-3 px-4">Standard overnight home EV charging</td>
-            </tr>
-            <tr>
-              <td class="py-3 px-4 font-semibold">Level 2 High-Output (48A)</td>
-              <td class="py-3 px-4">11.5 kW</td>
-              <td class="py-3 px-4">38 – 44 Miles / hr</td>
-              <td class="py-3 px-4">Large 90–130 kWh SUVs &amp; pickup trucks</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <!-- AD SLOT 3: MID-ARTICLE --
-      <div aria-label="Advertisement" class="my-8 min-h-[250px] rounded-2xl border border-dashed border-slate-300 bg-slate-50 flex flex-col items-center justify-center text-center px-4 py-6">
-        <span class="text-[10px] font-bold tracking-widest uppercase text-slate-400">Advertisement · In-Article Responsive Unit</span>
-      </div>--
-
-      <h3 class="text-lg font-bold text-slate-900">3. Frequently Asked Questions</h3>
-      <div class="space-y-4">
-        <div>
-          <h4 class="font-bold text-slate-900">How much can an off-peak EV tariff cut charging bills?</h4>
-          <p class="text-sm text-slate-600 mt-1">
-            Many US and UK utilities offer overnight EV rates between $0.07–$0.11/kWh (or £0.07–£0.09/kWh in the UK) between midnight and 5:00 AM. Scheduling your charger inside your car's app to run only during that window can cut annual electricity costs by more than 50%.
+          <p class="text-[11px] text-slate-400 leading-relaxed">
+            *Wall-to-wheel calculation divides battery kWh by charger efficiency so your monthly cost matches actual utility meter units consumed.
           </p>
         </div>
-        <div>
-          <h4 class="font-bold text-slate-900">Should I charge my EV to 80% or 100% daily?</h4>
-          <p class="text-sm text-slate-600 mt-1">
-            For NMC/NCA lithium-ion batteries, keeping daily charging capped at 80% minimizes cathode stress and extends pack longevity, saving 100% charges for long highway trips. LFP (Lithium Iron Phosphate) packs can be charged to 100% weekly for BMS calibration.
-          </p>
-        </div>
+
       </div>
-    </article>-->
+    </section>
+
     <!-- EDUCATIONAL GUIDE & FAQ: EV CHARGING SAVINGS CALCULATOR -->
-<article class="bg-white rounded-2xl border border-slate-200 shadow-xs p-6 sm:p-10 space-y-8 text-slate-700 leading-relaxed">
+    <article class="bg-white rounded-2xl border border-slate-200 shadow-xs p-6 sm:p-10 space-y-8 text-slate-700 leading-relaxed">
 
-  <header class="border-b border-slate-100 pb-6 space-y-2">
-    <span class="inline-block px-3 py-1 rounded-full bg-sky-50 text-sky-700 text-xs font-bold uppercase tracking-wider">
-      Complete Electric Vehicle Running Cost &amp; Charging Math Guide
-    </span>
-    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-      How to Calculate True EV Cost per Kilometre, Charging Losses &amp; Break-Even Payback
-    </h2>
-    <p class="text-sm sm:text-base text-slate-500">
-      Switching from a petrol scooter or car to an electric vehicle cuts daily fuel expenditure dramatically—but comparing sticker battery capacity against petrol pump prices without accounting for charger conversion efficiency, home vs. public DC tariffs, and upfront purchase price gaps gives a misleading picture.
-    </p>
-  </header>
+      <header class="border-b border-slate-100 pb-6 space-y-2">
+        <span class="inline-block px-3 py-1 rounded-full bg-sky-50 text-sky-700 text-xs font-bold uppercase tracking-wider">
+          Complete Electric Vehicle Running Cost &amp; Charging Math Guide
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+          How to Calculate True EV Cost per Kilometre, Charging Losses &amp; Break-Even Payback
+        </h2>
+        <p class="text-sm sm:text-base text-slate-500">
+          Switching from a petrol scooter or car to an electric vehicle cuts daily fuel expenditure dramatically—but comparing sticker battery capacity against petrol pump prices without accounting for charger conversion efficiency, home vs. public DC tariffs, and upfront purchase price gaps gives a misleading picture.
+        </p>
+      </header>
 
-  <section class="space-y-3">
-    <h3 class="text-xl font-bold text-slate-900">1. The Real Engineering Formulas Behind EV Energy Consumption</h3>
-    <p>
-      An electric vehicle draws slightly more electricity from your wall socket than the net kilowatt-hours stored inside the battery pack because the onboard AC-to-DC rectifier, battery management system (BMS), and thermal cooling fans consume power during charging. Use these exact equations—built into <strong>SahilWebKit's EV Charging Savings Calculator</strong>—to compute true running cost:
-    </p>
-    <ul class="list-disc pl-5 space-y-2.5 text-sm sm:text-base">
-      <li>
-        <strong>Net Vehicle Consumption (Wh/km or kWh per 100 km):</strong> Divide usable battery energy by real-world driving range on a single charge:
-        <div class="mt-1.5 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 font-mono text-xs sm:text-sm text-slate-800">
-          Driving Efficiency (kWh/km) = Usable Battery Capacity (kWh) &divide; Real-World Range (km)
+      <section class="space-y-3">
+        <h3 class="text-xl font-bold text-slate-900">1. The Real Engineering Formulas Behind EV Energy Consumption</h3>
+        <p>
+          An electric vehicle draws slightly more electricity from your wall socket than the net kilowatt-hours stored inside the battery pack because the onboard AC-to-DC rectifier, battery management system (BMS), and thermal cooling fans consume power during charging. Use these exact equations—built into <strong>SahilWebKit's EV Charging Savings Calculator</strong>—to compute true running cost:
+        </p>
+        <ul class="list-disc pl-5 space-y-2.5 text-sm sm:text-base">
+          <li>
+            <strong>Net Vehicle Consumption (Wh/km or kWh per 100 km):</strong> Divide usable battery energy by real-world driving range on a single charge:
+            <div class="mt-1.5 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 font-mono text-xs sm:text-sm text-slate-800">
+              Driving Efficiency (kWh/km) = Usable Battery Capacity (kWh) &divide; Real-World Range (km)
+            </div>
+          </li>
+          <li>
+            <strong>Wall-to-Wheel Electricity Cost per km (Including ~10%–12% Charging Loss):</strong> Divide your electricity tariff per unit (kWh) by charging efficiency (~0.88 to 0.90 for Level 2 AC charging) and multiply by driving consumption:
+            <div class="mt-1.5 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 font-mono text-xs sm:text-sm text-slate-800">
+              EV Cost per km = (kWh/km &divide; Charger Efficiency) &times; Electricity Tariff per kWh
+            </div>
+          </li>
+          <li>
+            <strong>Equivalent Petrol Vehicle Fuel Cost per km:</strong> Divide current petrol price per litre by real-world city mileage (km/l):
+            <div class="mt-1.5 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 font-mono text-xs sm:text-sm text-slate-800">
+              ICE Fuel Cost per km = Fuel Price per Litre &divide; Vehicle Mileage (km/l)
+            </div>
+          </li>
+          <li>
+            <strong>Upfront Price Premium Break-Even Distance (km):</strong> Divide the extra purchase price paid for the EV over a comparable petrol model by your net per-kilometre fuel savings:
+            <div class="mt-1.5 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 font-mono text-xs sm:text-sm text-slate-800">
+              Break-Even Distance (km) = Upfront EV Price Difference &divide; (ICE Cost/km &minus; EV Cost/km)
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section class="space-y-4">
+        <h3 class="text-xl font-bold text-slate-900">2. Real-World Cost Comparison: Home AC vs. Public DC Fast Charging vs. Petrol</h3>
+        <p class="text-sm sm:text-base">
+          Where you plug in matters almost as much as what you drive. Charging overnight on a residential or dedicated EV meter costs a fraction of commercial highway DC fast chargers:
+        </p>
+
+        <div class="overflow-x-auto rounded-xl border border-slate-200">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-slate-900">
+                <th class="py-3 px-4 font-bold">Vehicle Category &amp; Energy Source</th>
+                <th class="py-3 px-4 font-bold">Typical Consumption / Mileage</th>
+                <th class="py-3 px-4 font-bold">Tariff / Fuel Rate</th>
+                <th class="py-3 px-4 font-bold">Net Running Cost / km</th>
+                <th class="py-3 px-4 font-bold">Monthly Cost (1,200 km)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr>
+                <td class="py-3 px-4 font-semibold text-slate-900">Electric Scooter (Home AC Socket)</td>
+                <td class="py-3 px-4">3.2 kWh / 100 km (~32 Wh/km)</td>
+                <td class="py-3 px-4">&#8377;7.50 / kWh (Home)</td>
+                <td class="py-3 px-4 font-semibold text-emerald-700">&#8377;0.27 / km</td>
+                <td class="py-3 px-4">&#8377;324</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-semibold text-slate-900">110cc–125cc Petrol Scooter</td>
+                <td class="py-3 px-4">45 km / litre (City traffic)</td>
+                <td class="py-3 px-4">&#8377;96.00 / litre</td>
+                <td class="py-3 px-4 text-rose-700">&#8377;2.13 / km</td>
+                <td class="py-3 px-4">&#8377;2,556</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-semibold text-slate-900">Compact Electric SUV (Home AC Wallbox)</td>
+                <td class="py-3 px-4">14.0 kWh / 100 km (140 Wh/km)</td>
+                <td class="py-3 px-4">&#8377;8.00 / kWh (Home)</td>
+                <td class="py-3 px-4 font-semibold text-emerald-700">&#8377;1.26 / km</td>
+                <td class="py-3 px-4">&#8377;1,512</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-semibold text-slate-900">Compact Electric SUV (Highway DC Fast)</td>
+                <td class="py-3 px-4">14.0 kWh / 100 km (140 Wh/km)</td>
+                <td class="py-3 px-4">&#8377;21.00 / kWh (+GST)</td>
+                <td class="py-3 px-4 text-amber-700">&#8377;3.25 / km</td>
+                <td class="py-3 px-4">&#8377;3,900</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-semibold text-slate-900">Compact Petrol Automatic SUV</td>
+                <td class="py-3 px-4">13.5 km / litre (City + Highway)</td>
+                <td class="py-3 px-4">&#8377;96.00 / litre</td>
+                <td class="py-3 px-4 text-rose-700">&#8377;7.11 / km</td>
+                <td class="py-3 px-4">&#8377;8,532</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
-      </li>
-      <li>
-        <strong>Wall-to-Wheel Electricity Cost per km (Including ~10%–12% Charging Loss):</strong> Divide your electricity tariff per unit (kWh) by charging efficiency (~0.88 to 0.90 for Level 2 AC charging) and multiply by driving consumption:
-        <div class="mt-1.5 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 font-mono text-xs sm:text-sm text-slate-800">
-          EV Cost per km = (kWh/km &divide; Charger Efficiency) &times; Electricity Tariff per kWh
+      </section>
+
+      <section class="space-y-3">
+        <h3 class="text-xl font-bold text-slate-900">3. Worked Payback Example: Compact Electric Car vs. Petrol Car</h3>
+        <p class="text-sm sm:text-base">
+          Suppose an electric hatchback costs <strong>&#8377;2,20,000 ($2,600)</strong> more upfront than its petrol equivalent, and you drive <strong>1,500 km per month (18,000 km/year)</strong> with 85% home charging at &#8377;8/kWh and 15% public fast charging at &#8377;20/kWh:
+        </p>
+        <ul class="list-disc pl-5 space-y-2 text-sm sm:text-base">
+          <li>
+            <strong>Blended EV Running Cost:</strong> At 136 Wh/km and 88% charger efficiency, your blended energy cost averages <strong>&#8377;1.52/km</strong>—or <strong>&#8377;2,277/month</strong>.
+          </li>
+          <li>
+            <strong>Equivalent Petrol Fuel Spend:</strong> At 14 km/l and &#8377;96/litre, the petrol car costs <strong>&#8377;6.86/km</strong>—or <strong>&#8377;10,286/month</strong>.
+          </li>
+          <li>
+            <strong>Net Monthly Fuel Savings &amp; Break-Even Point:</strong> You save <strong>&#8377;8,009 every month</strong> (&#8377;96,108/year) on fuel alone, recovering the entire &#8377;2,20,000 upfront price difference in just <strong>41,210 km (~2.3 years)</strong>—before even counting lower periodic oil-filter maintenance costs.
+          </li>
+        </ul>
+      </section>
+
+      <section class="space-y-3">
+        <h3 class="text-xl font-bold text-slate-900">4. Practical Habits to Maximize EV Battery Longevity &amp; Efficiency</h3>
+        <p class="text-sm sm:text-base">
+          Keep daily AC charging between <strong>20% and 80% State of Charge (SoC)</strong> for NMC battery packs (while charging LFP battery packs to <strong>100% once a week</strong> so the BMS can balance cell voltages accurately), maintain manufacturer-recommended cold tyre PSI, and use moderate regenerative braking in stop-and-go city traffic to recover up to 15%–20% of kinetic energy back into the pack.
+        </p>
+      </section>
+
+      <!-- FAQ SECTION (6 QUESTIONS) -->
+      <section class="border-t border-slate-200 pt-8 space-y-4">
+        <h3 class="text-xl font-bold text-slate-900">Frequently Asked Questions (FAQ)</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+          <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-1.5">
+            <h4 class="font-bold text-sm text-slate-900">1. Why does my electricity meter show 33 kWh used when my EV battery is only 30 kWh?</h4>
+            <p class="text-xs sm:text-sm text-slate-600">
+              Roughly 8% to 12% of wall electricity is consumed as heat inside the onboard AC-to-DC charger, voltage conversion circuits, and battery cooling pump during charging. Our calculator automatically includes this wall-to-battery loss factor so your bill estimate matches your actual meter reading.
+            </p>
+          </div>
+
+          <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-1.5">
+            <h4 class="font-bold text-sm text-slate-900">2. Should I apply for a separate domestic EV electricity meter connection?</h4>
+            <p class="text-xs sm:text-sm text-slate-600">
+              If your regular household bill already crosses into the highest slab tariff (&#8377;8–&#8377;10+/kWh), adding an EV will push all extra units into that top slab. Many state electricity boards offer dedicated LT EV connections at flat subsidized rates (&#8377;4.50–&#8377;6.50/kWh) that pay back the meter deposit within 4–6 months.
+            </p>
+          </div>
+
+          <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-1.5">
+            <h4 class="font-bold text-sm text-slate-900">3. Does highway driving above 90 km/h increase EV electricity consumption?</h4>
+            <p class="text-xs sm:text-sm text-slate-600">
+              Yes. Aerodynamic drag grows with the square of vehicle speed, and EVs lack multi-speed highway overdrive gears. Driving at 100–110 km/h typically consumes 20% to 30% more Wh/km than steady city or 70–80 km/h cruising.
+            </p>
+          </div>
+
+          <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-1.5">
+            <h4 class="font-bold text-sm text-slate-900">4. How much power does the EV air conditioner consume while parked in traffic?</h4>
+            <p class="text-xs sm:text-sm text-slate-600">
+              An electric compressor running in 40&deg;C summer heat draws roughly <strong>1.0 kW to 1.8 kW</strong> initially to cool the cabin, then settles around <strong>0.5 kW to 0.8 kW</strong>—meaning an hour of stationary traffic consumes less than 1 unit (kWh) of battery energy.
+            </p>
+          </div>
+
+          <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-1.5">
+            <h4 class="font-bold text-sm text-slate-900">5. Does frequent DC fast charging damage an EV battery pack?</h4>
+            <p class="text-xs sm:text-sm text-slate-600">
+              Occasional DC fast charging on highway road trips is completely safe because liquid-cooled BMS systems throttle current when cell temperatures rise. However, relying on high-power DC fast charging daily instead of gentle overnight Level 2 AC charging accelerates long-term capacity fade.
+            </p>
+          </div>
+
+          <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-1.5">
+            <h4 class="font-bold text-sm text-slate-900">6. What is the real-world difference between LFP and NMC batteries in electric cars?</h4>
+            <p class="text-xs sm:text-sm text-slate-600">
+              <strong>LFP (Lithium Iron Phosphate)</strong> packs tolerate regular 100% charging, handle high ambient temperatures better, and offer 3,000+ charge cycles. <strong>NMC (Nickel Manganese Cobalt)</strong> packs offer higher energy density (lighter weight for long range) and slightly stronger cold-weather performance.
+            </p>
+          </div>
+
         </div>
-      </li>
-      <li>
-        <strong>Equivalent Petrol Vehicle Fuel Cost per km:</strong> Divide current petrol price per litre by real-world city mileage (km/l):
-        <div class="mt-1.5 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 font-mono text-xs sm:text-sm text-slate-800">
-          ICE Fuel Cost per km = Fuel Price per Litre &divide; Vehicle Mileage (km/l)
-        </div>
-      </li>
-      <li>
-        <strong>Upfront Price Premium Break-Even Distance (km):</strong> Divide the extra purchase price paid for the EV over a comparable petrol model by your net per-kilometre fuel savings:
-        <div class="mt-1.5 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 font-mono text-xs sm:text-sm text-slate-800">
-          Break-Even Distance (km) = Upfront EV Price Difference &divide; (ICE Cost/km &minus; EV Cost/km)
-        </div>
-      </li>
-    </ul>
-  </section>
+      </section>
 
-  <section class="space-y-4">
-    <h3 class="text-xl font-bold text-slate-900">2. Real-World Cost Comparison: Home AC vs. Public DC Fast Charging vs. Petrol</h3>
-    <p class="text-sm sm:text-base">
-      Where you plug in matters almost as much as what you drive. Charging overnight on a residential or dedicated EV meter costs a fraction of commercial highway DC fast chargers:
-    </p>
-
-    <div class="overflow-x-auto rounded-xl border border-slate-200">
-      <table class="w-full text-left border-collapse text-xs sm:text-sm">
-        <thead>
-          <tr class="bg-slate-50 border-b border-slate-200 text-slate-900">
-            <th class="py-3 px-4 font-bold">Vehicle Category &amp; Energy Source</th>
-            <th class="py-3 px-4 font-bold">Typical Consumption / Mileage</th>
-            <th class="py-3 px-4 font-bold">Tariff / Fuel Rate</th>
-            <th class="py-3 px-4 font-bold">Net Running Cost / km</th>
-            <th class="py-3 px-4 font-bold">Monthly Cost (1,200 km)</th>
-          </tr>
-        </thead>
-        <tbody class="divide-y divide-slate-200">
-          <tr>
-            <td class="py-3 px-4 font-semibold text-slate-900">Electric Scooter (Home AC Socket)</td>
-            <td class="py-3 px-4">3.2 kWh / 100 km (~32 Wh/km)</td>
-            <td class="py-3 px-4">&#8377;7.50 / kWh (Home)</td>
-            <td class="py-3 px-4 font-semibold text-emerald-700">&#8377;0.27 / km</td>
-            <td class="py-3 px-4">&#8377;324</td>
-          </tr>
-          <tr>
-            <td class="py-3 px-4 font-semibold text-slate-900">110cc–125cc Petrol Scooter</td>
-            <td class="py-3 px-4">45 km / litre (City traffic)</td>
-            <td class="py-3 px-4">&#8377;96.00 / litre</td>
-            <td class="py-3 px-4 text-rose-700">&#8377;2.13 / km</td>
-            <td class="py-3 px-4">&#8377;2,556</td>
-          </tr>
-          <tr>
-            <td class="py-3 px-4 font-semibold text-slate-900">Compact Electric SUV (Home AC Wallbox)</td>
-            <td class="py-3 px-4">14.0 kWh / 100 km (140 Wh/km)</td>
-            <td class="py-3 px-4">&#8377;8.00 / kWh (Home)</td>
-            <td class="py-3 px-4 font-semibold text-emerald-700">&#8377;1.26 / km</td>
-            <td class="py-3 px-4">&#8377;1,512</td>
-          </tr>
-          <tr>
-            <td class="py-3 px-4 font-semibold text-slate-900">Compact Electric SUV (Highway DC Fast)</td>
-            <td class="py-3 px-4">14.0 kWh / 100 km (140 Wh/km)</td>
-            <td class="py-3 px-4">&#8377;21.00 / kWh (+GST)</td>
-            <td class="py-3 px-4 text-amber-700">&#8377;3.25 / km</td>
-            <td class="py-3 px-4">&#8377;3,900</td>
-          </tr>
-          <tr>
-            <td class="py-3 px-4 font-semibold text-slate-900">Compact Petrol Automatic SUV</td>
-            <td class="py-3 px-4">13.5 km / litre (City + Highway)</td>
-            <td class="py-3 px-4">&#8377;96.00 / litre</td>
-            <td class="py-3 px-4 text-rose-700">&#8377;7.11 / km</td>
-            <td class="py-3 px-4">&#8377;8,532</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <section class="space-y-3">
-    <h3 class="text-xl font-bold text-slate-900">3. Worked Payback Example: Compact Electric Car vs. Petrol Car</h3>
-    <p class="text-sm sm:text-base">
-      Suppose an electric hatchback costs <strong>&#8377;2,20,000 ($2,600)</strong> more upfront than its petrol equivalent, and you drive <strong>1,500 km per month (18,000 km/year)</strong> with 85% home charging at &#8377;8/kWh and 15% public fast charging at &#8377;20/kWh:
-    </p>
-    <ul class="list-disc pl-5 space-y-2 text-sm sm:text-base">
-      <li>
-        <strong>Blended EV Running Cost:</strong> At 135 Wh/km and 89% charger efficiency, your blended energy cost averages <strong>&#8377;1.49/km</strong>—or <strong>&#8377;2,235/month</strong>.
-      </li>
-      <li>
-        <strong>Equivalent Petrol Fuel Spend:</strong> At 14 km/l and &#8377;96/litre, the petrol car costs <strong>&#8377;6.86/km</strong>—or <strong>&#8377;10,290/month</strong>.
-      </li>
-      <li>
-        <strong>Net Monthly Fuel Savings &amp; Break-Even Point:</strong> You save <strong>&#8377;8,055 every month</strong> (&#8377;96,660/year) on fuel alone, recovering the entire &#8377;2,20,000 upfront price difference in just <strong>41,000 km (~2.3 years)</strong>—before even counting lower periodic oil-filter maintenance costs.
-      </li>
-    </ul>
-  </section>
-
-  <section class="space-y-3">
-    <h3 class="text-xl font-bold text-slate-900">4. Practical Habits to Maximize EV Battery Longevity &amp; Efficiency</h3>
-    <p class="text-sm sm:text-base">
-      Keep daily AC charging between <strong>20% and 80% State of Charge (SoC)</strong> for NMC battery packs (while charging LFP battery packs to <strong>100% once a week</strong> so the BMS can balance cell voltages accurately), maintain manufacturer-recommended cold tyre PSI, and use moderate regenerative braking in stop-and-go city traffic to recover up to 15%–20% of kinetic energy back into the pack.
-    </p>
-  </section>
-
-  <!-- FAQ SECTION (6 QUESTIONS) -->
-  <section class="border-t border-slate-200 pt-8 space-y-4">
-    <h3 class="text-xl font-bold text-slate-900">Frequently Asked Questions (FAQ)</h3>
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-
-      <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-1.5">
-        <h4 class="font-bold text-sm text-slate-900">1. Why does my electricity meter show 33 kWh used when my EV battery is only 30 kWh?</h4>
-        <p class="text-xs sm:text-sm text-slate-600">
-          Roughly 8% to 12% of wall electricity is consumed as heat inside the onboard AC-to-DC charger, voltage conversion circuits, and battery cooling pump during charging. Our calculator automatically includes this wall-to-battery loss factor so your bill estimate matches your actual meter reading.
-        </p>
-      </div>
-
-      <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-1.5">
-        <h4 class="font-bold text-sm text-slate-900">2. Should I apply for a separate domestic EV electricity meter connection?</h4>
-        <p class="text-xs sm:text-sm text-slate-600">
-          If your regular household bill already crosses into the highest slab tariff (&#8377;8–&#8377;10+/kWh), adding an EV will push all extra units into that top slab. Many state electricity boards offer dedicated LT EV connections at flat subsidized rates (&#8377;4.50–&#8377;6.50/kWh) that pay back the meter deposit within 4–6 months.
-        </p>
-      </div>
-
-      <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-1.5">
-        <h4 class="font-bold text-sm text-slate-900">3. Does highway driving above 90 km/h increase EV electricity consumption?</h4>
-        <p class="text-xs sm:text-sm text-slate-600">
-          Yes. Aerodynamic drag grows with the square of vehicle speed, and EVs lack multi-speed highway overdrive gears. Driving at 100–110 km/h typically consumes 20% to 30% more Wh/km than steady city or 70–80 km/h cruising.
-        </p>
-      </div>
-
-      <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-1.5">
-        <h4 class="font-bold text-sm text-slate-900">4. How much power does the EV air conditioner consume while parked in traffic?</h4>
-        <p class="text-xs sm:text-sm text-slate-600">
-          An electric compressor running in 40&deg;C summer heat draws roughly <strong>1.0 kW to 1.8 kW</strong> initially to cool the cabin, then settles around <strong>0.5 kW to 0.8 kW</strong>—meaning an hour of stationary traffic consumes less than 1 unit (kWh) of battery energy.
-        </p>
-      </div>
-
-      <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-1.5">
-        <h4 class="font-bold text-sm text-slate-900">5. Does frequent DC fast charging damage an EV battery pack?</h4>
-        <p class="text-xs sm:text-sm text-slate-600">
-          Occasional DC fast charging on highway road trips is completely safe because liquid-cooled BMS systems throttle current when cell temperatures rise. However, relying on high-power DC fast charging daily instead of gentle overnight Level 2 AC charging accelerates long-term capacity fade.
-        </p>
-      </div>
-
-      <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-1.5">
-        <h4 class="font-bold text-sm text-slate-900">6. What is the real-world difference between LFP and NMC batteries in electric cars?</h4>
-        <p class="text-xs sm:text-sm text-slate-600">
-          <strong>LFP (Lithium Iron Phosphate)</strong> packs tolerate regular 100% charging, handle high ambient temperatures better, and offer 3,000+ charge cycles. <strong>NMC (Nickel Manganese Cobalt)</strong> packs offer higher energy density (lighter weight for long range) and slightly stronger cold-weather performance.
-        </p>
-      </div>
-
-    </div>
-  </section>
-
-</article>
+    </article>
 
   </main>
 
-  <!-- FOOTER -->
-  <footer class="bg-white border-t border-slate-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-        <div>
-          <span class="font-extrabold text-base text-slate-900">SahilWeb<span class="text-indigo-600">Kit</span></span>
-          <p class="text-xs text-slate-500 mt-1 max-w-md">
-            Fast, privacy-first browser calculators and local file utilities. Zero server uploads, zero registration required.
-          </p>
-        </div>
+  <!-- ===================================================================== -->
+  <!-- FOOTER (Exact SahilWebKit Style + Centered "All Rights Reserved")     -->
+  <!-- ===================================================================== -->
+  <footer class="bg-white border-t border-slate-200 mt-12">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+      <div>
+        <a href="/" class="font-extrabold text-xl tracking-tight text-slate-900">Sahil<span class="text-indigo-600">WebKit</span></a>
+        <p class="text-xs sm:text-sm text-slate-500 mt-1.5">
+          Fast, privacy-first online calculators and local browser file utilities. Zero server uploads, zero registration required.
+        </p>
+      </div>
 
-        <div class="flex flex-wrap items-center gap-4 sm:gap-6 text-xs font-semibold text-slate-600">
-          <a href="/privacy-policy">Privacy Policy</a>
-        <a href="/contact">Contact</a>
-        <a href="/about">About Us</a>
-         
-        </div>
-         <div class="mt-6 pt-4 border-t border-slate-100 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-600">
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm font-semibold text-slate-700">
+        <a href="/privacy-policy" class="hover:text-indigo-600 transition">Privacy Policy</a>
+        <a href="/contact" class="hover:text-indigo-600 transition">Contact</a>
+        <a href="/about" class="hover:text-indigo-600 transition">About Us</a>
+        <a href="/disclaimer" class="hover:text-indigo-600 transition">Disclaimer</a>
+      </div>
+
+      <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm text-slate-600">
         <span class="font-bold text-slate-900">All Tools:</span>
-        <a href="/" class="hover:text-indigo-600 transition">Solar &amp; Battery Calculator</a>
+        <a href="/photo-name-date" class="hover:text-indigo-600 transition">Add Name &amp; Date on Photo</a>
+        <a href="/solar-calculator" class="hover:text-indigo-600 transition">Solar &amp; Battery Calculator</a>
         <a href="/saas-calculator" class="hover:text-indigo-600 transition">SaaS Churn &amp; LTV Calculator</a>
-        <a href="/ev-charging-calculator" class="hover:text-indigo-600 transition">EV Charging Savings</a>
+        <a href="/ev-charging-calculator" class="font-semibold text-sky-700">EV Charging Savings</a>
         <a href="/image-kb-reducer" class="hover:text-indigo-600 transition">Exact-KB Image Reducer</a>
         <a href="/pdf-merger" class="hover:text-indigo-600 transition">PDF Merger</a>
         <a href="/image-to-pdf" class="hover:text-indigo-600 transition">Images to PDF</a>
-         </div>
+        <a href="/emi-calculator" class="hover:text-indigo-600 transition">EMI &amp; Loan Prepayment</a>
       </div>
 
-      <div class="mt-6 pt-6 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-400">
-        <p>© 2026 SahilWebKit. All rights reserved. Deployed on Cloudflare Pages Edge.</p>
-        <p>100% Client-Side Execution · Your files and financial data never leave your browser.</p>
+      <div class="pt-4 border-t border-slate-100 text-center text-xs text-slate-400 space-y-1">
+        <p>&copy; 2026 SahilWebKit. All rights reserved.</p>
+        <p>100% Client-Side Execution &middot; Your images, documents, and financial inputs never leave your browser.</p>
       </div>
     </div>
   </footer>
 
   <script>
-    let currency = 'USD';
-    const symMap = { USD: '$', GBP: '£' };
+    let currency = 'INR';
+    const el = (id) => document.getElementById(id);
+
+    function toggleNavDrawer(open) {
+      const drawer = el('nav-drawer');
+      const backdrop = el('drawer-backdrop');
+      if (open) {
+        backdrop.classList.remove('hidden');
+        drawer.classList.remove('-translate-x-full');
+      } else {
+        drawer.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+    }
+
+    function copyPageUrl() {
+      const tempInput = document.createElement('input');
+      tempInput.value = window.location.href;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        const toast = el('toast');
+        el('toast-msg').textContent = 'EV Calculator link copied!';
+        toast.classList.remove('hidden');
+        toast.classList.add('flex');
+        setTimeout(() => {
+          toast.classList.add('hidden');
+          toast.classList.remove('flex');
+        }, 2500);
+      } catch (e) {}
+      document.body.removeChild(tempInput);
+    }
+
+    function fmtDec(val) {
+      if (!isFinite(val) || isNaN(val)) val = 0;
+      return currency === 'INR' ? '₹' + val.toFixed(2) : '$' + val.toFixed(3);
+    }
+
+    function fmtRound(val) {
+      if (!isFinite(val) || isNaN(val)) val = 0;
+      const r = Math.round(val);
+      return currency === 'INR' ? '₹' + r.toLocaleString('en-IN') : '$' + r.toLocaleString('en-US');
+    }
 
     function setCurrency(curr) {
       currency = curr;
-      document.querySelectorAll('.curr-sym').forEach(el => el.textContent = symMap[curr]);
-      const btnUsd = document.getElementById('btn-usd');
-      const btnGbp = document.getElementById('btn-gbp');
+      document.querySelectorAll('.curr-sym').forEach(s => s.textContent = curr === 'INR' ? '₹' : '$');
+      el('btn-inr').className = curr === 'INR'
+        ? 'px-2.5 py-1.5 rounded-lg bg-sky-600 text-white shadow-2xs transition'
+        : 'px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition';
+      el('btn-usd').className = curr === 'USD'
+        ? 'px-2.5 py-1.5 rounded-lg bg-sky-600 text-white shadow-2xs transition'
+        : 'px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition';
+
       if (curr === 'USD') {
-        btnUsd.className = 'px-2.5 py-1.5 text-xs font-bold rounded-lg bg-white text-indigo-700 shadow-xs transition';
-        btnGbp.className = 'px-2.5 py-1.5 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition';
-        document.getElementById('elec-rate').value = 0.14;
-        document.getElementById('gas-price').value = 3.45;
+        if (parseFloat(el('ev-home-tariff').value) === 8) {
+          el('ev-home-tariff').value = 0.14;
+          el('ev-dc-tariff').value = 0.42;
+          el('ice-fuel-price').value = 0.95;
+          el('ev-price-gap').value = 3000;
+        }
       } else {
-        btnGbp.className = 'px-2.5 py-1.5 text-xs font-bold rounded-lg bg-white text-indigo-700 shadow-xs transition';
-        btnUsd.className = 'px-2.5 py-1.5 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition';
-        document.getElementById('elec-rate').value = 0.08;
-        document.getElementById('gas-price').value = 6.20;
+        if (parseFloat(el('ev-home-tariff').value) === 0.14) {
+          el('ev-home-tariff').value = 8;
+          el('ev-dc-tariff').value = 20;
+          el('ice-fuel-price').value = 96;
+          el('ev-price-gap').value = 220000;
+        }
       }
-      calcEv();
+      calculateEV();
     }
 
-    function calcEv() {
-      const batteryKwh = Math.max(5, parseFloat(document.getElementById('battery-kwh').value) || 75);
-      const chargePct = Math.min(100, Math.max(1, parseFloat(document.getElementById('charge-pct').value) || 60));
-      const elecRate = Math.max(0.01, parseFloat(document.getElementById('elec-rate').value) || 0.14);
-      const chargerKw = Math.max(1, parseFloat(document.getElementById('charger-kw').value) || 7.4);
-      const annualMiles = Math.max(100, parseFloat(document.getElementById('annual-miles').value) || 12000);
-      const evEff = Math.max(0.5, parseFloat(document.getElementById('ev-eff').value) || 3.6);
-      const gasPrice = Math.max(0.5, parseFloat(document.getElementById('gas-price').value) || 3.45);
-      const iceMpg = Math.max(5, parseFloat(document.getElementById('ice-mpg').value) || 28);
-
-      const wallEfficiency = 0.90;
-      const storedKwh = batteryKwh * (chargePct / 100);
-      const wallKwhSession = storedKwh / wallEfficiency;
-      const sessionCost = wallKwhSession * elecRate;
-      const hoursDecimal = wallKwhSession / chargerKw;
-      const hrs = Math.floor(hoursDecimal);
-      const mins = Math.round((hoursDecimal - hrs) * 60);
-
-      const annualWallKwh = (annualMiles / evEff) / wallEfficiency;
-      const annualEvCost = annualWallKwh * elecRate;
-      const annualGasCost = (annualMiles / iceMpg) * gasPrice;
-      const annualSavings = annualGasCost - annualEvCost;
-
-      const sym = symMap[currency];
-      document.getElementById('out-savings').textContent = `${sym}${Math.round(annualSavings).toLocaleString('en-US')}`;
-      document.getElementById('out-5yr').textContent = `5-year savings: ${sym}${Math.round(annualSavings * 5).toLocaleString('en-US')}`;
-      document.getElementById('out-session-cost').textContent = `${sym}${sessionCost.toFixed(2)}`;
-      document.getElementById('out-session-kwh').textContent = `${wallKwhSession.toFixed(1)} kWh drawn from wall`;
-      document.getElementById('out-time').textContent = `${hrs}h ${mins}m`;
-      document.getElementById('out-ev-annual').textContent = `${sym}${Math.round(annualEvCost).toLocaleString('en-US')}`;
-      document.getElementById('out-gas-annual').textContent = `vs. Petrol: ${sym}${Math.round(annualGasCost).toLocaleString('en-US')} / yr`;
-
-      const costPerMileEv = annualEvCost / annualMiles;
-      const costPerMileGas = annualGasCost / annualMiles;
-      document.getElementById('out-ev-summary').textContent =
-        `Driving ${annualMiles.toLocaleString('en-US')} miles/year costs ${sym}${costPerMileEv.toFixed(3)} per mile on home electricity compared to ${sym}${costPerMileGas.toFixed(3)} per mile on petrol—saving ${sym}${Math.round(annualSavings / 12)}/month.`;
+    function applyEvPreset(type) {
+      if (type === 'scooter') {
+        el('ev-battery-kwh').value = 3.4;
+        el('ev-range-km').value = 105;
+        el('ev-home-share').value = 95;
+        el('ice-mileage').value = 45;
+        el('ev-monthly-km').value = 900;
+        el('ev-price-gap').value = currency === 'INR' ? 35000 : 450;
+      } else {
+        el('ev-battery-kwh').value = 30;
+        el('ev-range-km').value = 220;
+        el('ev-home-share').value = 85;
+        el('ice-mileage').value = 14;
+        el('ev-monthly-km').value = 1500;
+        el('ev-price-gap').value = currency === 'INR' ? 220000 : 3000;
+      }
+      calculateEV();
     }
 
-    function resetEv() {
-      document.getElementById('battery-kwh').value = 75;
-      document.getElementById('charge-pct').value = 60;
-      document.getElementById('charger-kw').value = 7.4;
-      document.getElementById('annual-miles').value = 12000;
-      document.getElementById('ev-eff').value = 3.6;
-      document.getElementById('ice-mpg').value = 28;
-      setCurrency(currency);
+    function calculateEV() {
+      const batKwh = Math.max(0.1, parseFloat(el('ev-battery-kwh').value) || 0);
+      const rangeKm = Math.max(1, parseFloat(el('ev-range-km').value) || 1);
+      const homeTariff = Math.max(0, parseFloat(el('ev-home-tariff').value) || 0);
+      const dcTariff = Math.max(0, parseFloat(el('ev-dc-tariff').value) || 0);
+      const homeShare = Math.min(100, Math.max(0, parseFloat(el('ev-home-share').value) || 0)) / 100;
+      const eff = parseFloat(el('ev-charger-eff').value) || 0.88;
+
+      const fuelPrice = Math.max(0, parseFloat(el('ice-fuel-price').value) || 0);
+      const mileage = Math.max(0.1, parseFloat(el('ice-mileage').value) || 1);
+      const monthlyKm = Math.max(0, parseFloat(el('ev-monthly-km').value) || 0);
+      const priceGap = Math.max(0, parseFloat(el('ev-price-gap').value) || 0);
+
+      const kwhPerKm = batKwh / rangeKm;
+      const whPerKm = Math.round(kwhPerKm * 1000);
+      const wallKwhPerKm = kwhPerKm / eff;
+      const blendedTariff = homeTariff * homeShare + dcTariff * (1 - homeShare);
+
+      const evCpk = wallKwhPerKm * blendedTariff;
+      const fullChargeCost = (batKwh / eff) * blendedTariff;
+      const iceCpk = fuelPrice / mileage;
+
+      const evMonthly = evCpk * monthlyKm;
+      const iceMonthly = iceCpk * monthlyKm;
+      const monthlySave = Math.max(0, iceMonthly - evMonthly);
+      const annualSave = monthlySave * 12;
+
+      const netCpkDiff = iceCpk - evCpk;
+      const savePct = iceCpk > 0 ? Math.max(0, Math.round((netCpkDiff / iceCpk) * 100)) : 0;
+
+      el('out-wh-km').textContent = `${whPerKm} Wh/km`;
+      el('out-ev-cpk').textContent = fmtDec(evCpk);
+      el('out-full-charge').textContent = `Full Charge: ${fmtRound(fullChargeCost)}`;
+      el('out-ice-cpk').textContent = fmtDec(iceCpk);
+      el('out-savings-pct').textContent = `${savePct}% Cheaper per km`;
+
+      el('out-ev-monthly').textContent = fmtRound(evMonthly);
+      el('out-ice-monthly').textContent = fmtRound(iceMonthly);
+      el('out-monthly-save').textContent = `${fmtRound(monthlySave)} / mo`;
+      el('out-annual-save').textContent = `${fmtRound(annualSave)} / yr`;
+
+      if (priceGap <= 0) {
+        el('out-breakeven').textContent = 'Immediate (0 km)';
+      } else if (netCpkDiff > 0) {
+        const beKm = Math.round(priceGap / netCpkDiff);
+        const beYrs = monthlyKm > 0 ? (beKm / (monthlyKm * 12)).toFixed(1) : '—';
+        el('out-breakeven').textContent = `${beKm.toLocaleString('en-US')} km (${beYrs} Yrs)`;
+      } else {
+        el('out-breakeven').textContent = 'Tariff exceeds petrol';
+      }
     }
 
-    window.onload = calcEv;
+    ['ev-battery-kwh', 'ev-range-km', 'ev-home-tariff', 'ev-dc-tariff', 'ev-home-share', 'ev-charger-eff', 'ice-fuel-price', 'ice-mileage', 'ev-monthly-km', 'ev-price-gap'].forEach(id => {
+      el(id).addEventListener('input', calculateEV);
+      el(id).addEventListener('change', calculateEV);
+    });
+
+    calculateEV();
   </script>
 </body>
 </html>
