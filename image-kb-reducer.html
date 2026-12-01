@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Compress Image to Exact KB (20KB, 50KB, 100KB) Offline | SahilWebKit</title>
-  <meta name="description" content="Compress JPG, PNG, and WebP images to an exact target KB size (20KB, 50KB, 100KB, 200KB) 100% locally in your browser. Ideal for passport photos, visa portals, exam forms, and fast web uploads with zero server uploads." />
+  <title>Exact-KB Image Reducer Online Free &amp; Offline (10KB–50KB Photo &amp; Signature) | SahilWebKit</title>
+  <meta name="description" content="Compress passport photos and scanned signatures to exact KB sizes (20 KB, 50 KB, 100 KB) 100% locally in your browser. Zero server uploads, automatic EXIF removal, and custom pixel dimensions for UPSC, SSC, IBPS &amp; NTA portals." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://sahilwebkit.com/image-kb-reducer" />
 
   <!-- Open Graph Metadata -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="SahilWebKit" />
-  <meta property="og:title" content="Compress Image to Exact KB (20KB, 50KB, 100KB) Offline | SahilWebKit" />
-  <meta property="og:description" content="Private, browser-based image compressor. Reduce JPG, PNG, and WebP file sizes under your exact KB ceiling without uploading photos to any server." />
+  <meta property="og:title" content="Exact-KB Image Reducer Online Free &amp; Offline | SahilWebKit" />
+  <meta property="og:description" content="Resize and compress photos and signatures to exact KB limits directly inside your browser without uploading personal documents to any server." />
   <meta property="og:url" content="https://sahilwebkit.com/image-kb-reducer" />
 
   <!-- Fonts & Tailwind CSS -->
@@ -39,51 +39,42 @@
     "@graph": [
       {
         "@type": "WebApplication",
-        "name": "SahilWebKit Exact-KB Image Size Reducer",
+        "name": "SahilWebKit Exact-KB Image Reducer",
         "url": "https://sahilwebkit.com/image-kb-reducer",
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "Any (Web Browser)",
-        "browserRequirements": "Requires HTML5 Canvas support",
         "offers": {
           "@type": "Offer",
           "price": "0",
-          "priceCurrency": "USD"
+          "priceCurrency": "INR"
         },
-        "description": "Free client-side image compressor and format converter that optimizes JPG, PNG, and WebP files to an exact kilobyte target locally in the user's browser."
+        "description": "Free client-side image compressor that reduces JPG, PNG, and WebP photos and signatures to exact target kilobyte (KB) sizes in the user's browser."
       },
       {
         "@type": "FAQPage",
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Are my passport photos or documents uploaded to a server?",
+            "name": "Why does my compressed PNG file stay larger than my target KB?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. All image resizing, format conversion, and KB compression happen 100% locally inside your web browser using the HTML5 Canvas API. Your files never leave your phone or computer."
+              "text": "PNG is a lossless format designed for flat graphics and screenshots, so browsers ignore JPEG quality sliders when exporting PNG. Switch the output format to JPEG (.jpg) whenever compressing photographs or scanned signatures to hit exact 10 KB–50 KB limits."
             }
           },
           {
             "@type": "Question",
-            "name": "How do I compress a photo to exactly 20KB or 50KB without blurring?",
+            "name": "Are my passport photos or signatures uploaded to any server?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Select JPEG (.jpg) as the output format, choose the 600x600 px Passport or 800 px Portal dimension preset, and click 20 KB or 50 KB. Reducing pixel dimensions first allows higher JPEG quality at tiny file sizes so faces and signatures stay sharp."
+              "text": "No. Every pixel resize, Canvas redraw, EXIF metadata strip, and JPEG compression pass executes 100% locally in your device RAM."
             }
           },
           {
             "@type": "Question",
-            "name": "Why does PNG format reduce dimensions instead of compression quality?",
+            "name": "How do I convert centimetre (cm) dimensions into pixels at 300 DPI?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "PNG is a lossless compression format, meaning browsers ignore JPEG quality sliders when encoding PNG blobs. When PNG is selected and exceeds your KB ceiling, SahilWebKit automatically scales pixel dimensions down proportionally until the PNG meets your target size."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Which format is smallest for websites: WebP or JPEG?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "WebP typically produces 25% to 35% smaller file sizes than JPEG at equivalent visual clarity, making it ideal for Core Web Vitals and e-commerce product pages. Use JPEG when submitting to government, visa, or university portals that strictly require .jpg files."
+              "text": "Multiply centimetres by 118.11 to get exact 300 DPI pixels. For example, a 3.5 cm x 4.5 cm passport photo equals 413 x 531 pixels."
             }
           }
         ]
@@ -92,642 +83,501 @@
   }
   </script>
 
-  <style>
-    /* Hide scrollbar on mobile horizontal navigation strip while preserving smooth touch swipe */
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-  </style>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5221282541425699"
-       crossorigin="anonymous"></script>
+     crossorigin="anonymous"></script>
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png" />
-<link rel="apple-touch-icon" href="/favicon.png" />
-
+  <link rel="apple-touch-icon" href="/favicon.png" />
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-indigo-100 selection:text-indigo-900 flex flex-col min-h-screen">
+<body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-indigo-100 selection:text-indigo-900 flex flex-col min-h-screen">
 
   <!-- ===================================================================== -->
-  <!-- UNIFIED MULTI-PAGE NAVIGATION BAR (SahilWebKit)                       -->
+  <!-- SLIDE-OUT THREE-LINE NAVIGATION DRAWER                                -->
+  <!-- ===================================================================== -->
+  <div id="drawer-backdrop" onclick="toggleNavDrawer(false)" class="fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-xs hidden transition-opacity"></div>
+  <aside id="nav-drawer" aria-label="All Tools and Site Navigation" class="fixed top-0 left-0 bottom-0 z-50 w-80 max-w-[85vw] bg-white border-r border-slate-200 shadow-2xl transform -translate-x-full transition-transform duration-200 ease-out flex flex-col">
+    <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-600 to-emerald-600 flex items-center justify-center text-white font-extrabold text-xs shadow-xs">SW</div>
+        <span class="font-extrabold text-base tracking-tight text-slate-900">Sahil<span class="text-indigo-600">WebKit</span></span>
+      </a>
+      <button type="button" onclick="toggleNavDrawer(false)" aria-label="Close navigation menu" class="p-2 rounded-xl text-slate-500 hover:bg-slate-100 hover:text-slate-900">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <nav class="flex-1 overflow-y-auto px-4 py-5 space-y-6 text-sm">
+      <div>
+        <p class="px-3 mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">File &amp; Photo Studio (4)</p>
+        <div class="space-y-1">
+          <a href="/image-kb-reducer" class="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-purple-50 text-purple-800 font-semibold">
+            <span class="w-2 h-2 rounded-full bg-purple-600"></span>
+            Exact-KB Image Reducer
+          </a>
+          <a href="/photo-name-date" class="flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition">
+            <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+            Add Name &amp; Date on Photo
+          </a>
+          <a href="/pdf-merger" class="flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition">
+            <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+            PDF Merger
+          </a>
+          <a href="/image-to-pdf" class="flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition">
+            <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+            Images to PDF
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <p class="px-3 mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">Calculators (4)</p>
+        <div class="space-y-1">
+          <a href="/solar-calculator" class="flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            Solar &amp; LiFePO4 Battery
+          </a>
+          <a href="/ev-charging-calculator" class="flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition">
+            <span class="w-2 h-2 rounded-full bg-sky-500"></span>
+            EV Charging Savings
+          </a>
+          <a href="/saas-calculator" class="flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition">
+            <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
+            SaaS Churn &amp; LTV Metrics
+          </a>
+          <a href="/emi-calculator" class="flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition">
+            <span class="w-2 h-2 rounded-full bg-teal-500"></span>
+            EMI &amp; Loan Prepayment
+          </a>
+        </div>
+      </div>
+
+      <div class="pt-3 border-t border-slate-100">
+        <p class="px-3 mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">About &amp; Legal</p>
+        <div class="space-y-1">
+          <a href="/" class="block px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-slate-100">Home &amp; All Tools</a>
+          <a href="/about" class="block px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-slate-100">About Us</a>
+          <a href="/contact" class="block px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-slate-100">Contact</a>
+          <a href="/privacy-policy" class="block px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-slate-100">Privacy Policy</a>
+          <a href="/disclaimer" class="block px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-slate-100">Disclaimer</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="px-4 py-3 border-t border-slate-100 text-[11px] text-slate-500">
+      100% Local Browser Processing
+    </div>
+  </aside>
+
+  <!-- ===================================================================== -->
+  <!-- HEADER WITH THREE-LINE BUTTON + BRAND + SHARE BUTTON                  -->
   <!-- ===================================================================== -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-xs">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <!-- Top Row: Brand Logo + Privacy Indicator + Copy Link Button -->
-      <div class="flex items-center justify-between py-3 gap-3">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <button type="button" onclick="toggleNavDrawer(true)" aria-label="Open all tools menu" class="p-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100 hover:text-slate-900 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+
         <a href="/" class="flex items-center gap-2.5 group shrink-0" aria-label="SahilWebKit Home">
-          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 via-indigo-700 to-emerald-600 flex items-center justify-center text-white shadow-sm group-hover:scale-105 transition-transform">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
-            </svg>
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 via-indigo-700 to-emerald-600 flex items-center justify-center text-white font-extrabold text-sm shadow-xs group-hover:scale-105 transition-transform">
+            SW
           </div>
           <div>
             <span class="font-extrabold text-lg tracking-tight text-slate-900">Sahil<span class="text-indigo-600">WebKit</span></span>
             <span class="hidden sm:block text-[11px] font-medium text-slate-500 -mt-1">Calculators &amp; Local File Studio</span>
           </div>
         </a>
-
-        <div class="flex items-center gap-2.5">
-          <span class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold">
-            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-            100% Local Browser Processing
-          </span>
-
-          <button type="button" onclick="copyPageUrl()" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-200 rounded-xl hover:bg-slate-50 active:scale-95 transition">
-            <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
-            </svg>
-            <span>Share Tool</span>
-          </button>
-        </div>
       </div>
 
-      <!-- Multi-Page Navigation Links (Real Clean URLs) -->
-      <nav aria-label="Primary Tool Navigation" class="flex items-center gap-1.5 overflow-x-auto py-2.5 border-t border-slate-100 no-scrollbar">
-        <a href="/" class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition">
-          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-          Solar &amp; Battery
-        </a>
-        <a href="/saas-calculator" class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition">
-          <span class="w-2 h-2 rounded-full bg-indigo-400"></span>
-          SaaS Metrics
-        </a>
-        <a href="/ev-charging-calculator" class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition">
-          <span class="w-2 h-2 rounded-full bg-sky-400"></span>
-          EV Savings
-        </a>
-        <a href="/image-kb-reducer" aria-current="page" class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 text-white shadow-xs transition">
-          <span class="w-2 h-2 rounded-full bg-emerald-300"></span>
-          Image KB Reducer
-        </a>
-        <a href="/pdf-merger" class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition">
-          <span class="w-2 h-2 rounded-full bg-rose-500"></span>
-          PDF Merger
-        </a>
-        <a href="/image-to-pdf" class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition">
-          <span class="w-2 h-2 rounded-full bg-amber-500"></span>
-          Images to PDF
-        </a>
-      </nav>
+      <div class="flex items-center gap-2.5">
+        <span class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          100% Local Browser Processing
+        </span>
+
+        <button type="button" onclick="copyPageUrl()" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-200 rounded-xl hover:bg-slate-50 active:scale-95 transition">
+          <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+          </svg>
+          <span>Share Tool</span>
+        </button>
+      </div>
     </div>
   </header>
 
-  <!-- Toast Notification (Replaces alert()) -->
+  <!-- Toast Notification -->
   <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-xl shadow-lg border border-slate-700">
     <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
     <span id="toast-msg">Notification</span>
   </div>
 
   <!-- ===================================================================== -->
-  <!-- ADSENSE TOP LEADERBOARD SLOT (Fixed 90px min-height + >=44px gap)     -->
-  <!-- ===================================================================== --
-  <div class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-6 pb-2">
-    <div class="w-full min-h-[90px] bg-slate-100 border border-dashed border-slate-300 rounded-2xl flex flex-col items-center justify-center text-center p-3">
-      <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Advertisement · Top Leaderboard (728×90 / Responsive)</span>
-      <span class="text-xs text-slate-400 mt-0.5">Reserved 90px container prevents layout shift · 44px+ clearance above interactive dropzone</span>
-    </div>
-  </div>-->
-
-  <!-- ===================================================================== -->
   <!-- MAIN WORKSPACE AREA                                                   -->
   <!-- ===================================================================== -->
-  <main class="flex-grow max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-10 pb-12 space-y-12">
+  <main class="flex-grow max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-8 pb-12 space-y-12">
 
-    <!-- Page Hero Heading -->
-    <section aria-labelledby="tool-heading" class="space-y-6">
+    <!-- Interactive Exact-KB Image Reducer Tool -->
+    <section aria-labelledby="reducer-heading" class="space-y-6">
       <div class="max-w-3xl">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold mb-3">
-          <svg class="w-3.5 h-3.5 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-          </svg>
-          100% Private — Files Never Leave Your Device
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-50 border border-purple-200 text-purple-800 text-xs font-semibold mb-3">
+          Zero-Upload HTML5 Binary-Search Compressor &middot; EXIF Stripped Automatically
         </div>
-        <h1 id="tool-heading" class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-          Compress Image to Exact KB (20KB, 50KB, 100KB) Offline
+        <h1 id="reducer-heading" class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+          Exact-KB Image Reducer (10 KB – 200 KB Photo &amp; Signature Compressor)
         </h1>
-        <p class="mt-2.5 text-sm sm:text-base text-slate-600 leading-relaxed">
-          Shrink JPG, PNG, and WebP photos underneath an exact kilobyte limit for passport renewals, visa portals, exam uploads, and fast websites. Powered 100% by your browser's local HTML5 Canvas engine with zero server uploads.
+        <p class="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed">
+          Compress passport photographs, scanned signatures, and marksheets to exact kilobyte limits (such as 20 KB, 45 KB, or 100 KB) directly inside your browser without uploading personal images to any server.
         </p>
       </div>
 
-      <!-- Interactive Compressor Workspace Grid -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
-        <!-- LEFT COLUMN: Upload Dropzone & Compression Controls -->
-        <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6 space-y-5">
-          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-            <h2 class="text-base font-bold text-slate-900">1. Select Image &amp; Target Size</h2>
-            <button type="button" onclick="resetImageTool()" class="text-xs font-semibold text-indigo-600 hover:text-indigo-700 px-2.5 py-1 rounded-lg hover:bg-indigo-50 transition">
-              Reset
-            </button>
+        <!-- Left Column (7 cols): Upload, Presets & Target Controls -->
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+            <h2 class="text-base font-bold text-slate-900">1. Upload Image &amp; Set Target KB</h2>
+            <button type="button" onclick="resetReducer()" class="text-xs font-semibold text-indigo-600 hover:underline">Reset Tool</button>
           </div>
 
-          <!-- Drag-and-Drop / Click File Picker -->
-          <div id="img-dropzone" role="button" tabindex="0" aria-label="Upload image file" onclick="document.getElementById('img-file-input').click()" onkeydown="if(event.key==='Enter'||event.key===' ')document.getElementById('img-file-input').click()" class="border-2 border-dashed border-slate-300 hover:border-indigo-500 focus:border-indigo-500 focus:outline-none bg-slate-50/80 hover:bg-indigo-50/40 rounded-2xl p-6 text-center cursor-pointer transition-all">
-            <input type="file" id="img-file-input" accept="image/jpeg,image/png,image/webp" class="hidden" onchange="handleImageUpload(this.files[0])" />
-            <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center mx-auto mb-3">
+          <!-- File Dropzone -->
+          <div id="img-dropzone" role="button" tabindex="0" onclick="document.getElementById('img-file-input').click()" onkeydown="if(event.key==='Enter'||event.key===' ')document.getElementById('img-file-input').click()"
+            class="border-2 border-dashed border-slate-300 hover:border-purple-500 bg-slate-50/80 hover:bg-purple-50/30 rounded-2xl p-6 text-center cursor-pointer transition">
+            <input type="file" id="img-file-input" accept="image/jpeg,image/png,image/webp" class="hidden" />
+            <div class="w-12 h-12 rounded-2xl bg-purple-100 text-purple-700 flex items-center justify-center mx-auto mb-3">
               <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
               </svg>
             </div>
-            <p class="text-sm font-bold text-slate-900">Drop your JPG, PNG, or WebP photo here</p>
-            <p class="text-xs text-slate-500 mt-1">or tap to browse from your phone or computer · Max 50 MB local file</p>
+            <p id="dropzone-title" class="text-sm font-bold text-slate-900">Tap to select Photo or Signature (JPG, PNG, WebP)</p>
+            <p id="dropzone-sub" class="text-xs text-slate-500 mt-1">100% local browser execution · Zero server uploads</p>
           </div>
 
-          <!-- Target KB Presets + Custom KB Input -->
-          <div>
-            <label for="img-target-kb" class="block text-xs font-semibold text-slate-700 mb-2">Target Maximum File Size (KB)</label>
-            <div class="grid grid-cols-4 gap-2 mb-2.5">
-              <button type="button" onclick="setTargetKb(20)" class="kb-preset py-2 px-2 rounded-xl text-xs font-semibold border border-slate-200 bg-slate-50 hover:bg-indigo-50 hover:border-indigo-300 text-slate-700 transition">20 KB</button>
-              <button type="button" onclick="setTargetKb(50)" class="kb-preset py-2 px-2 rounded-xl text-xs font-semibold border border-slate-200 bg-slate-50 hover:bg-indigo-50 hover:border-indigo-300 text-slate-700 transition">50 KB</button>
-              <button type="button" onclick="setTargetKb(100)" class="kb-preset py-2 px-2 rounded-xl text-xs font-semibold border border-indigo-500 bg-indigo-50 text-indigo-700 transition">100 KB</button>
-              <button type="button" onclick="setTargetKb(200)" class="kb-preset py-2 px-2 rounded-xl text-xs font-semibold border border-slate-200 bg-slate-50 hover:bg-indigo-50 hover:border-indigo-300 text-slate-700 transition">200 KB</button>
-            </div>
-            <div class="flex items-center gap-2.5">
-              <input type="number" id="img-target-kb" value="100" min="5" max="15000" step="5" onchange="compressCurrentImage()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold text-slate-900 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none" />
-              <span class="text-xs font-bold text-slate-500 shrink-0 px-2">KB Max</span>
+          <!-- Quick Portal Presets -->
+          <div class="space-y-2">
+            <p class="text-xs font-bold text-slate-700">Quick Portal Presets (Tap to Auto-Fill):</p>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="applyKbPreset(45, 413, 531)" class="px-3 py-1.5 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-800 text-xs font-bold transition">
+                Passport Photo (&lt;50 KB · 413&times;531)
+              </button>
+              <button type="button" onclick="applyKbPreset(18, 450, 150)" class="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 text-xs font-bold transition">
+                Signature (&lt;20 KB · 450&times;150)
+              </button>
+              <button type="button" onclick="applyKbPreset(95, 800, 1200)" class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold transition">
+                Postcard / Doc (&lt;100 KB · 800&times;1200)
+              </button>
             </div>
           </div>
 
-          <!-- Output Format & Max Dimension Resize Preset -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <!-- Compression Parameters -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
             <div>
-              <label for="img-format" class="block text-xs font-semibold text-slate-700 mb-1.5">Output Format</label>
-              <select id="img-format" onchange="compressCurrentImage()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold text-slate-900 bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none">
-                <option value="image/jpeg" selected>JPEG (.jpg) — Best for exact KB</option>
-                <option value="image/webp">WebP (.webp) — Ultra-small web</option>
-                <option value="image/png">PNG (.png) — Lossless / Auto-scale</option>
+              <label for="target-kb" class="block text-xs font-bold text-slate-700 mb-1.5">Target Max File Size (KB)</label>
+              <input type="number" id="target-kb" inputmode="decimal" min="3" max="5000" value="45"
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-extrabold text-slate-900 focus:border-purple-600 focus:ring-2 focus:ring-purple-100 outline-none" />
+              <p class="text-[11px] text-slate-400 mt-1">Aim 3–4 KB below portal limit (e.g. 46 for 50 KB)</p>
+            </div>
+
+            <div>
+              <label for="output-format" class="block text-xs font-bold text-slate-700 mb-1.5">Output Format</label>
+              <select id="output-format" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-bold text-slate-900 bg-white focus:border-purple-600 outline-none">
+                <option value="image/jpeg" selected>JPEG (.jpg) — Best for Exact KB</option>
+                <option value="image/webp">WebP (.webp) — Modern Web</option>
+                <option value="image/png">PNG (.png) — Lossless</option>
               </select>
             </div>
 
             <div>
-              <label for="img-max-dim" class="block text-xs font-semibold text-slate-700 mb-1.5">Max Width / Height Preset</label>
-              <select id="img-max-dim" onchange="compressCurrentImage()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold text-slate-900 bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none">
-                <option value="0" selected>Original Dimensions</option>
-                <option value="1920">1920 px (Full HD Web)</option>
-                <option value="1200">1200 px (Blog / E-Commerce)</option>
-                <option value="800">800 px (Standard Form)</option>
-                <option value="600">600 × 600 px (Passport / Visa)</option>
-              </select>
+              <label for="resize-width" class="block text-xs font-bold text-slate-700 mb-1.5">Output Width (px, Optional)</label>
+              <input type="number" id="resize-width" inputmode="numeric" min="20" max="6000" placeholder="Keep original width"
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-bold text-slate-900 focus:border-purple-600 outline-none" />
+            </div>
+
+            <div>
+              <label for="resize-height" class="block text-xs font-bold text-slate-700 mb-1.5">Output Height (px, Optional)</label>
+              <input type="number" id="resize-height" inputmode="numeric" min="20" max="6000" placeholder="Auto aspect ratio"
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-bold text-slate-900 focus:border-purple-600 outline-none" />
             </div>
           </div>
 
-          <button type="button" onclick="compressCurrentImage()" class="w-full py-3 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-[0.99] text-white text-xs sm:text-sm font-semibold transition">
-            Re-Run Exact-KB Compression
+          <label class="flex items-center gap-2.5 text-xs font-semibold text-slate-700 cursor-pointer">
+            <input type="checkbox" id="lock-aspect" checked class="w-4 h-4 rounded border-slate-300 text-purple-600 focus:ring-purple-500" />
+            <span>Lock original aspect ratio automatically when entering Width</span>
+          </label>
+
+          <button type="button" id="btn-compress" disabled onclick="runCompression()"
+            class="w-full py-3.5 px-5 rounded-xl bg-purple-600 hover:bg-purple-700 disabled:bg-slate-200 disabled:text-slate-400 disabled:cursor-not-allowed text-white font-extrabold text-sm shadow-xs transition">
+            Compress to Exact KB Now
           </button>
         </div>
 
-        <!-- RIGHT COLUMN: Side-by-Side Before/After Preview & Solid Download Button -->
-        <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6 space-y-5">
+        <!-- Right Column (5 cols): Live Comparison & Download -->
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6 space-y-5">
           <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-            <h2 class="text-base font-bold text-slate-900">2. Before vs. After Preview</h2>
-            <span id="img-status-badge" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600">Waiting for image</span>
+            <h2 class="text-base font-bold text-slate-900">2. Compressed Output &amp; Preview</h2>
+            <span id="status-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600">Waiting for image</span>
           </div>
 
-          <!-- Key Metrics Strip -->
-          <div class="grid grid-cols-3 gap-3 text-center">
-            <div class="bg-slate-50 rounded-xl p-3 border border-slate-200/80">
-              <p class="text-[11px] text-slate-500 font-medium">Original Size</p>
-              <p id="img-orig-size" class="text-sm sm:text-base font-extrabold text-slate-800 mt-0.5">—</p>
-              <p id="img-orig-dim" class="text-[10px] text-slate-400 mt-0.5">—</p>
+          <!-- Before vs After Stats -->
+          <div class="grid grid-cols-2 gap-3 text-center">
+            <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3.5">
+              <p class="text-[11px] font-bold uppercase text-slate-400">Original Size</p>
+              <p id="stat-orig-kb" class="text-lg sm:text-xl font-extrabold text-slate-800 mt-0.5">—</p>
+              <p id="stat-orig-dims" class="text-[11px] text-slate-500 mt-0.5">—</p>
             </div>
-            <div class="bg-emerald-50/80 rounded-xl p-3 border border-emerald-200">
-              <p class="text-[11px] text-emerald-700 font-semibold">Compressed Size</p>
-              <p id="img-new-size" class="text-sm sm:text-base font-extrabold text-emerald-700 mt-0.5">—</p>
-              <p id="img-new-dim" class="text-[10px] text-emerald-600 mt-0.5">—</p>
-            </div>
-            <div class="bg-indigo-50/80 rounded-xl p-3 border border-indigo-200">
-              <p class="text-[11px] text-indigo-700 font-semibold">% Reduction</p>
-              <p id="img-saved-pct" class="text-sm sm:text-base font-extrabold text-indigo-700 mt-0.5">—</p>
-              <p id="img-quality-used" class="text-[10px] text-indigo-500 mt-0.5">Binary search</p>
+            <div class="rounded-2xl bg-emerald-50/90 border border-emerald-200 p-3.5">
+              <p class="text-[11px] font-bold uppercase text-emerald-700">Compressed Size</p>
+              <p id="stat-new-kb" class="text-lg sm:text-xl font-extrabold text-emerald-700 mt-0.5">—</p>
+              <p id="stat-new-dims" class="text-[11px] text-emerald-800/80 mt-0.5">—</p>
             </div>
           </div>
 
-          <!-- Side-by-Side Comparison Boxes -->
-          <div class="grid grid-cols-2 gap-3.5">
-            <div class="space-y-1.5">
-              <span class="block text-[11px] font-semibold text-slate-500 text-center">Before (Original)</span>
-              <div class="h-48 rounded-xl bg-slate-100 border border-slate-200 flex items-center justify-center overflow-hidden p-2">
-                <img id="img-preview-orig" alt="Original uploaded image preview" class="hidden max-h-full max-w-full object-contain rounded-lg" />
-                <span id="img-placeholder-orig" class="text-xs text-slate-400 text-center px-2">Upload an image to inspect original</span>
-              </div>
-            </div>
-
-            <div class="space-y-1.5">
-              <span class="block text-[11px] font-semibold text-emerald-700 text-center">After (Compressed)</span>
-              <div class="h-48 rounded-xl bg-slate-100 border border-emerald-200 flex items-center justify-center overflow-hidden p-2">
-                <img id="img-preview-new" alt="Compressed output image preview" class="hidden max-h-full max-w-full object-contain rounded-lg" />
-                <span id="img-placeholder-new" class="text-xs text-slate-400 text-center px-2">Compressed output appears here</span>
-              </div>
-            </div>
+          <!-- Live Visual Preview Box -->
+          <div class="rounded-2xl border border-slate-200 bg-slate-100/70 p-4 flex items-center justify-center min-h-[210px]">
+            <img id="output-preview" alt="Compressed preview" class="hidden max-h-56 max-w-full rounded-lg shadow-xs border border-slate-200 bg-white" />
+            <p id="preview-placeholder" class="text-xs text-slate-400 text-center max-w-xs">
+              Upload any photo or signature on the left to preview sharpness and exact KB file size here.
+            </p>
           </div>
 
-          <!-- Output Filename Indicator + Solid Download CTA -->
-          <div class="pt-1 space-y-2.5">
-            <div id="output-filename-bar" class="hidden items-center justify-between bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs">
-              <span class="text-slate-500 font-medium">Output File:</span>
-              <span id="output-filename-text" class="font-mono font-bold text-slate-800 truncate max-w-[230px]">compressed.jpg</span>
-            </div>
-
-            <button type="button" id="btn-download-img" disabled onclick="downloadCompressedImage()" class="w-full py-3.5 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] disabled:bg-slate-200 disabled:text-slate-400 disabled:cursor-not-allowed text-white font-bold text-sm shadow-sm transition flex items-center justify-center gap-2">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-              </svg>
-              <span id="btn-download-img-label">Download Compressed Image</span>
-            </button>
-          </div>
+          <button type="button" id="btn-download" disabled onclick="downloadCompressedImage()"
+            class="w-full py-3.5 px-5 rounded-xl bg-slate-900 hover:bg-emerald-700 disabled:bg-slate-200 disabled:text-slate-400 disabled:cursor-not-allowed text-white font-extrabold text-sm shadow-xs transition flex items-center justify-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            <span id="btn-download-label">Download Compressed Image</span>
+          </button>
         </div>
 
       </div>
     </section>
 
-    <!-- ===================================================================== -->
-    <!-- ADSENSE BELOW-TOOL DISPLAY SLOT (Fixed 250px height + >44px gap)      -->
-    <!-- ===================================================================== --
-    <div class="pt-6">
-      <div class="w-full min-h-[250px] bg-slate-100 border border-dashed border-slate-300 rounded-2xl flex flex-col items-center justify-center text-center p-4">
-        <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Advertisement · Below-Workspace Display Unit (336×280 / Responsive)</span>
-        <span class="text-xs text-slate-400 mt-1 max-w-md">Fixed 250px min-height prevents CLS · Separated by &gt;44px whitespace from upload and download buttons</span>
-      </div>
-    </div>-->
+    <!-- EDUCATIONAL GUIDE & FAQ: EXACT-KB IMAGE REDUCER -->
+    <article class="bg-white rounded-2xl border border-slate-200 shadow-xs p-6 sm:p-10 space-y-8 text-slate-700 leading-relaxed">
 
-    <!-- ===================================================================== -->
-    <!-- 750+ WORD EDUCATIONAL GUIDE & FAQ (SEO & AdSense Content Depth)       -->
-    <!-- ===================================================================== -->
-<!--   <article class="bg-white rounded-2xl border border-slate-200 shadow-xs p-6 sm:p-10 space-y-8">
-      <div class="max-w-3xl">
-        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Complete Image Optimization Guide</span>
-        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">How Exact-KB Image Compression Works &amp; How to Keep Photos Sharp</h2>
-        <p class="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
-          Modern smartphone cameras capture 12-megapixel to 48-megapixel photographs that routinely weigh between <strong>3 MB and 8 MB</strong>. While high-resolution files are great for printing, almost every online immigration portal, passport application, university admission form, and e-commerce storefront enforces a strict maximum file size—often <strong>20 KB, 50 KB, 100 KB, or 200 KB</strong>. SahilWebKit solves this problem directly inside your web browser without uploading sensitive personal documents to third-party servers.
+      <header class="border-b border-slate-100 pb-6 space-y-2">
+        <span class="inline-block px-3 py-1 rounded-full bg-purple-50 text-purple-700 text-xs font-bold uppercase tracking-wider">
+          Complete Portal Upload &amp; Compression Guide
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+          How to Compress Photos &amp; Signatures to Exact KB Sizes Without Losing Sharpness
+        </h2>
+        <p class="text-sm sm:text-base text-slate-500">
+          Modern smartphone cameras capture 12 MP to 50 MP photographs that routinely weigh between 3 MB and 8 MB—more than 100 times larger than the strict 20 KB to 50 KB file ceilings enforced by government recruitment boards, scholarship portals, university admissions, and KYC systems.
         </p>
-      </div>
+      </header>
 
-      <!-- Two-Column Technical Explanation --
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 pt-2">
-        <div class="space-y-3">
-          <h3 class="text-base font-bold text-slate-900">1. Binary-Search Quality Optimization (No Guesswork)</h3>
-          <p class="text-sm text-slate-600 leading-relaxed">
-            Most basic image compressors give you an arbitrary "Low / Medium / High" slider, forcing you to guess repeatedly until your file fits under an upload cap. Instead, SahilWebKit uses a <strong>9-step binary search algorithm</strong> on an isolated HTML5 <code>&lt;canvas&gt;</code> element. It tests compression quality levels between 5% and 96% in milliseconds, finding the <strong>highest possible visual quality</strong> whose encoded byte count stays strictly below your chosen kilobyte limit.
-          </p>
-          <p class="text-sm text-slate-600 leading-relaxed">
-            If you choose an aggressive target like <strong>20 KB</strong> on a massive 4000×3000 pixel photo where even minimum JPEG quality exceeds 20 KB, our engine automatically steps down pixel dimensions proportionally until the file fits cleanly underneath your ceiling.
-          </p>
-        </div>
+      <section class="space-y-3">
+        <h3 class="text-xl font-bold text-slate-900">Why Automated Upload Portals Reject Valid Photos</h3>
+        <p>
+          When an online application form rejects an uploaded photograph or scanned signature, the failure almost always stems from one of three server-side validation rules rather than the visual appearance of the image itself:
+        </p>
+        <ul class="list-disc pl-5 space-y-2 text-sm sm:text-base">
+          <li>
+            <strong>Strict Upper and Lower Byte Ceilings:</strong> Unlike social media apps that accept any file size, examination and banking portals enforce narrow acceptance windows—such as <strong>10 KB to 20 KB</strong> for signatures or <strong>20 KB to 50 KB</strong> for passport photographs. A 21 KB file fails the upper check, while a 9 KB file triggers a "corrupt or low-resolution image" error.
+          </li>
+          <li>
+            <strong>Hidden EXIF Metadata Bloat:</strong> Photos captured directly on Android or iOS devices embed GPS coordinates, camera sensor profiles, colour space tables, and miniature preview thumbnails inside the file header. That invisible metadata alone can consume 18 KB to 45 KB before a single pixel of your face is stored, making it mathematically impossible to reach a 15 KB target without stripping metadata first.
+          </li>
+          <li>
+            <strong>Uncompressed PNG vs. Lossy JPEG Encoding:</strong> Saving a cropped passport photo as a <code>.png</code> file preserves every pixel losslessly, typically producing files above 150 KB even at small resolutions. Converting to standard baseline <code>.jpg</code> / <code>.jpeg</code> allows controlled quantization so facial features remain crisp inside 25 KB to 45 KB.
+          </li>
+        </ul>
+      </section>
 
-        <div class="space-y-3">
-          <h3 class="text-base font-bold text-slate-900">2. Common Portal &amp; Web File Size Requirements</h3>
-          <ul class="space-y-2.5 text-sm text-slate-600">
-            <li class="flex items-start gap-2">
-              <span class="w-1.5 h-1.5 rounded-full bg-indigo-600 mt-2 shrink-0"></span>
-              <span><strong>USCIS &amp; US Visa / DS-160 Photos:</strong> Must be JPEG format, square aspect ratio (600×600 px to 1200×1200 px), and strictly under <strong>240 KB</strong> (use our 200 KB preset + 600×600 px option).</span>
-            </li>
-            <li class="flex items-start gap-2">
-              <span class="w-1.5 h-1.5 rounded-full bg-indigo-600 mt-2 shrink-0"></span>
-              <span><strong>UK HM Passport Office Digital Photos:</strong> Must be at least 600×750 px, JPEG format, and between <strong>50 KB and 10 MB</strong>.</span>
-            </li>
-            <li class="flex items-start gap-2">
-              <span class="w-1.5 h-1.5 rounded-full bg-indigo-600 mt-2 shrink-0"></span>
-              <span><strong>Government Exam &amp; ID Portals (UPSC, SSC, Banking):</strong> Typically require passport photos between <strong>20 KB and 50 KB</strong> and scanned signatures between <strong>10 KB and 20 KB</strong> in JPG format.</span>
-            </li>
-            <li class="flex items-start gap-2">
-              <span class="w-1.5 h-1.5 rounded-full bg-indigo-600 mt-2 shrink-0"></span>
-              <span><strong>Shopify, WooCommerce &amp; Core Web Vitals:</strong> Keeping blog and product images under <strong>100 KB</strong> in WebP format dramatically improves Largest Contentful Paint (LCP) and mobile SEO rankings.</span>
-            </li>
-          </ul>
-        </div>
-      </div>
+      <section class="space-y-4">
+        <h3 class="text-xl font-bold text-slate-900">Quick Reference: Official Photo &amp; Signature Limits for Major Indian Portals</h3>
+        <p class="text-sm sm:text-base">
+          Before compressing your file, verify the exact format, pixel dimensions, and KB range specified in your current notification. While exact rules vary by recruitment cycle, the baseline specifications below cover the most frequently searched portals:
+        </p>
 
-      <!-- Format Comparison Table --
-      <div class="space-y-3">
-        <h3 class="text-base font-bold text-slate-900">3. JPEG vs. WebP vs. PNG: Which Output Format Should You Choose?</h3>
         <div class="overflow-x-auto rounded-xl border border-slate-200">
           <table class="w-full text-left border-collapse text-xs sm:text-sm">
             <thead>
-              <tr class="bg-slate-50 border-b border-slate-200 text-slate-800">
-                <th class="py-3 px-4 font-bold">Format</th>
-                <th class="py-3 px-4 font-bold">Compression Type</th>
-                <th class="py-3 px-4 font-bold">Best Use Case</th>
-                <th class="py-3 px-4 font-bold">Exact-KB Behavior</th>
+              <tr class="bg-slate-50 border-b border-slate-200 text-slate-900">
+                <th class="py-3 px-4 font-bold">Portal / Exam Board</th>
+                <th class="py-3 px-4 font-bold">Photograph Limit</th>
+                <th class="py-3 px-4 font-bold">Signature Limit</th>
+                <th class="py-3 px-4 font-bold">Key Formatting Rule</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-slate-200 text-slate-600">
+            <tbody class="divide-y divide-slate-200">
               <tr>
-                <td class="py-3 px-4 font-bold text-slate-900">JPEG (.jpg)</td>
-                <td class="py-3 px-4">Lossy (Adjustable Q)</td>
-                <td class="py-3 px-4">Passport photos, visas, govt forms, portraits</td>
-                <td class="py-3 px-4 text-emerald-700 font-medium">Hits exact KB targets with high clarity</td>
+                <td class="py-3 px-4 font-semibold text-slate-900">SSC (CGL, CHSL, GD, MTS)</td>
+                <td class="py-3 px-4">Live capture (or 20–50 KB, 3.5 &times; 4.5 cm when upload is enabled)</td>
+                <td class="py-3 px-4">10 KB – 20 KB (JPEG, ~6.0 &times; 2.0 cm)</td>
+                <td class="py-3 px-4">Horizontal dark-ink signature filling ~80% of the box; no tilt or miniature crops.</td>
               </tr>
               <tr>
-                <td class="py-3 px-4 font-bold text-slate-900">WebP (.webp)</td>
-                <td class="py-3 px-4">Modern Lossy + Alpha</td>
-                <td class="py-3 px-4">Websites, blogs, Shopify &amp; WordPress speed</td>
-                <td class="py-3 px-4 text-emerald-700 font-medium">25–35% sharper than JPEG at the same KB</td>
+                <td class="py-3 px-4 font-semibold text-slate-900">UPSC (OTR, CSE, NDA, CDS)</td>
+                <td class="py-3 px-4">20 KB – 300 KB (350&times;350 px to 1000&times;1000 px, JPG)</td>
+                <td class="py-3 px-4">20 KB – 300 KB (350&times;350 px to 1000&times;1000 px, JPG)</td>
+                <td class="py-3 px-4">Plain white/light background; include name &amp; photo date strip when required by notice.</td>
               </tr>
               <tr>
-                <td class="py-3 px-4 font-bold text-slate-900">PNG (.png)</td>
-                <td class="py-3 px-4">Lossless</td>
-                <td class="py-3 px-4">Logos, UI screenshots, transparent icons</td>
-                <td class="py-3 px-4 text-amber-700 font-medium">Scales pixel dimensions down to hit KB target</td>
+                <td class="py-3 px-4 font-semibold text-slate-900">IBPS (PO, Clerk, RRB, SO)</td>
+                <td class="py-3 px-4">20 KB – 50 KB (200 &times; 230 px, JPG)</td>
+                <td class="py-3 px-4">10 KB – 20 KB (140 &times; 60 px, JPG)</td>
+                <td class="py-3 px-4">Black ink on white paper; avoid all-capital-letter signatures.</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-semibold text-slate-900">NTA (JEE Main, NEET UG, CUET)</td>
+                <td class="py-3 px-4">10 KB – 200 KB (Passport &amp; 4&times;6 Postcard, JPG)</td>
+                <td class="py-3 px-4">4 KB – 30 KB (Running hand, JPG)</td>
+                <td class="py-3 px-4">80% face visibility with both ears visible against a clean white background.</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-semibold text-slate-900">GATE / JAM Technical Portals</td>
+                <td class="py-3 px-4">5 KB – 200 KB (480 &times; 640 px, 3:4 aspect ratio)</td>
+                <td class="py-3 px-4">3 KB – 150 KB (Aspect ratio ~1:3 to 1:4)</td>
+                <td class="py-3 px-4">High contrast without flash glare or shadows across the face.</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-semibold text-slate-900">PAN Card (NSDL / UTIITSL)</td>
+                <td class="py-3 px-4">Under 50 KB (200 DPI, 3.5 &times; 2.5 cm)</td>
+                <td class="py-3 px-4">Under 50 KB (200 DPI, 2.0 &times; 4.5 cm)</td>
+                <td class="py-3 px-4">24-bit colour JPEG for photo; crisp black-ink scan on unruled white paper for signature.</td>
               </tr>
             </tbody>
           </table>
         </div>
-      </div>
+      </section>
 
-      <!-- Pro Tips Box --
-      <div class="bg-indigo-50/60 border border-indigo-200/80 rounded-2xl p-5 sm:p-6 space-y-2">
-        <h3 class="text-sm sm:text-base font-bold text-indigo-950">Pro Tip: How to Keep Faces &amp; Scanned Signatures Crisp at 20 KB – 50 KB</h3>
-        <p class="text-xs sm:text-sm text-indigo-900/90 leading-relaxed">
-          If you compress a 4000-pixel-wide photo directly down to 20 KB without resizing its dimensions, the encoder has to spread 20 KB across 12 million pixels—causing blocky compression artifacts. Instead, select <strong>600 × 600 px (Passport / Visa)</strong> or <strong>800 px (Standard Form)</strong> in the <em>Max Width / Height Preset</em> dropdown first. With fewer pixels to encode, JPEG quality stays above 75%–85% even at 30 KB, keeping eyes, text, and signatures razor sharp.
+      <section class="space-y-3">
+        <h3 class="text-xl font-bold text-slate-900">Step-by-Step Workflow to Hit an Exact Target KB Size</h3>
+        <ol class="list-decimal pl-5 space-y-2.5 text-sm sm:text-base">
+          <li>
+            <strong>Crop Tightly Before Compressing:</strong> Excess empty wall around your head or wide white margins around a signature waste precious data bytes. Crop a passport photo to a clean <strong>3.5 &times; 4.5</strong> vertical frame (head and upper shoulders) and crop a signature to a <strong>3:1</strong> horizontal rectangle before loading it into the tool.
+          </li>
+          <li>
+            <strong>Set Target Pixel Width &amp; Height First:</strong> Shrinking a 4000 &times; 3000 px phone photo down to <strong>400 &times; 500 px</strong> (or <strong>300 &times; 100 px</strong> for signatures) immediately cuts raw pixel count by over 95% without heavy compression artifacts. That allows the JPEG encoder to use a high quality factor (80%–92%) while staying well under 40 KB.
+          </li>
+          <li>
+            <strong>Aim 2 KB to 4 KB Below the Maximum Cap:</strong> Operating systems calculate kilobytes differently: Windows Explorer uses binary kibibytes (<code>1 KiB = 1,024 bytes</code>), whereas many web upload scripts check decimal kilobytes (<code>1 KB = 1,000 bytes</code>). If a portal sets a 50 KB limit, targeting <strong>46 KB</strong> guarantees acceptance under both measurement standards.
+          </li>
+          <li>
+            <strong>Inspect Text &amp; Eye Sharpness at 100% Zoom:</strong> Always check the live preview before downloading. If signature strokes look jagged or grey, increase the pixel width slightly (for example from 250 px to 450 px) and let the binary-search quality engine trim the JPEG quantization rather than over-shrinking dimensions.
+          </li>
+        </ol>
+      </section>
+
+      <section class="space-y-3">
+        <h3 class="text-xl font-bold text-slate-900">How Client-Side Binary Search Compression Protects Your Privacy</h3>
+        <p class="text-sm sm:text-base">
+          Traditional online image compressors upload your personal ID photos, passport scans, and handwritten signatures to remote cloud servers, queue them on shared disks, and send back a compressed copy. Because <strong>SahilWebKit's Exact-KB Image Reducer</strong> runs entirely inside your browser's local HTML5 Canvas memory, zero bytes ever cross the network. The engine executes an automated binary search across JPEG quality levels—testing multiple encoding passes in milliseconds—until it finds the highest visual clarity that fits strictly inside your requested KB ceiling.
         </p>
-      </div>
+      </section>
 
-      <!-- FAQ Section --
-      <div class="border-t border-slate-200 pt-6 space-y-4">
-        <h3 class="text-lg font-bold text-slate-900">Frequently Asked Questions</h3>
+      <!-- FAQ SECTION (6 QUESTIONS) -->
+      <section class="border-t border-slate-200 pt-8 space-y-4">
+        <h3 class="text-xl font-bold text-slate-900">Frequently Asked Questions (FAQ)</h3>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80">
-            <h4 class="text-sm font-bold text-slate-900">Are my passport photos or IDs uploaded to any server?</h4>
-            <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
-              Never. Your image is decoded and re-encoded entirely inside your browser's local RAM using JavaScript and HTML5 Canvas. You can even turn off Wi-Fi or mobile data after loading this page and compress photos completely offline.
+
+          <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-1.5">
+            <h4 class="font-bold text-sm text-slate-900">1. Why does my compressed PNG file stay larger than my target KB?</h4>
+            <p class="text-xs sm:text-sm text-slate-600">
+              PNG is a lossless format designed for flat graphics and screenshots, so browsers ignore JPEG quality sliders when exporting PNG. Switch the output format to <strong>JPEG (.jpg)</strong> whenever compressing photographs or scanned signatures to hit exact 10 KB–50 KB limits.
             </p>
           </div>
-          <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80">
-            <h4 class="text-sm font-bold text-slate-900">Why is the compressed size slightly below my target (e.g., 47 KB for a 50 KB target)?</h4>
-            <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
-              Online upload forms reject files that exceed their maximum byte limit by even 1 byte (50.1 KB fails a 50 KB check). Our algorithm intentionally targets the highest quality setting that stays safely <strong>under</strong> your KB ceiling so your upload passes on the first try.
+
+          <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-1.5">
+            <h4 class="font-bold text-sm text-slate-900">2. What should I do if my signature drops below the 10 KB minimum limit?</h4>
+            <p class="text-xs sm:text-sm text-slate-600">
+              A signature on a plain white background compresses very efficiently. If the output falls under 10 KB (for example 6 KB), increase the output pixel dimensions (such as <strong>600 &times; 200 px</strong>) and set your target ceiling to <strong>18 KB</strong> so the encoder keeps maximum quality.
             </p>
           </div>
-          <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80">
-            <h4 class="text-sm font-bold text-slate-900">What happens to transparent backgrounds when converting PNG to JPEG?</h4>
-            <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
-              JPEG does not support transparency. When converting a transparent PNG to JPEG, SahilWebKit automatically fills transparent areas with a clean solid white background instead of turning them black. If you want to keep transparency, choose WebP or PNG.
+
+          <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-1.5">
+            <h4 class="font-bold text-sm text-slate-900">3. How do I convert centimetre (cm) dimensions into pixels at 300 DPI?</h4>
+            <p class="text-xs sm:text-sm text-slate-600">
+              Multiply centimetres by <code>118.11</code> to get exact 300 DPI pixels. For example, a <strong>3.5 cm &times; 4.5 cm</strong> passport photo equals <strong>413 &times; 531 pixels</strong>, while a <strong>6.0 cm &times; 2.0 cm</strong> signature equals <strong>709 &times; 236 pixels</strong>.
             </p>
           </div>
-          <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80">
-            <h4 class="text-sm font-bold text-slate-900">Does compressing remove camera EXIF &amp; GPS location metadata?</h4>
-            <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
-              Yes. Re-drawing the image onto a fresh HTML5 Canvas strips hidden camera serial numbers and GPS coordinates automatically, reducing file size further and protecting your location privacy when sharing photos online.
+
+          <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-1.5">
+            <h4 class="font-bold text-sm text-slate-900">4. Are my passport photos or signatures uploaded to any server?</h4>
+            <p class="text-xs sm:text-sm text-slate-600">
+              No. Every pixel resize, Canvas redraw, EXIF metadata strip, and JPEG compression pass executes 100% locally in your device RAM. You can even disconnect your internet after loading the page and compress images offline.
             </p>
           </div>
+
+          <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-1.5">
+            <h4 class="font-bold text-sm text-slate-900">5. Why does a portal still reject my photo even when the KB size is right?</h4>
+            <p class="text-xs sm:text-sm text-slate-600">
+              Check the filename and aspect ratio: avoid spaces or special characters in the filename (rename it simply to <code>photo.jpg</code> or <code>signature.jpg</code>), and ensure the width-to-height orientation matches what the form requests.
+            </p>
+          </div>
+
+          <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-1.5">
+            <h4 class="font-bold text-sm text-slate-900">6. How can I make a phone-captured signature look clean like a flatbed scan?</h4>
+            <p class="text-xs sm:text-sm text-slate-600">
+              Write with a dark black gel or ballpoint pen on unruled white paper, hold your phone directly parallel above the sheet near a bright window (without using camera flash, which creates glare), crop tightly around the signature, and export as JPEG.
+            </p>
+          </div>
+
         </div>
-      </div>
-    </article> -->
-    <!-- EDUCATIONAL GUIDE & FAQ: EXACT-KB IMAGE REDUCER -->
-<article class="bg-white rounded-2xl border border-slate-200 shadow-xs p-6 sm:p-10 space-y-8 text-slate-700 leading-relaxed">
+      </section>
 
-  <header class="border-b border-slate-100 pb-6 space-y-2">
-    <span class="inline-block px-3 py-1 rounded-full bg-purple-50 text-purple-700 text-xs font-bold uppercase tracking-wider">
-      Complete Portal Upload &amp; Compression Guide
-    </span>
-    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-      How to Compress Photos &amp; Signatures to Exact KB Sizes Without Losing Sharpness
-    </h2>
-    <p class="text-sm sm:text-base text-slate-500">
-      Modern smartphone cameras capture 12 MP to 50 MP photographs that routinely weigh between 3 MB and 8 MB—more than 100 times larger than the strict 20 KB to 50 KB file ceilings enforced by government recruitment boards, scholarship portals, university admissions, and KYC systems.
-    </p>
-  </header>
-
-  <section class="space-y-3">
-    <h3 class="text-xl font-bold text-slate-900">Why Automated Upload Portals Reject Valid Photos</h3>
-    <p>
-      When an online application form rejects an uploaded photograph or scanned signature, the failure almost always stems from one of three server-side validation rules rather than the visual appearance of the image itself:
-    </p>
-    <ul class="list-disc pl-5 space-y-2 text-sm sm:text-base">
-      <li>
-        <strong>Strict Upper and Lower Byte Ceilings:</strong> Unlike social media apps that accept any file size, examination and banking portals enforce narrow acceptance windows—such as <strong>10 KB to 20 KB</strong> for signatures or <strong>20 KB to 50 KB</strong> for passport photographs. A 21 KB file fails the upper check, while a 9 KB file triggers a "corrupt or low-resolution image" error.
-      </li>
-      <li>
-        <strong>Hidden EXIF Metadata Bloat:</strong> Photos captured directly on Android or iOS devices embed GPS coordinates, camera sensor profiles, colour space tables, and miniature preview thumbnails inside the file header. That invisible metadata alone can consume 18 KB to 45 KB before a single pixel of your face is stored, making it mathematically impossible to reach a 15 KB target without stripping metadata first.
-      </li>
-      <li>
-        <strong>Uncompressed PNG vs. Lossy JPEG Encoding:</strong> Saving a cropped passport photo as a <code>.png</code> file preserves every pixel losslessly, typically producing files above 150 KB even at small resolutions. Converting to standard baseline <code>.jpg</code> / <code>.jpeg</code> allows controlled quantization so facial features remain crisp inside 25 KB to 45 KB.
-      </li>
-    </ul>
-  </section>
-
-  <section class="space-y-4">
-    <h3 class="text-xl font-bold text-slate-900">Quick Reference: Official Photo &amp; Signature Limits for Major Indian Portals</h3>
-    <p class="text-sm sm:text-base">
-      Before compressing your file, verify the exact format, pixel dimensions, and KB range specified in your current notification. While exact rules vary by recruitment cycle, the baseline specifications below cover the most frequently searched portals:
-    </p>
-
-    <div class="overflow-x-auto rounded-xl border border-slate-200">
-      <table class="w-full text-left border-collapse text-xs sm:text-sm">
-        <thead>
-          <tr class="bg-slate-50 border-b border-slate-200 text-slate-900">
-            <th class="py-3 px-4 font-bold">Portal / Exam Board</th>
-            <th class="py-3 px-4 font-bold">Photograph Limit</th>
-            <th class="py-3 px-4 font-bold">Signature Limit</th>
-            <th class="py-3 px-4 font-bold">Key Formatting Rule</th>
-          </tr>
-        </thead>
-        <tbody class="divide-y divide-slate-200">
-          <tr>
-            <td class="py-3 px-4 font-semibold text-slate-900">SSC (CGL, CHSL, GD, MTS)</td>
-            <td class="py-3 px-4">Live capture (or 20–50 KB, 3.5 × 4.5 cm when upload is enabled)</td>
-            <td class="py-3 px-4">10 KB – 20 KB (JPEG, ~6.0 × 2.0 cm)</td>
-            <td class="py-3 px-4">Horizontal dark-ink signature filling ~80% of the box; no tilt or miniature crops.</td>
-          </tr>
-          <tr>
-            <td class="py-3 px-4 font-semibold text-slate-900">UPSC (OTR, CSE, NDA, CDS)</td>
-            <td class="py-3 px-4">20 KB – 300 KB (350×350 px to 1000×1000 px, JPG)</td>
-            <td class="py-3 px-4">20 KB – 300 KB (350×350 px to 1000×1000 px, JPG)</td>
-            <td class="py-3 px-4">Plain white/light background; include name &amp; photo date strip when required by notice.</td>
-          </tr>
-          <tr>
-            <td class="py-3 px-4 font-semibold text-slate-900">IBPS (PO, Clerk, RRB, SO)</td>
-            <td class="py-3 px-4">20 KB – 50 KB (200 × 230 px, JPG)</td>
-            <td class="py-3 px-4">10 KB – 20 KB (140 × 60 px, JPG)</td>
-            <td class="py-3 px-4">Black ink on white paper; avoid all-capital-letter signatures.</td>
-          </tr>
-          <tr>
-            <td class="py-3 px-4 font-semibold text-slate-900">NTA (JEE Main, NEET UG, CUET)</td>
-            <td class="py-3 px-4">10 KB – 200 KB (Passport &amp; 4×6 Postcard, JPG)</td>
-            <td class="py-3 px-4">4 KB – 30 KB (Running hand, JPG)</td>
-            <td class="py-3 px-4">80% face visibility with both ears visible against a clean white background.</td>
-          </tr>
-          <tr>
-            <td class="py-3 px-4 font-semibold text-slate-900">GATE / JAM Technical Portals</td>
-            <td class="py-3 px-4">5 KB – 200 KB (480 × 640 px, 3:4 aspect ratio)</td>
-            <td class="py-3 px-4">3 KB – 150 KB (Aspect ratio ~1:3 to 1:4)</td>
-            <td class="py-3 px-4">High contrast without flash glare or shadows across the face.</td>
-          </tr>
-          <tr>
-            <td class="py-3 px-4 font-semibold text-slate-900">PAN Card (NSDL / UTIITSL)</td>
-            <td class="py-3 px-4">Under 50 KB (200 DPI, 3.5 × 2.5 cm)</td>
-            <td class="py-3 px-4">Under 50 KB (200 DPI, 2.0 × 4.5 cm)</td>
-            <td class="py-3 px-4">24-bit colour JPEG for photo; crisp black-ink scan on unruled white paper for signature.</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <section class="space-y-3">
-    <h3 class="text-xl font-bold text-slate-900">Step-by-Step Workflow to Hit an Exact Target KB Size</h3>
-    <ol class="list-decimal pl-5 space-y-2.5 text-sm sm:text-base">
-      <li>
-        <strong>Crop Tightly Before Compressing:</strong> Excess empty wall around your head or wide white margins around a signature waste precious data bytes. Crop a passport photo to a clean <strong>3.5 × 4.5</strong> vertical frame (head and upper shoulders) and crop a signature to a <strong>3:1</strong> horizontal rectangle before loading it into the tool.
-      </li>
-      <li>
-        <strong>Set Target Pixel Width &amp; Height First:</strong> Shrinking a 4000 × 3000 px phone photo down to <strong>400 × 500 px</strong> (or <strong>300 × 100 px</strong> for signatures) immediately cuts raw pixel count by over 95% without heavy compression artifacts. That allows the JPEG encoder to use a high quality factor (80%–92%) while staying well under 40 KB.
-      </li>
-      <li>
-        <strong>Aim 2 KB to 4 KB Below the Maximum Cap:</strong> Operating systems calculate kilobytes differently: Windows Explorer uses binary kibibytes (<code>1 KiB = 1,024 bytes</code>), whereas many web upload scripts check decimal kilobytes (<code>1 KB = 1,000 bytes</code>). If a portal sets a 50 KB limit, targeting <strong>46 KB</strong> guarantees acceptance under both measurement standards.
-      </li>
-      <li>
-        <strong>Inspect Text &amp; Eye Sharpness at 100% Zoom:</strong> Always check the live preview before downloading. If signature strokes look jagged or grey, increase the pixel width slightly (for example from 250 px to 450 px) and let the binary-search quality engine trim the JPEG quantization rather than over-shrinking dimensions.
-      </li>
-    </ol>
-  </section>
-
-  <section class="space-y-3">
-    <h3 class="text-xl font-bold text-slate-900">How Client-Side Binary Search Compression Protects Your Privacy</h3>
-    <p class="text-sm sm:text-base">
-      Traditional online image compressors upload your personal ID photos, passport scans, and handwritten signatures to remote cloud servers, queue them on shared disks, and send back a compressed copy. Because <strong>SahilWebKit's Exact-KB Image Reducer</strong> runs entirely inside your browser's local HTML5 Canvas memory, zero bytes ever cross the network. The engine executes an automated binary search across JPEG quality levels—testing multiple encoding passes in milliseconds—until it finds the highest visual clarity that fits strictly inside your requested KB ceiling.
-    </p>
-  </section>
-
-  <!-- FAQ SECTION (6 QUESTIONS) -->
-  <section class="border-t border-slate-200 pt-8 space-y-4">
-    <h3 class="text-xl font-bold text-slate-900">Frequently Asked Questions (FAQ)</h3>
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-
-      <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-1.5">
-        <h4 class="font-bold text-sm text-slate-900">1. Why does my compressed PNG file stay larger than my target KB?</h4>
-        <p class="text-xs sm:text-sm text-slate-600">
-          PNG is a lossless format designed for flat graphics and screenshots, so browsers ignore JPEG quality sliders when exporting PNG. Switch the output format to <strong>JPEG (.jpg)</strong> whenever compressing photographs or scanned signatures to hit exact 10 KB–50 KB limits.
-        </p>
-      </div>
-
-      <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-1.5">
-        <h4 class="font-bold text-sm text-slate-900">2. What should I do if my signature drops below the 10 KB minimum limit?</h4>
-        <p class="text-xs sm:text-sm text-slate-600">
-          A signature on a plain white background compresses very efficiently. If the output falls under 10 KB (for example 6 KB), increase the output pixel dimensions (such as <strong>600 × 200 px</strong>) and set your target ceiling to <strong>18 KB</strong> so the encoder keeps maximum quality.
-        </p>
-      </div>
-
-      <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-1.5">
-        <h4 class="font-bold text-sm text-slate-900">3. How do I convert centimetre (cm) dimensions into pixels at 300 DPI?</h4>
-        <p class="text-xs sm:text-sm text-slate-600">
-          Multiply centimetres by <code>118.11</code> to get exact 300 DPI pixels. For example, a <strong>3.5 cm × 4.5 cm</strong> passport photo equals <strong>413 × 531 pixels</strong>, while a <strong>6.0 cm × 2.0 cm</strong> signature equals <strong>709 × 236 pixels</strong>.
-        </p>
-      </div>
-
-      <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-1.5">
-        <h4 class="font-bold text-sm text-slate-900">4. Are my passport photos or signatures uploaded to any server?</h4>
-        <p class="text-xs sm:text-sm text-slate-600">
-          No. Every pixel resize, Canvas redraw, EXIF metadata strip, and JPEG compression pass executes 100% locally in your device RAM. You can even disconnect your internet after loading the page and compress images offline.
-        </p>
-      </div>
-
-      <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-1.5">
-        <h4 class="font-bold text-sm text-slate-900">5. Why does a portal still reject my photo even when the KB size is right?</h4>
-        <p class="text-xs sm:text-sm text-slate-600">
-          Check the filename and aspect ratio: avoid spaces or special characters in the filename (rename it simply to <code>photo.jpg</code> or <code>signature.jpg</code>), and ensure the width-to-height orientation matches what the form requests.
-        </p>
-      </div>
-
-      <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-1.5">
-        <h4 class="font-bold text-sm text-slate-900">6. How can I make a phone-captured signature look clean like a flatbed scan?</h4>
-        <p class="text-xs sm:text-sm text-slate-600">
-          Write with a dark black gel or ballpoint pen on unruled white paper, hold your phone directly parallel above the sheet near a bright window (without using camera flash, which creates glare), crop tightly around the signature, and export as JPEG.
-        </p>
-      </div>
-
-    </div>
-  </section>
-
-</article>
-
+    </article>
 
   </main>
 
   <!-- ===================================================================== -->
-  <!-- FOOTER WITH ADSENSE COMPLIANCE LINKS                                  -->
+  <!-- FOOTER (Exact SahilWebKit Style + Centered "All Rights Reserved")     -->
   <!-- ===================================================================== -->
-  <footer class="bg-white border-t border-slate-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-        <div>
-          <a href="/" class="font-extrabold text-base text-slate-900">Sahil<span class="text-indigo-600">WebKit</span></a>
-          <p class="text-xs text-slate-500 mt-1 max-w-md">
-            Fast, privacy-first online calculators and local browser file utilities. Zero server uploads, zero registration required.
-          </p>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-4 sm:gap-6 text-xs font-semibold text-slate-600">
-         <a href="/privacy-policy">Privacy Policy</a>
-        <a href="/contact">Contact</a>
-          <button type="button" onclick="openLegalModal('disclaimer')" class="hover:text-indigo-600 transition">Disclaimer</button>
-        <a href="/about">About Us</a>
-        </div>
-          <div class="mt-6 pt-4 border-t border-slate-100 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-600">
-        <span class="font-bold text-slate-900">All Tools:</span>
-        <a href="/" class="hover:text-indigo-600 transition">Solar &amp; Battery Calculator</a>
-        <a href="/saas-calculator" class="hover:text-indigo-600 transition">SaaS Churn &amp; LTV Calculator</a>
-        <a href="/ev-charging-calculator" class="hover:text-indigo-600 transition">EV Charging Savings</a>
-        <a href="/image-kb-reducer" class="hover:text-indigo-600 transition">Exact-KB Image Reducer</a>
-        <a href="/pdf-merger" class="hover:text-indigo-600 transition">PDF Merger</a>
-        <a href="/image-to-pdf" class="hover:text-indigo-600 transition">Images to PDF</a>
-          </div>
+  <footer class="bg-white border-t border-slate-200 mt-12">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+      <div>
+        <a href="/" class="font-extrabold text-xl tracking-tight text-slate-900">Sahil<span class="text-indigo-600">WebKit</span></a>
+        <p class="text-xs sm:text-sm text-slate-500 mt-1.5">
+          Fast, privacy-first online calculators and local browser file utilities. Zero server uploads, zero registration required.
+        </p>
       </div>
 
-      <div class="mt-6 pt-6 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-400">
-        <p>© 2026 SahilWebKit. All rights reserved.</p>
-        <p>100% Client-Side Execution · Your images and documents never leave your browser.</p>
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm font-semibold text-slate-700">
+        <a href="/privacy-policy" class="hover:text-indigo-600 transition">Privacy Policy</a>
+        <a href="/contact" class="hover:text-indigo-600 transition">Contact</a>
+        <a href="/about" class="hover:text-indigo-600 transition">About Us</a>
+        <a href="/disclaimer" class="hover:text-indigo-600 transition">Disclaimer</a>
+      </div>
+
+      <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm text-slate-600">
+        <span class="font-bold text-slate-900">All Tools:</span>
+        <a href="/photo-name-date" class="hover:text-indigo-600 transition">Add Name &amp; Date on Photo</a>
+        <a href="/solar-calculator" class="hover:text-indigo-600 transition">Solar &amp; Battery Calculator</a>
+        <a href="/saas-calculator" class="hover:text-indigo-600 transition">SaaS Churn &amp; LTV Calculator</a>
+        <a href="/ev-charging-calculator" class="hover:text-indigo-600 transition">EV Charging Savings</a>
+        <a href="/image-kb-reducer" class="font-semibold text-purple-700">Exact-KB Image Reducer</a>
+        <a href="/pdf-merger" class="hover:text-indigo-600 transition">PDF Merger</a>
+        <a href="/image-to-pdf" class="hover:text-indigo-600 transition">Images to PDF</a>
+        <a href="/emi-calculator" class="hover:text-indigo-600 transition">EMI &amp; Loan Prepayment</a>
+      </div>
+
+      <div class="pt-4 border-t border-slate-100 text-center text-xs text-slate-400 space-y-1">
+        <p>&copy; 2026 SahilWebKit. All rights reserved.</p>
+        <p>100% Client-Side Execution &middot; Your images and documents never leave your browser.</p>
       </div>
     </div>
   </footer>
 
-  <!-- ===================================================================== -->
-  <!-- LEGAL & ADSENSE COMPLIANCE MODAL                                      -->
-  <!-- ===================================================================== -->
-  <div id="legal-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="bg-white rounded-2xl max-w-xl w-full p-6 sm:p-7 shadow-2xl border border-slate-200 max-h-[85vh] overflow-y-auto">
-      <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
-        <h3 id="modal-title" class="text-lg font-bold text-slate-900">Information</h3>
-        <button type="button" onclick="closeLegalModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100" aria-label="Close modal">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
-      </div>
-      <div id="modal-body" class="text-sm text-slate-600 space-y-3 leading-relaxed"></div>
-      <div class="mt-6 pt-4 border-t border-slate-100 flex justify-end">
-        <button type="button" onclick="closeLegalModal()" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800">Close</button>
-      </div>
-    </div>
-  </div>
-
   <script>
-    // =========================================================================
-    // CLIENT-SIDE EXACT-KB IMAGE COMPRESSOR ENGINE (HTML5 CANVAS)
-    // =========================================================================
-    const imgState = {
-      file: null,
-      imageObj: null,
-      origUrl: null,
-      compressedBlob: null,
-      compressedUrl: null,
-      outputFilename: 'compressed-image.jpg'
-    };
+    let sourceImage = null;
+    let sourceFile = null;
+    let compressedBlob = null;
+    let compressedUrl = null;
 
-    function formatBytes(bytes) {
-      if (!bytes || bytes <= 0) return '0 KB';
-      if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
-      return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
-    }
+    const el = (id) => document.getElementById(id);
 
-    function showToast(msg) {
-      const toast = document.getElementById('toast');
-      document.getElementById('toast-msg').textContent = msg;
-      toast.classList.remove('hidden');
-      toast.classList.add('flex');
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => {
-        toast.classList.add('hidden');
-        toast.classList.remove('flex');
-      }, 2800);
+    function toggleNavDrawer(open) {
+      const drawer = el('nav-drawer');
+      const backdrop = el('drawer-backdrop');
+      if (open) {
+        backdrop.classList.remove('hidden');
+        drawer.classList.remove('-translate-x-full');
+      } else {
+        drawer.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
     }
 
     function copyPageUrl() {
@@ -737,338 +587,202 @@
       tempInput.select();
       try {
         document.execCommand('copy');
-        showToast('Tool link copied to clipboard!');
-      } catch (err) {
-        showToast('Copy the URL from your browser address bar.');
-      }
+        const toast = el('toast');
+        el('toast-msg').textContent = 'Image KB Reducer link copied!';
+        toast.classList.remove('hidden');
+        toast.classList.add('flex');
+        setTimeout(() => {
+          toast.classList.add('hidden');
+          toast.classList.remove('flex');
+        }, 2500);
+      } catch (e) {}
       document.body.removeChild(tempInput);
     }
 
-    function setTargetKb(kb) {
-      document.getElementById('img-target-kb').value = kb;
-      document.querySelectorAll('.kb-preset').forEach(btn => {
-        const isMatch = parseInt(btn.textContent, 10) === kb;
-        btn.className = isMatch
-          ? 'kb-preset py-2 px-2 rounded-xl text-xs font-semibold border border-indigo-500 bg-indigo-50 text-indigo-700 transition'
-          : 'kb-preset py-2 px-2 rounded-xl text-xs font-semibold border border-slate-200 bg-slate-50 hover:bg-indigo-50 hover:border-indigo-300 text-slate-700 transition';
-      });
-      if (imgState.imageObj) compressCurrentImage();
+    function applyKbPreset(kb, w, h) {
+      el('target-kb').value = kb;
+      el('resize-width').value = w;
+      el('resize-height').value = h;
+      el('output-format').value = 'image/jpeg';
+      if (sourceImage) runCompression();
     }
 
-    function handleImageUpload(file) {
-      if (!file) return;
-      if (!file.type.startsWith('image/')) {
-        showToast('Please select a valid JPG, PNG, or WebP image file.');
-        return;
+    function resetReducer() {
+      sourceImage = null;
+      sourceFile = null;
+      compressedBlob = null;
+      if (compressedUrl) {
+        URL.revokeObjectURL(compressedUrl);
+        compressedUrl = null;
       }
+      el('img-file-input').value = '';
+      el('dropzone-title').textContent = 'Tap to select Photo or Signature (JPG, PNG, WebP)';
+      el('dropzone-sub').textContent = '100% local browser execution · Zero server uploads';
+      el('target-kb').value = 45;
+      el('resize-width').value = '';
+      el('resize-height').value = '';
+      el('output-format').value = 'image/jpeg';
+      el('stat-orig-kb').textContent = '—';
+      el('stat-orig-dims').textContent = '—';
+      el('stat-new-kb').textContent = '—';
+      el('stat-new-dims').textContent = '—';
+      el('output-preview').classList.add('hidden');
+      el('preview-placeholder').classList.remove('hidden');
+      el('status-badge').textContent = 'Waiting for image';
+      el('status-badge').className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600';
+      el('btn-compress').disabled = true;
+      el('btn-download').disabled = true;
+      el('btn-download-label').textContent = 'Download Compressed Image';
+    }
 
-      imgState.file = file;
-      if (imgState.origUrl) URL.revokeObjectURL(imgState.origUrl);
-      imgState.origUrl = URL.createObjectURL(file);
-
+    function loadSourceFile(file) {
+      if (!file || !file.type.startsWith('image/')) return;
+      sourceFile = file;
       const img = new Image();
       img.onload = () => {
-        imgState.imageObj = img;
-        document.getElementById('img-orig-size').textContent = formatBytes(file.size);
-        document.getElementById('img-orig-dim').textContent = `${img.naturalWidth} × ${img.naturalHeight} px`;
-
-        const prevOrig = document.getElementById('img-preview-orig');
-        prevOrig.src = imgState.origUrl;
-        prevOrig.classList.remove('hidden');
-        document.getElementById('img-placeholder-orig').classList.add('hidden');
-
-        compressCurrentImage();
+        sourceImage = img;
+        el('dropzone-title').textContent = file.name;
+        el('dropzone-sub').textContent = `Loaded (${(file.size / 1024).toFixed(1)} KB · ${img.naturalWidth}×${img.naturalHeight} px)`;
+        el('stat-orig-kb').textContent = `${(file.size / 1024).toFixed(1)} KB`;
+        el('stat-orig-dims').textContent = `${img.naturalWidth} × ${img.naturalHeight} px`;
+        el('btn-compress').disabled = false;
+        runCompression();
       };
-      img.onerror = () => {
-        showToast('Unable to decode image. Please try another file.');
-      };
-      img.src = imgState.origUrl;
+      img.src = URL.createObjectURL(file);
     }
 
-    function canvasToBlobAsync(canvas, mimeType, quality) {
-      return new Promise(resolve => {
-        canvas.toBlob(blob => resolve(blob), mimeType, quality);
-      });
+    function canvasToBlobAsync(canvas, mime, quality) {
+      return new Promise((resolve) => canvas.toBlob(resolve, mime, quality));
     }
 
-    async function compressCurrentImage() {
-      if (!imgState.imageObj || !imgState.file) return;
+    async function runCompression() {
+      if (!sourceImage) return;
 
-      const targetKb = Math.max(5, parseFloat(document.getElementById('img-target-kb').value) || 100);
-      const targetBytes = targetKb * 1024;
-      const mimeType = document.getElementById('img-format').value;
-      const maxDim = parseInt(document.getElementById('img-max-dim').value, 10) || 0;
+      const targetKB = Math.max(2, parseFloat(el('target-kb').value) || 45);
+      const targetBytes = targetKB * 1024;
+      const mime = el('output-format').value;
 
-      const statusBadge = document.getElementById('img-status-badge');
-      statusBadge.textContent = 'Compressing...';
-      statusBadge.className = 'px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800';
-
-      let width = imgState.imageObj.naturalWidth;
-      let height = imgState.imageObj.naturalHeight;
-
-      if (maxDim > 0 && (width > maxDim || height > maxDim)) {
-        const ratio = Math.min(maxDim / width, maxDim / height);
-        width = Math.max(1, Math.round(width * ratio));
-        height = Math.max(1, Math.round(height * ratio));
-      }
+      let outW = parseInt(el('resize-width').value, 10) || sourceImage.naturalWidth;
+      let outH = parseInt(el('resize-height').value, 10) || Math.round(outW * (sourceImage.naturalHeight / sourceImage.naturalWidth));
 
       const canvas = document.createElement('canvas');
+      canvas.width = outW;
+      canvas.height = outH;
       const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, outW, outH);
+      ctx.drawImage(sourceImage, 0, 0, outW, outH);
 
-      const drawScaled = (w, h) => {
-        canvas.width = w;
-        canvas.height = h;
-        if (mimeType === 'image/jpeg') {
-          ctx.fillStyle = '#ffffff';
-          ctx.fillRect(0, 0, w, h);
-        } else {
-          ctx.clearRect(0, 0, w, h);
-        }
-        ctx.drawImage(imgState.imageObj, 0, 0, w, h);
-      };
+      let finalBlob = null;
 
-      drawScaled(width, height);
-
-      let bestBlob = null;
-      let usedQualityLabel = 'Lossless';
-
-      if (mimeType === 'image/png') {
-        // PNG is lossless; scale dimensions down iteratively if over targetBytes
-        bestBlob = await canvasToBlobAsync(canvas, 'image/png');
-        let scaleAttempts = 0;
-        while (bestBlob && bestBlob.size > targetBytes && scaleAttempts < 12 && width > 48 && height > 48) {
-          width = Math.round(width * 0.82);
-          height = Math.round(height * 0.82);
-          drawScaled(width, height);
-          bestBlob = await canvasToBlobAsync(canvas, 'image/png');
-          scaleAttempts++;
-        }
-        usedQualityLabel = 'PNG Auto-Scale';
+      if (mime === 'image/png') {
+        finalBlob = await canvasToBlobAsync(canvas, 'image/png', 1.0);
       } else {
-        // Binary search quality between 0.05 and 0.96 to maximize clarity under targetBytes
-        let low = 0.05;
-        let high = 0.96;
-        let bestQ = 0.5;
-
-        for (let i = 0; i < 9; i++) {
+        // Binary search across quality 0.04 to 0.98
+        let low = 0.04, high = 0.98, bestBlob = null;
+        for (let i = 0; i < 11; i++) {
           const mid = (low + high) / 2;
-          const candidate = await canvasToBlobAsync(canvas, mimeType, mid);
-          if (!candidate) break;
-
-          if (candidate.size <= targetBytes) {
-            bestBlob = candidate;
-            bestQ = mid;
+          const blob = await canvasToBlobAsync(canvas, mime, mid);
+          if (blob.size <= targetBytes) {
+            bestBlob = blob;
             low = mid;
           } else {
             high = mid;
           }
         }
+        finalBlob = bestBlob || await canvasToBlobAsync(canvas, mime, 0.04);
 
-        // If minimum quality still exceeds very tight targets (e.g., 20 KB), downscale dimensions & retry
-        let downscaleTries = 0;
-        while (!bestBlob && downscaleTries < 8 && width > 64 && height > 64) {
-          width = Math.round(width * 0.78);
-          height = Math.round(height * 0.78);
-          drawScaled(width, height);
-
-          let subLow = 0.05;
-          let subHigh = 0.85;
-          for (let j = 0; j < 6; j++) {
-            const subMid = (subLow + subHigh) / 2;
-            const candidate = await canvasToBlobAsync(canvas, mimeType, subMid);
-            if (candidate && candidate.size <= targetBytes) {
-              bestBlob = candidate;
-              bestQ = subMid;
-              subLow = subMid;
-            } else {
-              subHigh = subMid;
-            }
-          }
-          downscaleTries++;
+        // If still over targetKB at minimum quality, scale dimensions down gently until <= targetBytes
+        let scaleFactor = 0.9;
+        while (finalBlob.size > targetBytes && outW > 60 && scaleFactor >= 0.3) {
+          const sw = Math.max(60, Math.round(outW * scaleFactor));
+          const sh = Math.max(60, Math.round(outH * scaleFactor));
+          const sc = document.createElement('canvas');
+          sc.width = sw;
+          sc.height = sh;
+          const sctx = sc.getContext('2d');
+          sctx.fillStyle = '#ffffff';
+          sctx.fillRect(0, 0, sw, sh);
+          sctx.drawImage(sourceImage, 0, 0, sw, sh);
+          finalBlob = await canvasToBlobAsync(sc, mime, 0.72);
+          outW = sw;
+          outH = sh;
+          scaleFactor -= 0.1;
         }
-
-        if (!bestBlob) {
-          bestBlob = await canvasToBlobAsync(canvas, mimeType, 0.08);
-          bestQ = 0.08;
-        }
-        usedQualityLabel = `Quality ${Math.round(bestQ * 100)}%`;
       }
 
-      if (!bestBlob) return;
+      compressedBlob = finalBlob;
+      if (compressedUrl) URL.revokeObjectURL(compressedUrl);
+      compressedUrl = URL.createObjectURL(finalBlob);
 
-      imgState.compressedBlob = bestBlob;
-      if (imgState.compressedUrl) URL.revokeObjectURL(imgState.compressedUrl);
-      imgState.compressedUrl = URL.createObjectURL(bestBlob);
+      const finalKB = (finalBlob.size / 1024).toFixed(1);
+      el('stat-new-kb').textContent = `${finalKB} KB`;
+      el('stat-new-dims').textContent = `${outW} × ${outH} px`;
 
-      const ext = mimeType === 'image/webp' ? 'webp' : (mimeType === 'image/png' ? 'png' : 'jpg');
-      const baseName = imgState.file.name.replace(/\.[^/.]+$/, '');
-      const finalKbRounded = Math.max(1, Math.round(bestBlob.size / 1024));
-      imgState.outputFilename = `${baseName}-${finalKbRounded}kb.${ext}`;
+      const prevImg = el('output-preview');
+      prevImg.src = compressedUrl;
+      prevImg.classList.remove('hidden');
+      el('preview-placeholder').classList.add('hidden');
 
-      const savedPct = Math.max(0, ((imgState.file.size - bestBlob.size) / imgState.file.size) * 100);
+      el('status-badge').textContent = finalBlob.size <= targetBytes ? `Target Hit (${finalKB} KB)` : `${finalKB} KB Output`;
+      el('status-badge').className = finalBlob.size <= targetBytes
+        ? 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800'
+        : 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800';
 
-      document.getElementById('img-new-size').textContent = formatBytes(bestBlob.size);
-      document.getElementById('img-new-dim').textContent = `${width} × ${height} px`;
-      document.getElementById('img-saved-pct').textContent = `${savedPct.toFixed(0)}%`;
-      document.getElementById('img-quality-used').textContent = usedQualityLabel;
-
-      const prevNew = document.getElementById('img-preview-new');
-      prevNew.src = imgState.compressedUrl;
-      prevNew.classList.remove('hidden');
-      document.getElementById('img-placeholder-new').classList.add('hidden');
-
-      if (bestBlob.size <= targetBytes) {
-        statusBadge.textContent = `Ready · Under ${targetKb} KB`;
-        statusBadge.className = 'px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800';
-      } else {
-        statusBadge.textContent = 'Min size reached';
-        statusBadge.className = 'px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800';
-      }
-
-      const fileBar = document.getElementById('output-filename-bar');
-      fileBar.classList.remove('hidden');
-      fileBar.classList.add('flex');
-      document.getElementById('output-filename-text').textContent = imgState.outputFilename;
-
-      const dlBtn = document.getElementById('btn-download-img');
-      dlBtn.disabled = false;
-      document.getElementById('btn-download-img-label').textContent = `Download (${formatBytes(bestBlob.size)})`;
+      el('btn-download').disabled = false;
+      el('btn-download-label').textContent = `Download (${finalKB} KB)`;
     }
 
     function downloadCompressedImage() {
-      if (!imgState.compressedUrl) return;
+      if (!compressedUrl || !compressedBlob) return;
+      const mime = el('output-format').value;
+      const ext = mime === 'image/png' ? 'png' : (mime === 'image/webp' ? 'webp' : 'jpg');
+      const baseName = (sourceFile?.name || 'compressed-image').replace(/\.[^/.]+$/, '');
       const a = document.createElement('a');
-      a.href = imgState.compressedUrl;
-      a.download = imgState.outputFilename;
+      a.href = compressedUrl;
+      a.download = `${baseName}-sahilwebkit.${ext}`;
       document.body.appendChild(a);
       a.click();
-      document.body.removeChild(a);
-      showToast(`Downloaded ${imgState.outputFilename}`);
+      a.remove();
     }
 
-    function resetImageTool() {
-      if (imgState.origUrl) URL.revokeObjectURL(imgState.origUrl);
-      if (imgState.compressedUrl) URL.revokeObjectURL(imgState.compressedUrl);
+    el('img-file-input').addEventListener('change', (e) => {
+      if (e.target.files?.[0]) loadSourceFile(e.target.files[0]);
+    });
 
-      imgState.file = null;
-      imgState.imageObj = null;
-      imgState.origUrl = null;
-      imgState.compressedBlob = null;
-      imgState.compressedUrl = null;
-
-      document.getElementById('img-file-input').value = '';
-      document.getElementById('img-format').value = 'image/jpeg';
-      document.getElementById('img-max-dim').value = '0';
-      setTargetKb(100);
-
-      document.getElementById('img-orig-size').textContent = '—';
-      document.getElementById('img-orig-dim').textContent = '—';
-      document.getElementById('img-new-size').textContent = '—';
-      document.getElementById('img-new-dim').textContent = '—';
-      document.getElementById('img-saved-pct').textContent = '—';
-      document.getElementById('img-quality-used').textContent = 'Binary search';
-
-      document.getElementById('img-preview-orig').classList.add('hidden');
-      document.getElementById('img-placeholder-orig').classList.remove('hidden');
-      document.getElementById('img-preview-new').classList.add('hidden');
-      document.getElementById('img-placeholder-new').classList.remove('hidden');
-
-      const fileBar = document.getElementById('output-filename-bar');
-      fileBar.classList.add('hidden');
-      fileBar.classList.remove('flex');
-
-      const statusBadge = document.getElementById('img-status-badge');
-      statusBadge.textContent = 'Waiting for image';
-      statusBadge.className = 'px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600';
-
-      const dlBtn = document.getElementById('btn-download-img');
-      dlBtn.disabled = true;
-      document.getElementById('btn-download-img-label').textContent = 'Download Compressed Image';
-    }
-
-    // =========================================================================
-    // LEGAL & ADSENSE COMPLIANCE MODALS
-    // =========================================================================
-    const LEGAL_PAGES = {
-      about: {
-        title: 'About SahilWebKit',
-        html: `
-          <p><strong>SahilWebKit</strong> is a privacy-focused collection of engineering calculators and local file processing tools built for speed, accuracy, and everyday reliability.</p>
-          <p>Unlike legacy online converters that upload your personal photos and documents to remote servers, every file tool on SahilWebKit runs 100% locally inside your web browser.</p>
-        `
-      },
-      privacy: {
-        title: 'Privacy Policy & Cookie Disclosure',
-        html: `
-          <p><strong>1. Zero-Upload File Guarantee:</strong> All images compressed or resized on SahilWebKit are processed strictly inside your browser's local memory via the HTML5 Canvas API. We never upload, store, inspect, or transmit your files to any server.</p>
-          <p><strong>2. Google AdSense &amp; Advertising Cookies:</strong> To keep all tools free, SahilWebKit displays advertisements served by Google AdSense. Third-party vendors, including Google, use cookies (such as the DoubleClick/DART cookie) to serve ads based on a user's prior visits to this website or other websites on the internet.</p>
-          <p><strong>3. Opting Out of Personalized Ads:</strong> Users may opt out of personalized advertising by visiting <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer" class="text-indigo-600 underline">Google Ads Settings</a> or <a href="https://www.aboutads.info" target="_blank" rel="noopener noreferrer" class="text-indigo-600 underline">www.aboutads.info</a>.</p>
-        `
-      },
-      disclaimer: {
-        title: 'Tool & Portal Compliance Disclaimer',
-        html: `
-          <p><strong>Portal Submission Verification:</strong> While SahilWebKit optimizes image dimensions and file sizes to meet strict KB ceilings, government, immigration, and examination portals also enforce specific background color, facial centering, and DPI rules. Always verify your final downloaded photo against the official instructions of your target portal before submitting.</p>
-        `
-      },
-      contact: {
-        title: 'Contact SahilWebKit',
-        html: `
-          <p>Have a question, bug report, or tool suggestion? Reach out to our team:</p>
-          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-1.5 text-xs sm:text-sm">
-            <p><strong>Support &amp; Inquiries:</strong> support@sahilwebkit.com</p>
-            <p><strong>Website:</strong> https://sahilwebkit.com</p>
-            <p><strong>Typical Response Time:</strong> 1–2 business days.</p>
-          </div>
-        `
+    el('resize-width').addEventListener('input', () => {
+      if (el('lock-aspect').checked && sourceImage) {
+        const w = parseInt(el('resize-width').value, 10);
+        if (w > 0) {
+          el('resize-height').value = Math.round(w * (sourceImage.naturalHeight / sourceImage.naturalWidth));
+        }
       }
-    };
+      if (sourceImage) runCompression();
+    });
 
-    function openLegalModal(key) {
-      const data = LEGAL_PAGES[key];
-      if (!data) return;
-      document.getElementById('modal-title').textContent = data.title;
-      document.getElementById('modal-body').innerHTML = data.html;
-      const modal = document.getElementById('legal-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
+    ['target-kb', 'output-format', 'resize-height'].forEach(id => {
+      el(id).addEventListener('input', () => { if (sourceImage) runCompression(); });
+      el(id).addEventListener('change', () => { if (sourceImage) runCompression(); });
+    });
 
-    function closeLegalModal() {
-      const modal = document.getElementById('legal-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    // =========================================================================
-    // INITIALIZE DRAG-AND-DROP ON WINDOW LOAD
-    // =========================================================================
-    window.onload = function () {
-      const zone = document.getElementById('img-dropzone');
-      if (!zone) return;
-
+    window.addEventListener('DOMContentLoaded', () => {
+      const zone = el('img-dropzone');
       ['dragenter', 'dragover'].forEach(evt => {
         zone.addEventListener(evt, e => {
           e.preventDefault();
-          e.stopPropagation();
-          zone.classList.add('border-indigo-500', 'bg-indigo-50/50');
+          zone.classList.add('border-purple-500', 'bg-purple-50/40');
         });
       });
-
       ['dragleave', 'drop'].forEach(evt => {
         zone.addEventListener(evt, e => {
           e.preventDefault();
-          e.stopPropagation();
-          zone.classList.remove('border-indigo-500', 'bg-indigo-50/50');
+          zone.classList.remove('border-purple-500', 'bg-purple-50/40');
         });
       });
-
       zone.addEventListener('drop', e => {
-        if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length > 0) {
-          handleImageUpload(e.dataTransfer.files[0]);
-        }
+        if (e.dataTransfer?.files?.[0]) loadSourceFile(e.dataTransfer.files[0]);
       });
-    };
+    });
   </script>
 </body>
-</html>
+                </html>
