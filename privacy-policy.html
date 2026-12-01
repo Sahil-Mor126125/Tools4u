@@ -4,8 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Privacy Policy &amp; Cookie Disclosure | SahilWebKit</title>
-  <meta name="description" content="Privacy Policy for SahilWebKit (sahilwebkit.com). Learn how our local browser tools process files offline without server uploads and how Google AdSense advertising cookies work." />
+  <meta name="description" content="Official Privacy Policy for SahilWebKit (sahilwebkit.com) operated by Sahil Mor Shab. Learn about our 100% client-side zero-upload data policy, Google AdSense cookies, DART disclosure, GDPR &amp; CCPA privacy rights." />
+  <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://sahilwebkit.com/privacy-policy" />
+
+  <!-- Open Graph Metadata -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SahilWebKit" />
+  <meta property="og:title" content="Privacy Policy &amp; Cookie Disclosure | SahilWebKit" />
+  <meta property="og:description" content="How SahilWebKit protects your files with 100% browser-local execution and complies with Google AdSense, GDPR, and CCPA privacy standards." />
+  <meta property="og:url" content="https://sahilwebkit.com/privacy-policy" />
+
+  <!-- Fonts & Tailwind CSS -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -14,26 +24,128 @@
     tailwind.config = {
       theme: {
         extend: {
-          fontFamily: { sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'] }
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          }
         }
       }
-    }
+    };
   </script>
-  <style>
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-  </style>
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5221282541425699"
-       crossorigin="anonymous"></script>
-</head>
-<body class="bg-slate-50 text-slate-900 font-sans antialiased flex flex-col min-h-screen">
 
-  <!-- HEADER -->
+  <!-- JSON-LD Structured Data: WebPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Privacy Policy - SahilWebKit",
+    "url": "https://sahilwebkit.com/privacy-policy",
+    "dateModified": "2026-12-01",
+    "publisher": {
+      "@type": "Organization",
+      "name": "SahilWebKit",
+      "url": "https://sahilwebkit.com/"
+    }
+  }
+  </script>
+
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5221282541425699"
+     crossorigin="anonymous"></script>
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/favicon.png" />
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-indigo-100 selection:text-indigo-900 flex flex-col min-h-screen">
+
+  <!-- ===================================================================== -->
+  <!-- SLIDE-OUT THREE-LINE NAVIGATION DRAWER                                -->
+  <!-- ===================================================================== -->
+  <div id="drawer-backdrop" onclick="toggleNavDrawer(false)" class="fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-xs hidden transition-opacity"></div>
+  <aside id="nav-drawer" aria-label="All Tools and Site Navigation" class="fixed top-0 left-0 bottom-0 z-50 w-80 max-w-[85vw] bg-white border-r border-slate-200 shadow-2xl transform -translate-x-full transition-transform duration-200 ease-out flex flex-col">
+    <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-600 to-emerald-600 flex items-center justify-center text-white font-extrabold text-xs shadow-xs">SW</div>
+        <span class="font-extrabold text-base tracking-tight text-slate-900">Sahil<span class="text-indigo-600">WebKit</span></span>
+      </a>
+      <button type="button" onclick="toggleNavDrawer(false)" aria-label="Close navigation menu" class="p-2 rounded-xl text-slate-500 hover:bg-slate-100 hover:text-slate-900">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <nav class="flex-1 overflow-y-auto px-4 py-5 space-y-6 text-sm">
+      <div>
+        <p class="px-3 mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">File &amp; Photo Studio (4)</p>
+        <div class="space-y-1">
+          <a href="/photo-name-date" class="flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition">
+            <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+            Add Name &amp; Date on Photo
+          </a>
+          <a href="/image-kb-reducer" class="flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition">
+            <span class="w-2 h-2 rounded-full bg-purple-500"></span>
+            Exact-KB Image Reducer
+          </a>
+          <a href="/pdf-merger" class="flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition">
+            <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+            PDF Merger
+          </a>
+          <a href="/image-to-pdf" class="flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition">
+            <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+            Images to PDF
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <p class="px-3 mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">Calculators (4)</p>
+        <div class="space-y-1">
+          <a href="/solar-calculator" class="flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            Solar &amp; LiFePO4 Battery
+          </a>
+          <a href="/ev-charging-calculator" class="flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition">
+            <span class="w-2 h-2 rounded-full bg-sky-500"></span>
+            EV Charging Savings
+          </a>
+          <a href="/saas-calculator" class="flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition">
+            <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
+            SaaS Churn &amp; LTV Metrics
+          </a>
+          <a href="/emi-calculator" class="flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition">
+            <span class="w-2 h-2 rounded-full bg-teal-500"></span>
+            EMI &amp; Loan Prepayment
+          </a>
+        </div>
+      </div>
+
+      <div class="pt-3 border-t border-slate-100">
+        <p class="px-3 mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">About &amp; Legal</p>
+        <div class="space-y-1">
+          <a href="/" class="block px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-slate-100">Home &amp; All Tools</a>
+          <a href="/about" class="block px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-slate-100">About Us</a>
+          <a href="/contact" class="block px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-slate-100">Contact</a>
+          <a href="/privacy-policy" class="block px-3 py-2 rounded-xl bg-indigo-50 text-indigo-700 font-semibold">Privacy Policy</a>
+          <a href="/disclaimer" class="block px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-slate-100">Disclaimer</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="px-4 py-3 border-t border-slate-100 text-[11px] text-slate-500">
+      100% Local Browser Processing
+    </div>
+  </aside>
+
+  <!-- ===================================================================== -->
+  <!-- HEADER WITH THREE-LINE BUTTON + BRAND + UPDATED DATE                  -->
+  <!-- ===================================================================== -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-xs">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3">
-      <div class="flex items-center justify-between gap-3">
-        <a href="/" class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-emerald-600 flex items-center justify-center text-white font-extrabold shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <button type="button" onclick="toggleNavDrawer(true)" aria-label="Open all tools menu" class="p-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100 hover:text-slate-900 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+
+        <a href="/" class="flex items-center gap-2.5 group shrink-0" aria-label="SahilWebKit Home">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 via-indigo-700 to-emerald-600 flex items-center justify-center text-white font-extrabold text-sm shadow-xs group-hover:scale-105 transition-transform">
             SW
           </div>
           <div>
@@ -41,100 +153,147 @@
             <span class="hidden sm:block text-[11px] font-medium text-slate-500 -mt-1">Calculators &amp; Local File Studio</span>
           </div>
         </a>
-        <span class="text-xs font-semibold text-slate-500">Updated: November 2026</span>
       </div>
 
-      <nav aria-label="Primary tools" class="mt-3 pt-2.5 border-t border-slate-100 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-        <a href="/" class="px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 whitespace-nowrap transition">Solar &amp; Battery</a>
-        <a href="/saas-calculator" class="px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 whitespace-nowrap transition">SaaS Metrics</a>
-        <a href="/ev-charging-calculator" class="px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 whitespace-nowrap transition">EV Savings</a>
-        <a href="/image-kb-reducer" class="px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 whitespace-nowrap transition">Image KB Reducer</a>
-        <a href="/pdf-merger" class="px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 whitespace-nowrap transition">PDF Merger</a>
-        <a href="/image-to-pdf" class="px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 whitespace-nowrap transition">Images to PDF</a>
-      </nav>
+      <span class="text-xs font-semibold text-slate-500">Updated: December 2026</span>
     </div>
   </header>
 
-  <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-10">
-    <article class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-10 shadow-xs space-y-6 text-slate-700 leading-relaxed">
-      <div class="border-b border-slate-100 pb-5">
-        <span class="inline-block px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold mb-2">Legal &amp; Data Protection</span>
-        <h1 class="text-3xl font-extrabold text-slate-900">Privacy Policy</h1>
-        <p class="text-sm text-slate-500 mt-1">Effective Date: November 22, 2026 · Website: <strong>https://sahilwebkit.com</strong></p>
-      </div>
+  <!-- ===================================================================== -->
+  <!-- MAIN PRIVACY POLICY CONTENT (FULL ADSENSE, GDPR & CCPA COMPLIANCE)    -->
+  <!-- ===================================================================== -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
+    <article class="bg-white rounded-3xl border border-slate-200 shadow-xs p-6 sm:p-10 space-y-8 text-slate-700 leading-relaxed">
 
-      <section class="space-y-3">
-        <h2 class="text-xl font-bold text-slate-900">1. Overview &amp; Zero-Upload Local Processing</h2>
+      <header class="border-b border-slate-100 pb-6 space-y-2.5">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold uppercase tracking-wider">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          Privacy-First &amp; Google AdSense Compliant Disclosure
+        </span>
+        <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+          Privacy Policy &amp; Cookie Disclosure
+        </h1>
+        <p class="text-xs sm:text-sm text-slate-500">
+          Effective Date: December 1, 2026 &middot; Website: <strong>https://sahilwebkit.com</strong> &middot; Operator: <strong>Sahil Mor Shab</strong>
+        </p>
+      </header>
+
+      <section class="space-y-3 text-sm sm:text-base">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900">1. Overview &amp; Zero-Upload Local Processing Guarantee</h2>
         <p>
-          At <strong>SahilWebKit</strong> (accessible at <a href="https://sahilwebkit.com" class="text-indigo-600 underline">sahilwebkit.com</a>), protecting visitor privacy is our highest priority. Unlike traditional online converters, our document and image utilities—including the <strong>Image KB Reducer</strong>, <strong>PDF Merger</strong>, and <strong>Images to PDF Converter</strong>—execute 100% locally inside your web browser using client-side JavaScript.
+          At <strong>SahilWebKit</strong> (<code>sahilwebkit.com</code>), your personal privacy is foundational to how every tool is engineered. Unlike traditional online document converters that transmit your files to cloud storage servers, all file, photo, and calculator tools on SahilWebKit—including our <strong>Add Name &amp; Date on Photo Studio</strong>, <strong>Exact-KB Image Reducer</strong>, <strong>PDF Merger</strong>, <strong>Images to PDF Converter</strong>, and quantitative engineering/financial calculators—execute <strong>100% locally inside your web browser's memory (RAM)</strong>.
         </p>
         <p>
-          <strong>Your files are never uploaded to, stored on, or viewed by our servers.</strong> All financial and engineering inputs entered into our Solar, SaaS Metrics, and EV Charging calculators stay strictly inside your active browser session.
+          We do <strong>not</strong> upload, store, inspect, log, or transmit your photographs, signatures, PDF documents, or calculator numbers to any backend server. Once you close or refresh your browser tab, all processed files are immediately cleared from your device's temporary memory.
         </p>
       </section>
 
-      <section class="space-y-3">
-        <h2 class="text-xl font-bold text-slate-900">2. Information We Collect</h2>
+      <section class="space-y-3 text-sm sm:text-base">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900">2. Information We Collect &amp; Standard Server Log Files</h2>
         <p>
-          We do not require account registration, passwords, or payment details to use any calculator or file tool on SahilWebKit. We only receive personal information (such as your name and email address) if you voluntarily send us an email via our <a href="/contact" class="text-indigo-600 underline">Contact page</a>, which we use solely to respond to your inquiry.
-        </p>
-        <p>
-          Like standard websites hosted on global edge networks (Cloudflare), basic non-identifying technical logs—such as browser type, device category, referring page, approximate country/region, and timestamp—may be processed automatically to prevent abuse, mitigate DDoS attacks, and monitor site performance.
-        </p>
-      </section>
-
-      <section class="space-y-3">
-        <h2 class="text-xl font-bold text-slate-900">3. Google AdSense &amp; Third-Party Advertising Cookies</h2>
-        <p>
-          To keep all utilities on SahilWebKit free to use, we partner with <strong>Google AdSense</strong> and Google-certified third-party ad networks to display advertisements.
+          SahilWebKit does not require account registration, login credentials, or payment details to use any calculator or file tool.
         </p>
         <ul class="list-disc pl-5 space-y-2">
-          <li>
-            Third-party vendors, including Google, use cookies (such as advertising cookies and local browser storage) to serve ads based on a user's prior visits to <strong>sahilwebkit.com</strong> or other websites on the internet.
-          </li>
-          <li>
-            Google's use of advertising cookies enables it and its partners to serve relevant ads to visitors and measure ad performance and invalid traffic.
-          </li>
-          <li>
-            Users may opt out of personalized advertising at any time by visiting <a href="https://myadcenter.google.com/" target="_blank" rel="noopener noreferrer" class="text-indigo-600 underline">Google Ads Settings (My Ad Center)</a>. Alternatively, you can opt out of third-party vendors' use of cookies for personalized advertising by visiting <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer" class="text-indigo-600 underline">www.aboutads.info</a>.
-          </li>
+          <li><strong>Voluntary Contact Information:</strong> If you email us directly at <strong>support@sahilwebkit.com</strong>, we receive your email address and message contents solely for the purpose of replying to your support inquiry. We never sell or rent email addresses to third parties.</li>
+          <li><strong>Automated Edge &amp; Hosting Logs:</strong> Like standard websites hosted on modern edge networks (Cloudflare Pages), non-personally-identifiable technical metrics—such as anonymized IP routing logs, browser type, device operating system, referring pages, and page timestamps—may be processed automatically to prevent bot abuse, block DDoS traffic, and maintain site reliability.</li>
         </ul>
       </section>
 
-      <section class="space-y-3">
-        <h2 class="text-xl font-bold text-slate-900">4. Regional Privacy Rights (GDPR, UK GDPR &amp; CCPA/CPRA)</h2>
+      <section class="space-y-3 text-sm sm:text-base">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900">3. Google AdSense, Third-Party Cookies &amp; DART Disclosure</h2>
         <p>
-          Visitors located in the European Economic Area (EEA), the United Kingdom, Switzerland, or California have the right to request access to, correction of, or deletion of any personal correspondence shared with us, as well as the right to withdraw or manage cookie consent preferences through our consent notice or browser cookie settings.
+          To keep all calculators and document utilities completely free for students, engineers, and everyday users worldwide, SahilWebKit displays advertisements served by <strong>Google AdSense</strong> (Publisher ID: <code>ca-pub-5221282541425699</code>).
+        </p>
+        <ul class="list-disc pl-5 space-y-2">
+          <li><strong>Use of Advertising Cookies:</strong> Third-party vendors, including Google, use cookies (such as the Google DoubleClick / DART cookie) and web beacons to serve ads based on a user's prior visits to <code>sahilwebkit.com</code> or other websites on the internet.</li>
+          <li><strong>Personalized Advertising:</strong> Google's use of advertising cookies enables it and its partners to serve ads to our visitors based on their browsing activity across sites.</li>
+          <li><strong>How to Opt Out of Personalized Ads:</strong> You may opt out of personalized advertising at any time by visiting <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer" class="text-indigo-600 font-semibold underline">Google Ads Settings (adssettings.google.com)</a>. Alternatively, you can opt out of a third-party vendor's use of cookies for personalized advertising by visiting <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer" class="text-indigo-600 font-semibold underline">www.aboutads.info</a>.</li>
+          <li><strong>Managing Cookies in Your Browser:</strong> You can disable or clear cookies anytime through your browser's privacy settings (Chrome, Safari, Firefox, Edge). Disabling cookies will not stop any local tool on SahilWebKit from working.</li>
+        </ul>
+      </section>
+
+      <section class="space-y-3 text-sm sm:text-base">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900">4. GDPR (EEA/UK) &amp; CCPA/CPRA (California) Privacy Rights</h2>
+        <p>
+          Visitors from the European Economic Area (EEA), the United Kingdom, Switzerland, and California retain full statutory rights regarding personal data:
+        </p>
+        <ul class="list-disc pl-5 space-y-2">
+          <li><strong>Consent Management &amp; Control:</strong> Where required by law, EEA/UK visitors are presented with consent options regarding personalized versus non-personalized advertising cookies before advertising cookies are placed.</li>
+          <li><strong>Right to Access, Rectify, or Delete:</strong> Because SahilWebKit does not maintain user accounts or store uploaded files, we hold no personal files on our servers. If you have previously emailed our support desk and wish to have your correspondence deleted, contact us and we will erase it promptly.</li>
+          <li><strong>No Sale of Personal Information:</strong> SahilWebKit does not sell personal information to data brokers or third parties.</li>
+        </ul>
+      </section>
+
+      <section class="space-y-3 text-sm sm:text-base">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900">5. Children's Information</h2>
+        <p>
+          SahilWebKit is designed for general audiences, students, engineers, and business operators, and does not knowingly collect personally identifiable information from children under the age of 13. If you believe a child has submitted personal contact details via email, please reach out so we can immediately remove the message.
         </p>
       </section>
 
-      <section class="space-y-3">
-        <h2 class="text-xl font-bold text-slate-900">5. Children's Information</h2>
+      <section class="space-y-3 text-sm sm:text-base">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900">6. Changes to This Policy &amp; Contact Information</h2>
         <p>
-          SahilWebKit is designed for general audiences, engineers, students, and business operators, and does not knowingly collect personally identifiable information from children under the age of 13.
+          We may update this Privacy Policy periodically to reflect new website features or regulatory updates. Any revisions will be posted directly on this page with an updated effective date.
+        </p>
+        <p>
+          If you have any questions about this Privacy Policy or wish to exercise your privacy rights, please visit our <a href="/contact" class="text-indigo-600 font-semibold underline">Contact page</a> or email us directly at <strong>support@sahilwebkit.com</strong>.
         </p>
       </section>
 
-      <section class="space-y-3">
-        <h2 class="text-xl font-bold text-slate-900">6. Contact Us Regarding Privacy</h2>
-        <p>
-          If you have any questions about this Privacy Policy or wish to exercise your privacy rights, please reach out via our <a href="/contact" class="text-indigo-600 underline">Contact page</a> or email us directly at <strong>support@sahilwebkit.com</strong>.
-        </p>
-      </section>
     </article>
   </main>
 
-  <!-- FOOTER -->
+  <!-- ===================================================================== -->
+  <!-- FOOTER (Exact SahilWebKit Style + Centered "All Rights Reserved")     -->
+  <!-- ===================================================================== -->
   <footer class="bg-white border-t border-slate-200 mt-12">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-      <div>© 2026 <strong class="text-slate-800">SahilWebKit</strong> · Free Browser Utilities &amp; Engineering Calculators</div>
-      <div class="flex flex-wrap items-center gap-4">
-        <a href="/" class="hover:text-indigo-600">Home</a>
-        <a href="/about" class="hover:text-indigo-600">About Us</a>
-        <a href="/contact" class="hover:text-indigo-600">Contact</a>
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+      <div>
+        <a href="/" class="font-extrabold text-xl tracking-tight text-slate-900">Sahil<span class="text-indigo-600">WebKit</span></a>
+        <p class="text-xs sm:text-sm text-slate-500 mt-1.5">
+          Fast, privacy-first online calculators and local browser file utilities. Zero server uploads, zero registration required.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm font-semibold text-slate-700">
         <a href="/privacy-policy" class="font-bold text-indigo-600">Privacy Policy</a>
+        <a href="/contact" class="hover:text-indigo-600 transition">Contact</a>
+        <a href="/about" class="hover:text-indigo-600 transition">About Us</a>
+        <a href="/disclaimer" class="hover:text-indigo-600 transition">Disclaimer</a>
+      </div>
+
+      <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm text-slate-600">
+        <span class="font-bold text-slate-900">All Tools:</span>
+        <a href="/photo-name-date" class="hover:text-indigo-600 transition">Add Name &amp; Date on Photo</a>
+        <a href="/solar-calculator" class="hover:text-indigo-600 transition">Solar &amp; Battery Calculator</a>
+        <a href="/saas-calculator" class="hover:text-indigo-600 transition">SaaS Churn &amp; LTV Calculator</a>
+        <a href="/ev-charging-calculator" class="hover:text-indigo-600 transition">EV Charging Savings</a>
+        <a href="/image-kb-reducer" class="hover:text-indigo-600 transition">Exact-KB Image Reducer</a>
+        <a href="/pdf-merger" class="hover:text-indigo-600 transition">PDF Merger</a>
+        <a href="/image-to-pdf" class="hover:text-indigo-600 transition">Images to PDF</a>
+        <a href="/emi-calculator" class="hover:text-indigo-600 transition">EMI &amp; Loan Prepayment</a>
+      </div>
+
+      <div class="pt-4 border-t border-slate-100 text-center text-xs text-slate-400 space-y-1">
+        <p>&copy; 2026 SahilWebKit. All rights reserved.</p>
+        <p>100% Client-Side Execution &middot; Your images and documents never leave your browser.</p>
       </div>
     </div>
   </footer>
+
+  <script>
+    function toggleNavDrawer(open) {
+      const drawer = document.getElementById('nav-drawer');
+      const backdrop = document.getElementById('drawer-backdrop');
+      if (open) {
+        backdrop.classList.remove('hidden');
+        drawer.classList.remove('-translate-x-full');
+      } else {
+        drawer.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+    }
+  </script>
 </body>
 </html>
