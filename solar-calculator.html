@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Off-Grid Solar &amp; LiFePO4 Battery Sizing Calculator (₹ / $) | SahilWebKit</title>
+  <meta name="description" content="Calculate exact off-grid solar PV array wattage, 12V/24V/48V LiFePO4 battery bank capacity (Ah &amp; kWh), and MPPT charge controller amperage 100% locally in your browser." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://sahilwebkit.com/solar-calculator" />
+
+  <!-- Open Graph Metadata -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SahilWebKit" />
+  <meta property="og:title" content="Off-Grid Solar &amp; LiFePO4 Battery Sizing Calculator | SahilWebKit" />
+  <meta property="og:description" content="Size your off-grid solar panels, LiFePO4 battery bank, and MPPT controller with engineering formulas, derating factors, and worked examples." />
+  <meta property="og:url" content="https://sahilwebkit.com/solar-calculator" />
+
+  <!-- Fonts & Tailwind CSS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- JSON-LD Structured Data: WebApplication & FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "SahilWebKit Off-Grid Solar & LiFePO4 Battery Sizing Calculator",
+        "url": "https://sahilwebkit.com/solar-calculator",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any (Web Browser)",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "INR"
+        },
+        "description": "Free browser-based off-grid solar PV array, LiFePO4 battery bank (Ah/kWh), and MPPT charge controller sizing calculator."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why does a 100Ah LiFePO4 battery give nearly double the runtime of a 100Ah lead-acid battery?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Lead-acid batteries suffer rapid plate sulfation if discharged below 50% capacity, leaving only ~600 Wh usable. A 12.8V 100Ah LiFePO4 battery safely delivers 85%–90% Depth of Discharge (~1,088–1,152 Wh) with minimal voltage sag under load."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why shouldn't I use a cheap PWM controller with high-voltage solar panels on a 12V/24V LiFePO4 battery?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A PWM controller pulls panel voltage down to battery voltage, wasting 25%–35% of available wattage as heat. An MPPT controller converts excess panel voltage into extra charging current—harvesting up to 30% more watt-hours."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How many Peak Sun Hours should I enter in the calculator?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use 4.5 to 5.5 hours for most sunny regions in India, and 3.5 to 4.0 hours if sizing conservatively for winter fog or monsoon reliability."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5221282541425699"
+     crossorigin="anonymous"></script>
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/favicon.png" />
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-indigo-100 selection:text-indigo-900 flex flex-col min-h-screen">
+
+  <!-- ===================================================================== -->
+  <!-- SLIDE-OUT THREE-LINE NAVIGATION DRAWER                                -->
+  <!-- ===================================================================== -->
+  <div id="drawer-backdrop" onclick="toggleNavDrawer(false)" class="fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-xs hidden transition-opacity"></div>
+  <aside id="nav-drawer" aria-label="All Tools and Site Navigation" class="fixed top-0 left-0 bottom-0 z-50 w-80 max-w-[85vw] bg-white border-r border-slate-200 shadow-2xl transform -translate-x-full transition-transform duration-200 ease-out flex flex-col">
+    <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-600 to-emerald-600 flex items-center justify-center text-white font-extrabold text-xs shadow-xs">SW</div>
+        <span class="font-extrabold text-base tracking-tight text-slate-900">Sahil<span class="text-indigo-600">WebKit</span></span>
+      </a>
+      <button type="button" onclick="toggleNavDrawer(false)" aria-label="Close navigation menu" class="p-2 rounded-xl text-slate-500 hover:bg-slate-100 hover:text-slate-900">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <nav class="flex-1 overflow-y-auto px-4 py-5 space-y-6 text-sm">
+      <div>
+        <p class="px-3 mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">Calculators (4)</p>
+        <div class="space-y-1">
+          <a href="/solar-calculator" class="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-emerald-50 text-emerald-800 font-semibold">
+            <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+            Solar &amp; LiFePO4 Battery
+          </a>
+          <a href="/ev-charging-calculator" class="flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition">
+            <span class="w-2 h-2 rounded-full bg-sky-500"></span>
+            EV Charging Savings
+          </a>
+          <a href="/saas-calculator" class="flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition">
+            <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
+            SaaS Churn &amp; LTV Metrics
+          </a>
+          <a href="/emi-calculator" class="flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition">
+            <span class="w-2 h-2 rounded-full bg-teal-500"></span>
+            EMI &amp; Loan Prepayment
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <p class="px-3 mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">File &amp; Photo Studio (4)</p>
+        <div class="space-y-1">
+          <a href="/photo-name-date" class="flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition">
+            <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+            Add Name &amp; Date on Photo
+          </a>
+          <a href="/image-kb-reducer" class="flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition">
+            <span class="w-2 h-2 rounded-full bg-purple-500"></span>
+            Exact-KB Image Reducer
+          </a>
+          <a href="/pdf-merger" class="flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition">
+            <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+            PDF Merger
+          </a>
+          <a href="/image-to-pdf" class="flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition">
+            <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+            Images to PDF
+          </a>
+        </div>
+      </div>
+
+      <div class="pt-3 border-t border-slate-100">
+        <p class="px-3 mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">About &amp; Legal</p>
+        <div class="space-y-1">
+          <a href="/" class="block px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-slate-100">Home &amp; All Tools</a>
+          <a href="/about" class="block px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-slate-100">About Us</a>
+          <a href="/contact" class="block px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-slate-100">Contact</a>
+          <a href="/privacy-policy" class="block px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-slate-100">Privacy Policy</a>
+          <a href="/disclaimer" class="block px-3 py-2 rounded-xl font-medium text-slate-700 hover:bg-slate-100">Disclaimer</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="px-4 py-3 border-t border-slate-100 text-[11px] text-slate-500">
+      100% Local Browser Processing
+    </div>
+  </aside>
+
+  <!-- ===================================================================== -->
+  <!-- HEADER WITH THREE-LINE BUTTON + BRAND + CURRENCY & SHARE CONTROLS     -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <button type="button" onclick="toggleNavDrawer(true)" aria-label="Open all tools menu" class="p-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100 hover:text-slate-900 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+
+        <a href="/" class="flex items-center gap-2.5 group shrink-0" aria-label="SahilWebKit Home">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 via-indigo-700 to-emerald-600 flex items-center justify-center text-white font-extrabold text-sm shadow-xs group-hover:scale-105 transition-transform">
+            SW
+          </div>
+          <div>
+            <span class="font-extrabold text-lg tracking-tight text-slate-900">Sahil<span class="text-indigo-600">WebKit</span></span>
+            <span class="hidden sm:block text-[11px] font-medium text-slate-500 -mt-1">Calculators &amp; Local File Studio</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <div class="inline-flex rounded-xl border border-slate-200 bg-slate-50 p-0.5 text-xs font-bold">
+          <button type="button" id="btn-inr" onclick="setCurrency('INR')" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white shadow-2xs transition">&#8377; INR</button>
+          <button type="button" id="btn-usd" onclick="setCurrency('USD')" class="px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition">$ USD</button>
+        </div>
+
+        <button type="button" onclick="copyPageUrl()" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-200 rounded-xl hover:bg-slate-50 active:scale-95 transition">
+          <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+          </svg>
+          <span class="hidden sm:inline">Share Tool</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast Notification -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-xl shadow-lg border border-slate-700">
+    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+    <span id="toast-msg">Notification</span>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN WORKSPACE AREA                                                   -->
+  <!-- ===================================================================== -->
+  <main class="flex-grow max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-8 pb-12 space-y-12">
+
+    <!-- Interactive Solar & LiFePO4 Battery Sizing Tool -->
+    <section id="panel-solar-battery" aria-labelledby="solar-heading" class="space-y-6">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold mb-3">
+          Clean Energy Engineering &middot; 12V / 24V / 48V LiFePO4 &amp; Lead-Acid
+        </div>
+        <h1 id="solar-heading" class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+          Off-Grid Solar &amp; LiFePO4 Battery Sizing Calculator
+        </h1>
+        <p class="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed">
+          Size your off-grid battery bank (Ah &amp; kWh), derated solar PV array wattage, MPPT charge controller amperage, and estimated hardware budget based on your daily energy load and peak sun hours.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- Left Column (7 cols): System & Load Parameters -->
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6 space-y-5">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <h2 class="text-base font-bold text-slate-900">1. System &amp; Load Parameters</h2>
+            <button type="button" onclick="resetSolarInputs()" class="text-xs font-semibold text-indigo-600 hover:underline">Reset Defaults</button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Daily Energy Load -->
+            <div>
+              <label for="solar-daily-wh" class="block text-xs font-bold text-slate-700 mb-1.5">Daily Energy Load (Wh / day)</label>
+              <input type="number" id="solar-daily-wh" inputmode="decimal" min="50" step="50" value="3600"
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-bold text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100 outline-none" />
+              <p class="text-[11px] text-slate-400 mt-1">e.g. 3,600 Wh = 3.6 units/day</p>
+            </div>
+
+            <!-- Battery Bank Nominal Voltage -->
+            <div>
+              <label for="solar-sys-volts" class="block text-xs font-bold text-slate-700 mb-1.5">Battery Bank Voltage (DC)</label>
+              <select id="solar-sys-volts" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-bold text-slate-900 bg-white focus:border-emerald-600 outline-none">
+                <option value="12.8">12V System (12.8V LiFePO4 / 12V)</option>
+                <option value="25.6" selected>24V System (25.6V LiFePO4 / 24V)</option>
+                <option value="51.2">48V System (51.2V LiFePO4 / 48V)</option>
+              </select>
+              <p class="text-[11px] text-slate-400 mt-1">Use 24V/48V above 1.5 kW load</p>
+            </div>
+
+            <!-- Battery Chemistry & Safe DoD -->
+            <div>
+              <label for="solar-dod" class="block text-xs font-bold text-slate-700 mb-1.5">Battery Chemistry &amp; Safe DoD</label>
+              <select id="solar-dod" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-bold text-slate-900 bg-white focus:border-emerald-600 outline-none">
+                <option value="0.85" selected>LiFePO4 (LFP) — 85% DoD</option>
+                <option value="0.90">LiFePO4 High-Cycle — 90% DoD</option>
+                <option value="0.50">Tubular / AGM Lead-Acid — 50% DoD</option>
+              </select>
+            </div>
+
+            <!-- Backup Autonomy Days -->
+            <div>
+              <label for="solar-autonomy" class="block text-xs font-bold text-slate-700 mb-1.5">Backup Autonomy (Cloudy Days)</label>
+              <input type="number" id="solar-autonomy" inputmode="decimal" min="0.5" max="7" step="0.5" value="1"
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-bold text-slate-900 focus:border-emerald-600 outline-none" />
+              <p class="text-[11px] text-slate-400 mt-1">1.0 = full day; 0.5 = night-only backup</p>
+            </div>
+
+            <!-- Peak Sun Hours -->
+            <div>
+              <label for="solar-sun-hours" class="block text-xs font-bold text-slate-700 mb-1.5">Peak Sun Hours / Day</label>
+              <input type="number" id="solar-sun-hours" inputmode="decimal" min="1" max="10" step="0.1" value="4.5"
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-bold text-slate-900 focus:border-emerald-600 outline-none" />
+              <p class="text-[11px] text-slate-400 mt-1">India avg: 4.5–5.5 hrs (3.5 winter)</p>
+            </div>
+
+            <!-- System Derating Factor -->
+            <div>
+              <label for="solar-derating" class="block text-xs font-bold text-slate-700 mb-1.5">PV Derating Factor (Temp &amp; Losses)</label>
+              <select id="solar-derating" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-bold text-slate-900 bg-white focus:border-emerald-600 outline-none">
+                <option value="0.80">0.80 (Cool climate / Clean MPPT)</option>
+                <option value="0.78" selected>0.78 (Standard Roof Derating)</option>
+                <option value="0.72">0.72 (Hot 42°C+ Summer Roof)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Quick Appliance Load Adder Helper -->
+          <div class="pt-3 border-t border-slate-100 space-y-2.5">
+            <p class="text-xs font-bold text-slate-700">Quick Load Presets (Tap to Fill Daily Wh):</p>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="applyLoadPreset(1200, 12.8)" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-emerald-50 hover:text-emerald-800 text-xs font-semibold text-slate-700 transition">
+                Small Backup (1,200 Wh · 12V)
+              </button>
+              <button type="button" onclick="applyLoadPreset(3600, 25.6)" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-emerald-50 hover:text-emerald-800 text-xs font-semibold text-slate-700 transition">
+                Standard Home (3,600 Wh · 24V)
+              </button>
+              <button type="button" onclick="applyLoadPreset(8500, 51.2)" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-emerald-50 hover:text-emerald-800 text-xs font-semibold text-slate-700 transition">
+                Whole Home + AC (8,500 Wh · 48V)
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column (5 cols): Engineering Sizing Outputs -->
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6 space-y-5">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <h2 class="text-base font-bold text-slate-900">2. Recommended Hardware Sizing</h2>
+            <span id="out-sys-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">24V LiFePO4</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div class="rounded-2xl bg-emerald-50/90 border border-emerald-200 p-4">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-800">Battery Bank</p>
+              <p id="out-bat-ah" class="text-2xl sm:text-3xl font-extrabold text-emerald-700 mt-1">180 Ah</p>
+              <p id="out-bat-kwh" class="text-xs font-semibold text-emerald-900/75 mt-0.5">4.61 kWh Nominal</p>
+            </div>
+
+            <div class="rounded-2xl bg-indigo-50/90 border border-indigo-200 p-4">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-indigo-800">Solar PV Array</p>
+              <p id="out-pv-watts" class="text-2xl sm:text-3xl font-extrabold text-indigo-700 mt-1">1,026 W</p>
+              <p id="out-pv-panels" class="text-xs font-semibold text-indigo-900/75 mt-0.5">~3 &times; 400W Panels</p>
+            </div>
+          </div>
+
+          <div class="divide-y divide-slate-100 text-sm bg-slate-50 rounded-2xl border border-slate-200/80 px-4 py-1">
+            <div class="py-3 flex items-center justify-between">
+              <span class="text-slate-600 font-medium">Minimum MPPT Controller</span>
+              <span id="out-mppt-amps" class="font-extrabold text-slate-900">60 A MPPT</span>
+            </div>
+            <div class="py-3 flex items-center justify-between">
+              <span class="text-slate-600 font-medium">Recommended Inverter Rating</span>
+              <span id="out-inv-va" class="font-extrabold text-slate-900">2.0 kVA / 1,600 W</span>
+            </div>
+            <div class="py-3 flex items-center justify-between">
+              <span class="text-slate-600 font-medium">Usable Daily Energy</span>
+              <span id="out-usable-kwh" class="font-bold text-emerald-700">3.60 kWh / day</span>
+            </div>
+            <div class="py-3 flex items-center justify-between">
+              <span class="text-slate-600 font-medium">Est. Battery + PV Budget</span>
+              <span id="out-est-cost" class="font-extrabold text-indigo-700">&#8377;78,500</span>
+            </div>
+          </div>
+
+          <p class="text-[11px] text-slate-400 leading-relaxed">
+            *Hardware estimates assume 92% pure sine-wave inverter efficiency and 1.25&times; NEC continuous current safety margin on the MPPT charge controller.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- EDUCATIONAL GUIDE & FAQ: OFF-GRID SOLAR & LIFEPO4 BATTERY SIZING -->
+    <article class="bg-white rounded-2xl border border-slate-200 shadow-xs p-6 sm:p-10 space-y-8 text-slate-700 leading-relaxed">
+
+      <header class="border-b border-slate-100 pb-6 space-y-2">
+        <span class="inline-block px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold uppercase tracking-wider">
+          Complete Clean Energy Engineering &amp; Battery Sizing Guide
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+          How to Size an Off-Grid Solar PV Array, LiFePO4 Battery Bank &amp; MPPT Charge Controller
+        </h2>
+        <p class="text-sm sm:text-base text-slate-500">
+          Designing a reliable off-grid solar or home backup system requires matching daily watt-hour consumption against usable battery depth of discharge, inverter conversion losses, seasonal peak sun hours, and MPPT current limits—so your batteries reach full charge every afternoon without premature cell degradation.
+        </p>
+      </header>
+
+      <section class="space-y-3">
+        <h3 class="text-xl font-bold text-slate-900">1. Step-by-Step Engineering Formulas Behind Off-Grid Solar Sizing</h3>
+        <p>
+          Many DIY solar installations fail during monsoon or winter weeks because buyers size their system using raw nameplate wattage rather than real-world derated energy. Use these four core formulas—built directly into <strong>SahilWebKit's Off-Grid Solar Calculator</strong>—to verify every component:
+        </p>
+        <ul class="list-disc pl-5 space-y-2.5 text-sm sm:text-base">
+          <li>
+            <strong>Daily Energy Demand (Wh/day):</strong> Multiply each appliance's running wattage by its daily runtime hours and sum the total:
+            <div class="mt-1.5 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 font-mono text-xs sm:text-sm text-slate-800">
+              Daily Load (Wh) = &Sigma; (Appliance Watts &times; Hours Used per Day)
+            </div>
+          </li>
+          <li>
+            <strong>Required Battery Bank Capacity (Ah &amp; kWh):</strong> Divide your daily watt-hours (multiplied by desired cloudy-day autonomy) by inverter efficiency (~0.90–0.92), safe Depth of Discharge (DoD), and nominal system voltage (12.8V, 25.6V, or 51.2V for LiFePO4):
+            <div class="mt-1.5 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 font-mono text-xs sm:text-sm text-slate-800">
+              Battery Capacity (Ah) = (Daily Wh &times; Autonomy Days) &divide; (Inverter Efficiency &times; Safe DoD &times; System Volts)
+            </div>
+          </li>
+          <li>
+            <strong>Solar PV Array Wattage (Wp):</strong> A 400W panel rarely outputs 400W on a hot roof due to cell temperature rise, wiring voltage drop, dust, and MPPT conversion losses (typically 0.75 to 0.80 combined system derating):
+            <div class="mt-1.5 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 font-mono text-xs sm:text-sm text-slate-800">
+              Required Solar Array (W) = Daily Wh &divide; (Peak Sun Hours &times; 0.78 System Derating Factor)
+            </div>
+          </li>
+          <li>
+            <strong>Minimum MPPT Charge Controller Amperage (A):</strong> Divide total solar array wattage by your nominal battery bank voltage and apply a 1.25&times; continuous safety margin:
+            <div class="mt-1.5 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 font-mono text-xs sm:text-sm text-slate-800">
+              MPPT Rating (Amps) = (Total Solar Array Watts &divide; Nominal Battery Volts) &times; 1.25
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section class="space-y-4">
+        <h3 class="text-xl font-bold text-slate-900">2. LiFePO4 (LFP) vs. Tubular Lead-Acid Battery Comparison</h3>
+        <p class="text-sm sm:text-base">
+          Choosing between Lithium Iron Phosphate (LiFePO4) and traditional deep-cycle tubular lead-acid batteries changes both the required Ah rating and long-term cost per usable kilowatt-hour:
+        </p>
+
+        <div class="overflow-x-auto rounded-xl border border-slate-200">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-slate-900">
+                <th class="py-3 px-4 font-bold">Engineering Parameter</th>
+                <th class="py-3 px-4 font-bold">LiFePO4 (Lithium Iron Phosphate)</th>
+                <th class="py-3 px-4 font-bold">Tubular / AGM Lead-Acid</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr>
+                <td class="py-3 px-4 font-semibold text-slate-900">Safe Depth of Discharge (DoD)</td>
+                <td class="py-3 px-4">80% – 90% usable capacity without sulfation damage</td>
+                <td class="py-3 px-4">50% maximum recommended DoD for acceptable life</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-semibold text-slate-900">Usable Energy from 100Ah @ 12V</td>
+                <td class="py-3 px-4">~1,024 Wh – 1,152 Wh (at 12.8V nominal, 80–90% DoD)</td>
+                <td class="py-3 px-4">~600 Wh (at 12.0V nominal, 50% DoD)</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-semibold text-slate-900">Cycle Life (Rated Cycles)</td>
+                <td class="py-3 px-4">3,000 – 6,000+ cycles at 80% DoD (8–12+ years)</td>
+                <td class="py-3 px-4">500 – 1,200 cycles at 50% DoD (3–5 years)</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-semibold text-slate-900">Round-Trip Charge Efficiency</td>
+                <td class="py-3 px-4">92% – 98% (accepts rapid bulk charging up to 0.5C–1C)</td>
+                <td class="py-3 px-4">75% – 82% (slow absorption phase wastes afternoon sun)</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-semibold text-slate-900">Voltage Stability Under Load</td>
+                <td class="py-3 px-4">Flat discharge curve (13.3V down to 12.8V across 80%–20% SoC)</td>
+                <td class="py-3 px-4">Steep voltage sag under heavy inverter surges</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="space-y-3">
+        <h3 class="text-xl font-bold text-slate-900">3. Worked Real-World Sizing Example: 3.6 kWh/Day Home Backup &amp; Off-Grid Setup</h3>
+        <p class="text-sm sm:text-base">
+          Suppose a household runs 4 LED lights (60W &times; 6h = 360 Wh), 3 BLDC ceiling fans (105W &times; 12h = 1,260 Wh), a Wi-Fi router &amp; laptop charger (90W &times; 8h = 720 Wh), and an inverter refrigerator averaging 1,260 Wh/day—totaling <strong>3,600 Wh (3.6 kWh) per day</strong>:
+        </p>
+        <ul class="list-disc pl-5 space-y-2 text-sm sm:text-base">
+          <li>
+            <strong>Battery Bank Sizing (1 Day Autonomy, 24V LiFePO4 @ 85% DoD, 92% Inverter Efficiency):</strong>
+            <code>3,600 Wh &divide; (0.92 &times; 0.85 &times; 25.6V) = 180 Ah at 24V</code> (a standard <strong>24V 200Ah LiFePO4</strong> battery bank storing 5.12 kWh nominal / 4.35 kWh usable).
+          </li>
+          <li>
+            <strong>Solar Array Sizing (4.5 Peak Sun Hours, 0.78 Derating):</strong>
+            <code>3,600 Wh &divide; (4.5 h &times; 0.78) = 1,025 Wp</code>—meaning three <strong>400W monocrystalline panels (1,200W total)</strong> comfortably recharge the daily draw with reserve headroom for hazy days.
+          </li>
+          <li>
+            <strong>MPPT Charge Controller Selection:</strong>
+            <code>(1,200W &divide; 25.6V) &times; 1.25 = 58.6 A</code>—so a <strong>60A MPPT charge controller</strong> (with PV open-circuit voltage V<sub>oc</sub> rated well above your series string voltage) is the exact engineering match.
+          </li>
+        </ul>
+      </section>
+
+      <section class="space-y-3">
+        <h3 class="text-xl font-bold text-slate-900">4. Choosing Between 12V, 24V, and 48V System Architectures</h3>
+        <p class="text-sm sm:text-base">
+          Doubling system voltage cuts DC cable current in half for the exact same power output, dramatically reducing copper wire thickness and I<sup>2</sup>R resistive heat losses. Keep systems under <strong>1,200W</strong> on <strong>12V</strong>, use <strong>24V</strong> for mid-size <strong>1.5 kW to 3 kW</strong> home setups, and step up to <strong>48V (51.2V LiFePO4)</strong> for whole-home <strong>3 kW to 10 kW+</strong> solar inverters.
+        </p>
+      </section>
+
+      <!-- FAQ SECTION (6 QUESTIONS) -->
+      <section class="border-t border-slate-200 pt-8 space-y-4">
+        <h3 class="text-xl font-bold text-slate-900">Frequently Asked Questions (FAQ)</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+          <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-1.5">
+            <h4 class="font-bold text-sm text-slate-900">1. Why does a 100Ah LiFePO4 battery give nearly double the runtime of a 100Ah lead-acid battery?</h4>
+            <p class="text-xs sm:text-sm text-slate-600">
+              Lead-acid batteries suffer rapid plate sulfation if discharged below 50% capacity, leaving only ~600 Wh usable. A 12.8V 100Ah LiFePO4 battery safely delivers 85%–90% Depth of Discharge (~1,088–1,152 Wh) with minimal voltage sag under load.
+            </p>
+          </div>
+
+          <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-1.5">
+            <h4 class="font-bold text-sm text-slate-900">2. Why shouldn't I use a cheap PWM controller with high-voltage solar panels on a 12V/24V LiFePO4 battery?</h4>
+            <p class="text-xs sm:text-sm text-slate-600">
+              A PWM controller pulls panel voltage down to battery voltage, wasting 25%–35% of available wattage as heat. An MPPT controller converts excess panel voltage into extra charging current—harvesting up to 30% more watt-hours, especially in morning and winter sun.
+            </p>
+          </div>
+
+          <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-1.5">
+            <h4 class="font-bold text-sm text-slate-900">3. What happens if my battery BMS trips on over-current when starting a fridge or pump?</h4>
+            <p class="text-xs sm:text-sm text-slate-600">
+              Inductive motors draw 3&times; to 5&times; surge current for 1–2 seconds at startup. Ensure your LiFePO4 BMS continuous discharge rating (e.g., 100A BMS = 1,280W at 12.8V) exceeds both your inverter's continuous load and motor startup surge.
+            </p>
+          </div>
+
+          <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-1.5">
+            <h4 class="font-bold text-sm text-slate-900">4. How many Peak Sun Hours should I enter in the calculator?</h4>
+            <p class="text-xs sm:text-sm text-slate-600">
+              Use <strong>4.5 to 5.5 hours</strong> for most sunny regions in India (Rajasthan, Gujarat, Haryana, Maharashtra, Telangana), and use <strong>3.5 to 4.0 hours</strong> if sizing conservatively for winter fog or monsoon reliability.
+            </p>
+          </div>
+
+          <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-1.5">
+            <h4 class="font-bold text-sm text-slate-900">5. Can I connect a new LiFePO4 battery in parallel with an existing lead-acid battery?</h4>
+            <p class="text-xs sm:text-sm text-slate-600">
+              Never connect LiFePO4 and lead-acid batteries in parallel. Their resting voltages and charging profiles differ significantly, causing uncontrolled cross-currents that can trip the BMS or damage both battery banks.
+            </p>
+          </div>
+
+          <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-1.5">
+            <h4 class="font-bold text-sm text-slate-900">6. What bulk and float voltage settings should I set for a 4S (12V) or 8S (24V) LiFePO4 bank?</h4>
+            <p class="text-xs sm:text-sm text-slate-600">
+              Set Bulk/Absorption to <strong>14.2V–14.4V</strong> (3.55V–3.60V per cell) and Float to <strong>13.5V–13.6V</strong> for a 12.8V 4S pack. Double those values for 24V (28.4V–28.8V bulk / 27.0V–27.2V float) and quadruple for 48V (56.8V–57.6V bulk).
+            </p>
+          </div>
+
+        </div>
+      </section>
+
+    </article>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER (Exact SahilWebKit Style + Centered "All Rights Reserved")     -->
+  <!-- ===================================================================== -->
+  <footer class="bg-white border-t border-slate-200 mt-12">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+      <div>
+        <a href="/" class="font-extrabold text-xl tracking-tight text-slate-900">Sahil<span class="text-indigo-600">WebKit</span></a>
+        <p class="text-xs sm:text-sm text-slate-500 mt-1.5">
+          Fast, privacy-first online calculators and local browser file utilities. Zero server uploads, zero registration required.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm font-semibold text-slate-700">
+        <a href="/privacy-policy" class="hover:text-indigo-600 transition">Privacy Policy</a>
+        <a href="/contact" class="hover:text-indigo-600 transition">Contact</a>
+        <a href="/about" class="hover:text-indigo-600 transition">About Us</a>
+        <a href="/disclaimer" class="hover:text-indigo-600 transition">Disclaimer</a>
+      </div>
+
+      <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm text-slate-600">
+        <span class="font-bold text-slate-900">All Tools:</span>
+        <a href="/photo-name-date" class="hover:text-indigo-600 transition">Add Name &amp; Date on Photo</a>
+        <a href="/solar-calculator" class="font-semibold text-emerald-700">Solar &amp; Battery Calculator</a>
+        <a href="/saas-calculator" class="hover:text-indigo-600 transition">SaaS Churn &amp; LTV Calculator</a>
+        <a href="/ev-charging-calculator" class="hover:text-indigo-600 transition">EV Charging Savings</a>
+        <a href="/image-kb-reducer" class="hover:text-indigo-600 transition">Exact-KB Image Reducer</a>
+        <a href="/pdf-merger" class="hover:text-indigo-600 transition">PDF Merger</a>
+        <a href="/image-to-pdf" class="hover:text-indigo-600 transition">Images to PDF</a>
+        <a href="/emi-calculator" class="hover:text-indigo-600 transition">EMI &amp; Loan Prepayment</a>
+      </div>
+
+      <div class="pt-4 border-t border-slate-100 text-center text-xs text-slate-400 space-y-1">
+        <p>&copy; 2026 SahilWebKit. All rights reserved.</p>
+        <p>100% Client-Side Execution &middot; Your images and documents never leave your browser.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    let currency = 'INR';
+    const el = (id) => document.getElementById(id);
+
+    function toggleNavDrawer(open) {
+      const drawer = el('nav-drawer');
+      const backdrop = el('drawer-backdrop');
+      if (open) {
+        backdrop.classList.remove('hidden');
+        drawer.classList.remove('-translate-x-full');
+      } else {
+        drawer.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+    }
+
+    function copyPageUrl() {
+      const tempInput = document.createElement('input');
+      tempInput.value = window.location.href;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        const toast = el('toast');
+        el('toast-msg').textContent = 'Solar Calculator link copied!';
+        toast.classList.remove('hidden');
+        toast.classList.add('flex');
+        setTimeout(() => {
+          toast.classList.add('hidden');
+          toast.classList.remove('flex');
+        }, 2500);
+      } catch (e) {}
+      document.body.removeChild(tempInput);
+    }
+
+    function setCurrency(curr) {
+      currency = curr;
+      el('btn-inr').className = curr === 'INR'
+        ? 'px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white shadow-2xs transition'
+        : 'px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition';
+      el('btn-usd').className = curr === 'USD'
+        ? 'px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white shadow-2xs transition'
+        : 'px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition';
+      calculateSolar();
+    }
+
+    function applyLoadPreset(wh, volts) {
+      el('solar-daily-wh').value = wh;
+      el('solar-sys-volts').value = String(volts);
+      calculateSolar();
+    }
+
+    function resetSolarInputs() {
+      el('solar-daily-wh').value = 3600;
+      el('solar-sys-volts').value = '25.6';
+      el('solar-dod').value = '0.85';
+      el('solar-autonomy').value = 1;
+      el('solar-sun-hours').value = 4.5;
+      el('solar-derating').value = '0.78';
+      calculateSolar();
+    }
+
+    function calculateSolar() {
+      const dailyWh = Math.max(10, parseFloat(el('solar-daily-wh').value) || 0);
+      const sysVolts = parseFloat(el('solar-sys-volts').value) || 25.6;
+      const dod = parseFloat(el('solar-dod').value) || 0.85;
+      const autonomy = Math.max(0.25, parseFloat(el('solar-autonomy').value) || 1);
+      const sunHours = Math.max(0.5, parseFloat(el('solar-sun-hours').value) || 4.5);
+      const derating = parseFloat(el('solar-derating').value) || 0.78;
+      const invEff = 0.92;
+
+      const reqAh = (dailyWh * autonomy) / (invEff * dod * sysVolts);
+      const nominalKwh = (reqAh * sysVolts) / 1000;
+      const reqPvWatts = dailyWh / (sunHours * derating);
+      const panelCount400 = Math.max(1, Math.ceil(reqPvWatts / 400));
+
+      const rawMpptAmps = (reqPvWatts / sysVolts) * 1.25;
+      const standardMpptSizes = [20, 30, 40, 50, 60, 80, 100, 120, 150, 200];
+      const mpptRating = standardMpptSizes.find(s => s >= rawMpptAmps) || Math.ceil(rawMpptAmps / 10) * 10;
+
+      const estContinuousWatts = Math.max(800, Math.ceil((dailyWh / 3) / 100) * 100);
+      const estKva = (estContinuousWatts / 800).toFixed(1);
+
+      const vLabel = sysVolts === 12.8 ? '12V' : (sysVolts === 25.6 ? '24V' : '48V');
+      const chemLabel = dod >= 0.8 ? 'LiFePO4' : 'Lead-Acid';
+      el('out-sys-badge').textContent = `${vLabel} ${chemLabel}`;
+
+      el('out-bat-ah').textContent = `${Math.ceil(reqAh)} Ah`;
+      el('out-bat-kwh').textContent = `${nominalKwh.toFixed(2)} kWh Nominal`;
+      el('out-pv-watts').textContent = `${Math.ceil(reqPvWatts).toLocaleString('en-US')} W`;
+      el('out-pv-panels').textContent = `~${panelCount400} × 400W Panels`;
+      el('out-mppt-amps').textContent = `${mpptRating} A MPPT`;
+      el('out-inv-va').textContent = `${estKva} kVA / ${estContinuousWatts.toLocaleString('en-US')} W`;
+      el('out-usable-kwh').textContent = `${(dailyWh / 1000).toFixed(2)} kWh / day`;
+
+      // Hardware estimate (LiFePO4 ~₹11,500/kWh + PV ~₹28/W in INR; ~$140/kWh + ~$0.45/W in USD)
+      if (currency === 'INR') {
+        const batCostInr = nominalKwh * (dod >= 0.8 ? 11500 : 7500);
+        const pvCostInr = reqPvWatts * 28;
+        el('out-est-cost').textContent = '₹' + Math.round(batCostInr + pvCostInr).toLocaleString('en-IN');
+      } else {
+        const batCostUsd = nominalKwh * (dod >= 0.8 ? 140 : 95);
+        const pvCostUsd = reqPvWatts * 0.45;
+        el('out-est-cost').textContent = '$' + Math.round(batCostUsd + pvCostUsd).toLocaleString('en-US');
+      }
+    }
+
+    ['solar-daily-wh', 'solar-sys-volts', 'solar-dod', 'solar-autonomy', 'solar-sun-hours', 'solar-derating'].forEach(id => {
+      el(id).addEventListener('input', calculateSolar);
+      el(id).addEventListener('change', calculateSolar);
+    });
+
+    calculateSolar();
+  </script>
+</body>
+</html>
