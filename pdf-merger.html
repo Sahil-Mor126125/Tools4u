@@ -351,7 +351,7 @@
 
     <!-- ===================================================================== -->
     <!-- 750+ WORD EDUCATIONAL GUIDE, COMPARISON TABLE & FAQ                   -->
-    <!-- ===================================================================== -->
+    <!-- ===================================================================== --
     <article class="bg-white rounded-2xl border border-slate-200 shadow-xs p-6 sm:p-10 space-y-8">
       <div class="max-w-3xl">
         <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Zero-Upload Document Security &amp; Workflow Guide</span>
@@ -361,7 +361,7 @@
         </p>
       </div>
 
-      <!-- Two-Column Technical & Workflow Explanation -->
+      <!-- Two-Column Technical & Workflow Explanation --
       <div class="grid grid-cols-1 md:grid-cols-2 gap-8 pt-2">
         <div class="space-y-3">
           <h3 class="text-base font-bold text-slate-900">1. Why Zero-Upload Local Merging Protects Sensitive Documents</h3>
@@ -396,7 +396,7 @@
         </div>
       </div>
 
-      <!-- Comparison Table: Browser Local vs Cloud Upload vs Desktop Software -->
+      <!-- Comparison Table: Browser Local vs Cloud Upload vs Desktop Software --
       <div class="space-y-3">
         <h3 class="text-base font-bold text-slate-900">3. Comparison: Browser Local Merge vs. Cloud Upload Sites vs. Desktop Suites</h3>
         <div class="overflow-x-auto rounded-xl border border-slate-200">
@@ -449,7 +449,7 @@
         </aside>
       </div>
 
-      <!-- Frequently Asked Questions (5 Detailed Questions) -->
+      <!-- Frequently Asked Questions (5 Detailed Questions) --
       <div class="border-t border-slate-200 pt-6 space-y-4">
         <h3 class="text-lg font-bold text-slate-900">Frequently Asked Questions</h3>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -489,7 +489,163 @@
           </div>
         </div>
       </div>
-    </article>
+    </article>-->
+    <!-- EDUCATIONAL GUIDE & FAQ: LOCAL PDF MERGER -->
+<article class="bg-white rounded-2xl border border-slate-200 shadow-xs p-6 sm:p-10 space-y-8 text-slate-700 leading-relaxed">
+
+  <header class="border-b border-slate-100 pb-6 space-y-2">
+    <span class="inline-block px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold uppercase tracking-wider">
+      Complete Document Combining &amp; Privacy Guide
+    </span>
+    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+      How to Merge Multiple PDF Files Locally Without Server Uploads or Watermarks
+    </h2>
+    <p class="text-sm sm:text-base text-slate-500">
+      Online admission portals, bank loan applications, visa checklists, and tax filings almost always require multiple certificates, statements, and ID proofs to be bundled into a single continuous PDF—yet uploading sensitive financial or identity records to unknown cloud servers creates unnecessary privacy risks.
+    </p>
+  </header>
+
+  <section class="space-y-3">
+    <h3 class="text-xl font-bold text-slate-900">Why Local Client-Side PDF Merging Matters for Sensitive Documents</h3>
+    <p>
+      Most free PDF websites operate as remote server wrappers: when you select three files on your phone or laptop, your browser transmits every page across the internet to a third-party cloud machine, runs a server-side script, and lets you download the output. For public brochures that workflow is harmless, but for personal records it introduces serious drawbacks:
+    </p>
+    <ul class="list-disc pl-5 space-y-2 text-sm sm:text-base">
+      <li>
+        <strong>Zero Exposure of Identity &amp; Financial Records:</strong> Bank passbook statements, ITR acknowledgements, Aadhaar cards, PAN cards, salary slips, and signed property agreements contain high-value personal data. Processing them via <code>pdf-lib</code> inside your browser's local memory ensures not a single byte leaves your device.
+      </li>
+      <li>
+        <strong>No Daily File Limits, Paywalls, or Forced Watermarks:</strong> Because your own device CPU and RAM perform the page assembly rather than rented cloud servers, there are no artificial "maximum 2 files per hour" caps, registration walls, or promotional banners stamped across your final document.
+      </li>
+      <li>
+        <strong>Original Vector Text &amp; Print Sharpness Preserved:</strong> Rather than rasterizing PDF pages into blurry low-DPI images and re-packing them, local object-level merging copies the exact internal page trees, embedded fonts, vector lines, and selectable text from each source PDF intact.
+      </li>
+    </ul>
+  </section>
+
+  <section class="space-y-4">
+    <h3 class="text-xl font-bold text-slate-900">Common Real-World PDF Bundling Checklists &amp; Best Practices</h3>
+    <p class="text-sm sm:text-base">
+      Different portals enforce strict rules on page sequence, file size caps, and password protection. Use the table below to organize multi-document bundles cleanly before submitting:
+    </p>
+
+    <div class="overflow-x-auto rounded-xl border border-slate-200">
+      <table class="w-full text-left border-collapse text-xs sm:text-sm">
+        <thead>
+          <tr class="bg-slate-50 border-b border-slate-200 text-slate-900">
+            <th class="py-3 px-4 font-bold">Use Case</th>
+            <th class="py-3 px-4 font-bold">Recommended Page Sequence</th>
+            <th class="py-3 px-4 font-bold">Typical Portal Size Cap</th>
+            <th class="py-3 px-4 font-bold">Pre-Merge Tip</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-200">
+          <tr>
+            <td class="py-3 px-4 font-semibold text-slate-900">College / Job Document Verification</td>
+            <td class="py-3 px-4">10th Marksheet → 12th Marksheet → Degree / Diploma → Caste / Domicile Certificate → ID Proof</td>
+            <td class="py-3 px-4">2 MB – 5 MB</td>
+            <td class="py-3 px-4">Keep every page upright in portrait orientation so verification officers do not have to rotate screens.</td>
+          </tr>
+          <tr>
+            <td class="py-3 px-4 font-semibold text-slate-900">Home / Education Loan &amp; Visa File</td>
+            <td class="py-3 px-4">Cover Index → 6-Month Bank Statements (Chronological) → ITR / Form-16 → KYC Documents</td>
+            <td class="py-3 px-4">5 MB – 10 MB</td>
+            <td class="py-3 px-4">Unlock password-protected bank e-statements first using "Print to PDF" before merging.</td>
+          </tr>
+          <tr>
+            <td class="py-3 px-4 font-semibold text-slate-900">Expense Claims &amp; GST Invoices</td>
+            <td class="py-3 px-4">Summary Sheet → Tax Invoices (Date-wise) → Payment Receipts / Delivery Challans</td>
+            <td class="py-3 px-4">5 MB – 15 MB</td>
+            <td class="py-3 px-4">Use clear, descriptive output filenames like <code>November-2026-Invoices.pdf</code>.</td>
+          </tr>
+          <tr>
+            <td class="py-3 px-4 font-semibold text-slate-900">Academic Lab Practicals &amp; Assignments</td>
+            <td class="py-3 px-4">Title Cover Page → Index → Practical Experiments (1 to N) → Viva / Conclusion</td>
+            <td class="py-3 px-4">10 MB – 25 MB</td>
+            <td class="py-3 px-4">Export Word/Docs cover pages to PDF first, then merge directly with scanned handwritten sheets.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="space-y-3">
+    <h3 class="text-xl font-bold text-slate-900">Step-by-Step Guide to Combining PDFs Cleanly</h3>
+    <ol class="list-decimal pl-5 space-y-2.5 text-sm sm:text-base">
+      <li>
+        <strong>Select or Drop All Source PDFs Together:</strong> Tap the file selector and pick two or more <code>.pdf</code> files from your device storage. Each file appears in the queue showing its filename, file size, and exact page count.
+      </li>
+      <li>
+        <strong>Arrange the Exact Reading Order:</strong> Use the up/down reorder controls to place cover letters, index pages, or primary certificates at the top and supporting annexes at the bottom. Remove any accidental duplicate file with a single click.
+      </li>
+      <li>
+        <strong>Check Mixed Page Sizes (A4 vs. Letter vs. Scanned Receipts):</strong> When merging bank e-statements (usually standard A4) with mobile-scanned receipts, each page retains its native dimensions inside the combined PDF so no text gets cropped or distorted.
+      </li>
+      <li>
+        <strong>Generate &amp; Inspect the Output PDF:</strong> Click <strong>Merge &amp; Download PDF</strong>. Within milliseconds, your browser builds the unified PDF blob and saves it directly to your Downloads folder. Open it once to verify every page transitions smoothly in order.
+      </li>
+    </ol>
+  </section>
+
+  <section class="space-y-3">
+    <h3 class="text-xl font-bold text-slate-900">How Browser-Based PDF Assembly Works Under the Hood</h3>
+    <p class="text-sm sm:text-base">
+      A PDF file is structured internally as a cross-referenced tree of objects—catalog dictionaries, page nodes, content streams, and embedded font resources. When you merge documents in <strong>SahilWebKit's PDF Merger</strong>, the client-side engine parses the binary byte arrays of each uploaded file directly in JavaScript, clones every page node into a fresh master <code>PDFDocument</code> container, resolves internal object reference numbers so fonts and vector graphics never collide across files, and serializes a standards-compliant PDF 1.7 file ready for immediate download or printing.
+    </p>
+  </section>
+
+  <!-- FAQ SECTION (6 QUESTIONS) -->
+  <section class="border-t border-slate-200 pt-8 space-y-4">
+    <h3 class="text-xl font-bold text-slate-900">Frequently Asked Questions (FAQ)</h3>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+      <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-1.5">
+        <h4 class="font-bold text-sm text-slate-900">1. Why does a bank statement or Aadhaar PDF fail to merge with an encryption error?</h4>
+        <p class="text-xs sm:text-sm text-slate-600">
+          Bank e-statements and government e-Aadhaar downloads are encrypted with an owner/user password. Open the locked PDF in Chrome or Edge, enter your password once, press <strong>Ctrl+P (Print) → Save as PDF</strong> to create an unlocked copy, and then merge that unlocked file.
+        </p>
+      </div>
+
+      <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-1.5">
+        <h4 class="font-bold text-sm text-slate-900">2. Does merging PDFs reduce text quality or make searchable text unselectable?</h4>
+        <p class="text-xs sm:text-sm text-slate-600">
+          No. Unlike image-based converters, our merger copies native PDF vector paths and embedded text layers directly. Searchable invoices, bank statements, and resumes remain 100% crisp and text-selectable after merging.
+        </p>
+      </div>
+
+      <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-1.5">
+        <h4 class="font-bold text-sm text-slate-900">3. How many PDF files or pages can I combine at once?</h4>
+        <p class="text-xs sm:text-sm text-slate-600">
+          There is no hard server cap because processing happens on your own phone or computer. Most modern browsers smoothly merge 10 to 30+ PDF files (hundreds of pages) in under two seconds, limited only by your device's available RAM.
+        </p>
+      </div>
+
+      <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-1.5">
+        <h4 class="font-bold text-sm text-slate-900">4. Are my merged PDF documents stored or logged anywhere online?</h4>
+        <p class="text-xs sm:text-sm text-slate-600">
+          Never. Your files are read locally via the browser FileReader API and never transmitted to any backend server or cloud bucket. Closing or refreshing the browser tab immediately clears all files from memory.
+        </p>
+      </div>
+
+      <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-1.5">
+        <h4 class="font-bold text-sm text-slate-900">5. Can I combine JPG or PNG photos together with existing PDFs?</h4>
+        <p class="text-xs sm:text-sm text-slate-600">
+          First convert your JPG or PNG scans into a PDF using our <strong>Images to PDF</strong> tool (set to A4 page size), and then drop that generated PDF into the <strong>PDF Merger</strong> alongside your existing PDF documents to combine everything into one file.
+        </p>
+      </div>
+
+      <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-1.5">
+        <h4 class="font-bold text-sm text-slate-900">6. What if the combined PDF file is slightly too large for a portal's MB limit?</h4>
+        <p class="text-xs sm:text-sm text-slate-600">
+          If your source PDFs contain heavy smartphone camera scans, compress those scanned photos to 150–250 KB first with our <strong>Exact-KB Image Reducer</strong>, convert them via <strong>Images to PDF</strong>, and merge them—keeping the final multi-page PDF comfortably under 2 MB.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+</article>
+
 
   </main>
 
