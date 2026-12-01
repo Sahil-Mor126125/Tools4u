@@ -803,7 +803,7 @@
 
     <!-- =================================================================== -->
     <!-- RICH EDUCATIONAL GUIDE & FAQ (750+ Words for SEO & AdSense Depth)   -->
-    <!-- =================================================================== -->
+    <!-- =================================================================== --
     <article class="bg-white rounded-2xl border border-slate-200 shadow-xs p-6 sm:p-10 space-y-8">
       <div class="max-w-3xl">
         <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Methodology, Engineering Formulas &amp; Privacy Architecture</span>
@@ -849,7 +849,7 @@
         </div>
       </div>
 
-      <!-- Frequently Asked Questions -->
+      <!-- Frequently Asked Questions --
       <div class="border-t border-slate-200 pt-6 space-y-4">
         <h3 class="text-lg font-bold text-slate-900">Frequently Asked Questions</h3>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -879,7 +879,182 @@
           </div>
         </div>
       </div>
-    </article>
+    </article>-->
+   <!-- EDUCATIONAL GUIDE & FAQ: OFF-GRID SOLAR & LIFEPO4 BATTERY SIZING -->
+<article class="bg-white rounded-2xl border border-slate-200 shadow-xs p-6 sm:p-10 space-y-8 text-slate-700 leading-relaxed">
+
+  <header class="border-b border-slate-100 pb-6 space-y-2">
+    <span class="inline-block px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold uppercase tracking-wider">
+      Complete Clean Energy Engineering &amp; Battery Sizing Guide
+    </span>
+    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+      How to Size an Off-Grid Solar PV Array, LiFePO4 Battery Bank &amp; MPPT Charge Controller
+    </h2>
+    <p class="text-sm sm:text-base text-slate-500">
+      Designing a reliable off-grid solar or home backup system requires matching daily watt-hour consumption against usable battery depth of discharge, inverter conversion losses, seasonal peak sun hours, and MPPT current limits—so your batteries reach full charge every afternoon without premature cell degradation.
+    </p>
+  </header>
+
+  <section class="space-y-3">
+    <h3 class="text-xl font-bold text-slate-900">1. Step-by-Step Engineering Formulas Behind Off-Grid Solar Sizing</h3>
+    <p>
+      Many DIY solar installations fail during monsoon or winter weeks because buyers size their system using raw nameplate wattage rather than real-world derated energy. Use these four core formulas—built directly into <strong>SahilWebKit's Off-Grid Solar Calculator</strong>—to verify every component:
+    </p>
+    <ul class="list-disc pl-5 space-y-2.5 text-sm sm:text-base">
+      <li>
+        <strong>Daily Energy Demand (Wh/day):</strong> Multiply each appliance's running wattage by its daily runtime hours and sum the total:
+        <div class="mt-1.5 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 font-mono text-xs sm:text-sm text-slate-800">
+          Daily Load (Wh) = &Sigma; (Appliance Watts &times; Hours Used per Day)
+        </div>
+      </li>
+      <li>
+        <strong>Required Battery Bank Capacity (Ah &amp; kWh):</strong> Divide your daily watt-hours (multiplied by desired cloudy-day autonomy) by inverter efficiency (~0.90–0.92), safe Depth of Discharge (DoD), and nominal system voltage (12.8V, 25.6V, or 51.2V for LiFePO4):
+        <div class="mt-1.5 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 font-mono text-xs sm:text-sm text-slate-800">
+          Battery Capacity (Ah) = (Daily Wh &times; Autonomy Days) &divide; (Inverter Efficiency &times; Safe DoD &times; System Volts)
+        </div>
+      </li>
+      <li>
+        <strong>Solar PV Array Wattage (Wp):</strong> A 400W panel rarely outputs 400W on a hot roof due to cell temperature rise, wiring voltage drop, dust, and MPPT conversion losses (typically 0.75 to 0.80 combined system derating):
+        <div class="mt-1.5 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 font-mono text-xs sm:text-sm text-slate-800">
+          Required Solar Array (W) = Daily Wh &divide; (Peak Sun Hours &times; 0.78 System Derating Factor)
+        </div>
+      </li>
+      <li>
+        <strong>Minimum MPPT Charge Controller Amperage (A):</strong> Divide total solar array wattage by your nominal battery bank voltage and apply a 1.25&times; continuous safety margin:
+        <div class="mt-1.5 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 font-mono text-xs sm:text-sm text-slate-800">
+          MPPT Rating (Amps) = (Total Solar Array Watts &divide; Nominal Battery Volts) &times; 1.25
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="space-y-4">
+    <h3 class="text-xl font-bold text-slate-900">2. LiFePO4 (LFP) vs. Tubular Lead-Acid Battery Comparison</h3>
+    <p class="text-sm sm:text-base">
+      Choosing between Lithium Iron Phosphate (LiFePO4) and traditional deep-cycle tubular lead-acid batteries changes both the required Ah rating and long-term cost per usable kilowatt-hour:
+    </p>
+
+    <div class="overflow-x-auto rounded-xl border border-slate-200">
+      <table class="w-full text-left border-collapse text-xs sm:text-sm">
+        <thead>
+          <tr class="bg-slate-50 border-b border-slate-200 text-slate-900">
+            <th class="py-3 px-4 font-bold">Engineering Parameter</th>
+            <th class="py-3 px-4 font-bold">LiFePO4 (Lithium Iron Phosphate)</th>
+            <th class="py-3 px-4 font-bold">Tubular / AGM Lead-Acid</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-200">
+          <tr>
+            <td class="py-3 px-4 font-semibold text-slate-900">Safe Depth of Discharge (DoD)</td>
+            <td class="py-3 px-4">80% – 90% usable capacity without sulfation damage</td>
+            <td class="py-3 px-4">50% maximum recommended DoD for acceptable life</td>
+          </tr>
+          <tr>
+            <td class="py-3 px-4 font-semibold text-slate-900">Usable Energy from 100Ah @ 12V</td>
+            <td class="py-3 px-4">~1,024 Wh – 1,152 Wh (at 12.8V nominal, 80–90% DoD)</td>
+            <td class="py-3 px-4">~600 Wh (at 12.0V nominal, 50% DoD)</td>
+          </tr>
+          <tr>
+            <td class="py-3 px-4 font-semibold text-slate-900">Cycle Life (Rated Cycles)</td>
+            <td class="py-3 px-4">3,000 – 6,000+ cycles at 80% DoD (8–12+ years)</td>
+            <td class="py-3 px-4">500 – 1,200 cycles at 50% DoD (3–5 years)</td>
+          </tr>
+          <tr>
+            <td class="py-3 px-4 font-semibold text-slate-900">Round-Trip Charge Efficiency</td>
+            <td class="py-3 px-4">92% – 98% (accepts rapid bulk charging up to 0.5C–1C)</td>
+            <td class="py-3 px-4">75% – 82% (slow absorption phase wastes afternoon sun)</td>
+          </tr>
+          <tr>
+            <td class="py-3 px-4 font-semibold text-slate-900">Voltage Stability Under Load</td>
+            <td class="py-3 px-4">Flat discharge curve (13.3V down to 12.8V across 80%–20% SoC)</td>
+            <td class="py-3 px-4">Steep voltage sag under heavy inverter surges</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="space-y-3">
+    <h3 class="text-xl font-bold text-slate-900">3. Worked Real-World Sizing Example: 3.6 kWh/Day Home Backup &amp; Off-Grid Setup</h3>
+    <p class="text-sm sm:text-base">
+      Suppose a household runs 4 LED lights (60W &times; 6h = 360 Wh), 3 BLDC ceiling fans (105W &times; 12h = 1,260 Wh), a Wi-Fi router &amp; laptop charger (90W &times; 8h = 720 Wh), and an inverter refrigerator averaging 1,260 Wh/day—totaling <strong>3,600 Wh (3.6 kWh) per day</strong>:
+    </p>
+    <ul class="list-disc pl-5 space-y-2 text-sm sm:text-base">
+      <li>
+        <strong>Battery Bank Sizing (1 Day Autonomy, 24V LiFePO4 @ 85% DoD, 92% Inverter Efficiency):</strong>
+        <code>3,600 Wh &divide; (0.92 &times; 0.85 &times; 25.6V) = 180 Ah at 24V</code> (a standard <strong>24V 200Ah LiFePO4</strong> battery bank storing 5.12 kWh nominal / 4.35 kWh usable).
+      </li>
+      <li>
+        <strong>Solar Array Sizing (4.5 Peak Sun Hours, 0.78 Derating):</strong>
+        <code>3,600 Wh &divide; (4.5 h &times; 0.78) = 1,025 Wp</code>—meaning three <strong>400W monocrystalline panels (1,200W total)</strong> comfortably recharge the daily draw with reserve headroom for hazy days.
+      </li>
+      <li>
+        <strong>MPPT Charge Controller Selection:</strong>
+        <code>(1,200W &divide; 25.6V) &times; 1.25 = 58.6 A</code>—so a <strong>60A MPPT charge controller</strong> (with PV open-circuit voltage V<sub>oc</sub> rated well above your series string voltage) is the exact engineering match.
+      </li>
+    </ul>
+  </section>
+
+  <section class="space-y-3">
+    <h3 class="text-xl font-bold text-slate-900">4. Choosing Between 12V, 24V, and 48V System Architectures</h3>
+    <p class="text-sm sm:text-base">
+      Doubling system voltage cuts DC cable current in half for the exact same power output, dramatically reducing copper wire thickness and I<sup>2</sup>R resistive heat losses. Keep systems under <strong>1,200W</strong> on <strong>12V</strong>, use <strong>24V</strong> for mid-size <strong>1.5 kW to 3 kW</strong> home setups, and step up to <strong>48V (51.2V LiFePO4)</strong> for whole-home <strong>3 kW to 10 kW+</strong> solar inverters.
+    </p>
+  </section>
+
+  <!-- FAQ SECTION (6 QUESTIONS) -->
+  <section class="border-t border-slate-200 pt-8 space-y-4">
+    <h3 class="text-xl font-bold text-slate-900">Frequently Asked Questions (FAQ)</h3>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+      <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-1.5">
+        <h4 class="font-bold text-sm text-slate-900">1. Why does a 100Ah LiFePO4 battery give nearly double the runtime of a 100Ah lead-acid battery?</h4>
+        <p class="text-xs sm:text-sm text-slate-600">
+          Lead-acid batteries suffer rapid plate sulfation if discharged below 50% capacity, leaving only ~600 Wh usable. A 12.8V 100Ah LiFePO4 battery safely delivers 85%–90% Depth of Discharge (~1,088–1,152 Wh) with minimal voltage sag under load.
+        </p>
+      </div>
+
+      <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-1.5">
+        <h4 class="font-bold text-sm text-slate-900">2. Why shouldn't I use a cheap PWM controller with high-voltage solar panels on a 12V/24V LiFePO4 battery?</h4>
+        <p class="text-xs sm:text-sm text-slate-600">
+          A PWM controller pulls panel voltage down to battery voltage, wasting 25%–35% of available wattage as heat. An MPPT controller converts excess panel voltage into extra charging current—harvesting up to 30% more watt-hours, especially in morning and winter sun.
+        </p>
+      </div>
+
+      <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-1.5">
+        <h4 class="font-bold text-sm text-slate-900">3. What happens if my battery BMS trips on over-current when starting a fridge or pump?</h4>
+        <p class="text-xs sm:text-sm text-slate-600">
+          Inductive motors draw 3&times; to 5&times; surge current for 1–2 seconds at startup. Ensure your LiFePO4 BMS continuous discharge rating (e.g., 100A BMS = 1,280W at 12.8V) exceeds both your inverter's continuous load and motor startup surge.
+        </p>
+      </div>
+
+      <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-1.5">
+        <h4 class="font-bold text-sm text-slate-900">4. How many Peak Sun Hours should I enter in the calculator?</h4>
+        <p class="text-xs sm:text-sm text-slate-600">
+          Use <strong>4.5 to 5.5 hours</strong> for most sunny regions in India (Rajasthan, Gujarat, Haryana, Maharashtra, Telangana), and use <strong>3.5 to 4.0 hours</strong> if sizing conservatively for winter fog or monsoon reliability.
+        </p>
+      </div>
+
+      <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-1.5">
+        <h4 class="font-bold text-sm text-slate-900">5. Can I connect a new LiFePO4 battery in parallel with an existing lead-acid battery?</h4>
+        <p class="text-xs sm:text-sm text-slate-600">
+          Never connect LiFePO4 and lead-acid batteries in parallel. Their resting voltages and charging profiles differ significantly, causing uncontrolled cross-currents that can trip the BMS or damage both battery banks.
+        </p>
+      </div>
+
+      <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-1.5">
+        <h4 class="font-bold text-sm text-slate-900">6. What bulk and float voltage settings should I set for a 4S (12V) or 8S (24V) LiFePO4 bank?</h4>
+        <p class="text-xs sm:text-sm text-slate-600">
+          Set Bulk/Absorption to <strong>14.2V–14.4V</strong> (3.55V–3.60V per cell) and Float to <strong>13.5V–13.6V</strong> for a 12.8V 4S pack. Double those values for 24V (28.4V–28.8V bulk / 27.0V–27.2V float) and quadruple for 48V (56.8V–57.6V bulk).
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+</article>
+
+   
   </main>
 
   <!-- ===================================================================== -->
